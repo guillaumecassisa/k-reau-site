@@ -1048,7 +1048,7 @@ function brancherFiltres(id, listeTout){
 }
 function ariane(items){
   return `<nav class="ariane" aria-label="Fil d’Ariane"><ol>${items.map((it,i)=> i<items.length-1 ? `<li><a href="${it[1]}">${esc(it[0])}</a></li>` : `<li aria-current="page">${esc(it[0])}</li>`).join('')}</ol></nav>
-  <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items.map((it,i)=>({"@type":"ListItem","position":i+1,"name":it[0]}))})}<\/script>`;
+  <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items.map((it,i)=>({"@type":"ListItem","position":i+1,"name":it[0],"item":"https://k-reau.fr"+((i<items.length-1&&it[1])?it[1]:location.pathname)}))})}<\/script>`;
 }
 // Case facultative « newsletter » sous chaque adresse e-mail (non cochée par défaut ; masquée si déjà inscrit)
 const optinNews = (id, apresAchat) => (store.get('kreau-news', null) || {}).inscrit ? '' : `<label class="consent consent-news"><input type="checkbox" name="newsletter" value="oui" id="${id}-news"> <span>${apresAchat ? 'Je m’inscris aussi à la newsletter : nos nouveaux lieux, et -10 % sur ma prochaine commande.' : 'Je m’inscris aussi à la newsletter et je reçois mon code -10 % sur ma première commande.'} Désinscription en un clic.</span></label>`;
@@ -1389,7 +1389,7 @@ function vueProduit(slug){
   const cadeauDe = k==='chateaux' ? 'patrimoine' : (k==='les-embiez'?'Var':region.replace('la ',''));
   const titreLong = `Carreau ${p.nom} | Déco céramique, cadeau ${cadeauDe} – K-Reau`;
   setMeta(titreLong.length <= 65 ? titreLong : `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau`.length <= 65 ? `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau` : `Carreau ${p.nom} – K-Reau`,
-    `Carreau décoratif ${p.nom} en céramique 15 × 15 cm, dessin au trait et nom calligraphié. Idée cadeau souvenir ${deLieu(region)}. ${prixEur(prixDe(p.slug))}, livraison offerte dès 50 €.`,
+    `${p.nom} dessiné au trait sur un carreau en céramique 15 × 15 cm. Idée cadeau souvenir ${deLieu(region)}, fait à Mallemort. ${prixEur(prixDe(p.slug))}.`,
     { image: p.image_principale, ld: { '@context':'https://schema.org', '@type':'Product', name:`Carreau décoratif ${p.nom}`, sku:p.slug, url:urlP,
       image:[p.image_principale,p.image_en_main,p.image_salon,p.image_etagere,p.image_detail,p.image_coffret,p.image_dimensions].filter(Boolean).map(u=>'https://k-reau.fr'+u), description:`${p.description} ${p.a_propos||''}`.trim(),
       brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',

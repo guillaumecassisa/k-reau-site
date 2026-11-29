@@ -10,6 +10,7 @@ const { lienDesinscription } = require('./newsletter');
 const { traiterCommande } = require('./commande');
 
 const JOUR = 24 * 3600;
+const INDEXNOW_CLE = '3a6b0da6d171a1b2785d9d0b4213e846';   // fichier de vérification à la racine du site
 // délai entre la commande et la demande d'avis : expédition (5 à 7 j) + acheminement + quelques jours
 // Clients déjà livrés à qui envoyer la demande d'avis sans attendre (variable Vercel KREAU_AVIS_IMMEDIAT : e-mails ou identifiants de session, séparés par des virgules)
 const AVIS_IMMEDIAT = (process.env.KREAU_AVIS_IMMEDIAT || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
@@ -126,6 +127,18 @@ module.exports = async function handler(req, res) {
       if (await envoyerDerniere(String(a.email || '').toLowerCase(), a.langue === 'en', { veille: true })) { bilan.newsletters++; await new Promise(r => setTimeout(r, 600)); }
     }
   } catch (e) { bilan.erreurs.push('newsletter : ' + e.message); }
+  // 6. IndexNow : signale à Bing (Copilot, ChatGPT), Yandex, Seznam… les pages modifiées depuis hier (lastmod du sitemap)
+  bilan.indexnow = 0;
+  try {
+    const hier = new Date(Date.now() - JOUR * 1000).toISOString().slice(0, 10);
+    const xml = await (await fetch(`${ORIGINE_SITE}/sitemap.xml`)).text();
+    const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].filter(m => m[2] >= hier).map(m => m[1]).slice(0, 10000);
+    if (urlList.length) {
+      const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ host: 'k-reau.fr', key: INDEXNOW_CLE, keyLocation: `https://k-reau.fr/${INDEXNOW_CLE}.txt`, urlList }) });
+      bilan.indexnow = r.ok ? urlList.length : 'HTTP ' + r.status;
+    }
+  } catch (e) { bilan.erreurs.push('indexnow : ' + e.message); }
   console.log('cron', JSON.stringify(bilan));
   return res.status(200).json(bilan);
 };

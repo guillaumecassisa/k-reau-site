@@ -51,7 +51,7 @@ const serveur = http.createServer((req, res) => {
   const erreurs = [];
   page.on('pageerror', e => erreurs.push(e.message));
   fs.rmSync(path.join(RACINE, 'pages'), { recursive: true, force: true });
-  const urls = [];
+  const urls = []; const contenus = {};
   for (const r of routes) {
     await page.goto(base + r, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => !document.querySelector('.squelette'), null, { timeout: 10000 });
@@ -66,17 +66,31 @@ const serveur = http.createServer((req, res) => {
     const sortie = r === '/' ? 'index.html' : r === '/404' ? '404.html' : path.join('pages', r.slice(1) + '.html');
     fs.mkdirSync(path.join(RACINE, path.dirname(sortie)), { recursive: true });
     fs.writeFileSync(path.join(RACINE, sortie), html);
+    contenus[r] = ((html.match(/<title>[\s\S]*?<\/title>/) || [''])[0] + (html.match(/<meta name="description"[^>]*>/) || [''])[0] + (html.match(/<main[\s\S]*?<\/main>/) || [''])[0]);
     if (!['/404', '/merci', '/panier', '/avis', '/en/merci', '/en/panier', '/en/avis'].includes(r)) urls.push(r);
     console.log('✓', r, '→', sortie, await page.title());
   }
   await nav.close(); serveur.close();
   const jour = new Date().toISOString().slice(0, 10);
+  const CAT_IMG = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(RACINE, 'data', 'catalogue_produits.json'), 'utf8')).map(p => [p.slug, p]));
+  // lastmod réel : la date ne change que si le contenu de la page (titre, description, contenu principal) a changé
+  const fEmp = path.join(RACINE, 'data', 'empreintes-pages.json');
+  let emp = {}; try { emp = JSON.parse(fs.readFileSync(fEmp, 'utf8')); } catch (e) {}
+  const crypto = require('crypto'); const modif = {};
+  for (const u of urls) {
+    const h = crypto.createHash('sha1').update(contenus[u] || '').digest('hex').slice(0, 16);
+    if (!emp[u] || emp[u].h !== h) emp[u] = { h, d: jour };
+    modif[u] = emp[u].d;
+  }
+  fs.writeFileSync(fEmp, JSON.stringify(emp, null, 0));
+  console.log(`pages modifiées aujourd'hui : ${urls.filter(u => modif[u] === jour).length}`);
   fs.writeFileSync(path.join(RACINE, 'sitemap.xml'),
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     urls.map(u => {
       const fr = u.replace(/^\/en(?=\/|$)/, '') || '/', en = fr === '/' ? '/en' : '/en' + fr, base = fr;
       const alt = urls.includes(en) ? `<xhtml:link rel="alternate" hreflang="fr" href="https://k-reau.fr${fr}"/><xhtml:link rel="alternate" hreflang="en" href="https://k-reau.fr${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="https://k-reau.fr${fr}"/>` : '';
-      return `  <url><loc>https://k-reau.fr${u}</loc><lastmod>${jour}</lastmod><priority>${base === '/' ? (u === '/' ? '1.0' : '0.9') : base.startsWith('/produits/') ? '0.8' : base.startsWith('/collections/') ? '0.9' : base.startsWith('/guides/') ? '0.7' : '0.5'}</priority>${alt}</url>`;
+      const pr = CAT_IMG[fr.replace('/produits/', '')]; const imgs = fr.startsWith('/produits/') && pr ? [pr.image_principale, pr.image_salon, pr.image_en_main, pr.image_etagere].filter(Boolean).map(i => `<image:image><image:loc>https://k-reau.fr/${i.replace(/^\//, '')}</image:loc></image:image>`).join('') : '';
+      return `  <url><loc>https://k-reau.fr${u}</loc><lastmod>${modif[u]}</lastmod><priority>${base === '/' ? (u === '/' ? '1.0' : '0.9') : base.startsWith('/produits/') ? '0.8' : base.startsWith('/collections/') ? '0.9' : base.startsWith('/guides/') ? '0.7' : '0.5'}</priority>${alt}${imgs}</url>`;
     }).join('\n') +
     '\n</urlset>\n');
   console.log(`sitemap : ${urls.length} adresses`);
@@ -93,8 +107,6 @@ const serveur = http.createServer((req, res) => {
 ${[p.image_en_main,p.image_salon,p.image_etagere,p.image_coffret,p.image_detail,p.image_dimensions].filter(Boolean).map(u=>`    <g:additional_image_link>https://k-reau.fr/${u.replace(/^\//,'')}</g:additional_image_link>`).join('\n')}
     <g:availability>in_stock</g:availability>
     <g:price>${(parseFloat(p.prix_eur) || 19.9).toFixed(2)} EUR</g:price>
-    <g:sale_price>${((c => (c - Math.round(c * 25 / 100)) / 100)(Math.round((parseFloat(p.prix_eur) || 19.9) * 100))).toFixed(2)} EUR</g:sale_price>
-    <g:sale_price_effective_date>2026-11-15T00:00+01:00/2026-11-27T23:59+01:00</g:sale_price_effective_date>
     <g:condition>new</g:condition>
     <g:brand>K-Reau</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
