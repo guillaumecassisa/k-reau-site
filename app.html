@@ -1091,7 +1091,7 @@ function vueAccueil(){
 
   <section class="bloc coups-bloc" aria-labelledby="t-coups">
     <div class="wrap">
-      <div class="bloc-titre"><span class="eyebrow">${bfActif() ? 'Black Friday · -25 % jusqu’au 27 novembre' : 'Nos coups de cœur'}</span><h2 id="t-coups">Nos coups de cœur</h2></div>
+      <div class="bloc-titre"><span class="eyebrow">${bfActif() ? 'Cyber Monday · -25 % aujourd’hui seulement' : 'Nos coups de cœur'}</span><h2 id="t-coups">Nos coups de cœur</h2></div>
       <div class="grille coups">${grilleHTML(CONFIG.coupsSlugs.map(parSlug).filter(Boolean))}</div>
       <div class="grille-pied"><a class="btn btn-s" href="/carreaux">Voir tous les carreaux</a></div>
     </div>
@@ -1394,7 +1394,7 @@ function vueProduit(slug){
       image:[p.image_principale,p.image_en_main,p.image_salon,p.image_etagere,p.image_detail,p.image_coffret,p.image_dimensions].filter(Boolean).map(u=>'https://k-reau.fr'+u), description:`${p.description} ${p.a_propos||''}`.trim(),
       brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',
       width:{ '@type':'QuantitativeValue', value:15, unitCode:'CMT' }, height:{ '@type':'QuantitativeValue', value:15, unitCode:'CMT' },
-      offers:{ '@type':'Offer', url:urlP, price:(bfActif() ? prixBF(prixDe(p.slug)) : prixDe(p.slug)).toFixed(2), priceCurrency:'EUR', ...(bfActif() ? { priceValidUntil:'2026-11-27' } : {}), availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition',
+      offers:{ '@type':'Offer', url:urlP, price:(bfActif() ? prixBF(prixDe(p.slug)) : prixDe(p.slug)).toFixed(2), priceCurrency:'EUR', ...(bfActif() ? { priceValidUntil:'2026-11-30' } : {}), availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition',
         seller:{ '@type':'Organization', name:'K-Reau' },
         shippingDetails:{ '@type':'OfferShippingDetails', shippingRate:{ '@type':'MonetaryAmount', value:'7.90', currency:'EUR' }, shippingDestination:{ '@type':'DefinedRegion', addressCountry:'FR' },
           deliveryTime:{ '@type':'ShippingDeliveryTime', handlingTime:{ '@type':'QuantitativeValue', minValue:5, maxValue:7, unitCode:'DAY' } } },
@@ -4034,7 +4034,7 @@ function vueChecklist(){
 
 const deLieu = r => r === 'Alpes' ? 'des Alpes' : /^(Val |Var$|Luberon$)/.test(r) ? 'du '+r : /^[AEIOUÎÉaeiou]/.test(r) ? 'd’'+r : 'de '+r;
 // Black Friday : -25 % sur tous les produits (hors cartes cadeaux), mêmes dates que api/checkout.js
-const BF = { pct: 25, debut: Date.parse('2026-11-15T00:00:00+01:00'), fin: Date.parse('2026-11-28T00:00:00+01:00') };
+const BF = { pct: 25, nom: 'Cyber Monday', debut: Date.parse('2026-11-30T00:00:00+01:00'), fin: Date.parse('2026-12-01T00:00:00+01:00') };   // dernière opération : Cyber Monday (Black Friday 15→27/11 terminé)
 const bfActif = () => Date.now() >= BF.debut && Date.now() < BF.fin;
 const prixEur = v => Number(v).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 function offresHTML(){
@@ -4596,7 +4596,7 @@ const Panier = {
       </div>
       ${this.lignes.length ? `<div class="panier-recap">
         ${phys > 0 ? `<p class="panier-sous"><span>Sous-total</span><span>${prixEur(tot)}</span></p>
-        ${bf > 0 ? `<p class="panier-sous" style="color:#111"><span><strong>Black Friday -25 %</strong></span><span>-${prixEur(bf)}</span></p>` : ''}
+        ${bf > 0 ? `<p class="panier-sous" style="color:#111"><span><strong>${BF.nom} -25 %</strong></span><span>-${prixEur(bf)}</span></p>` : ''}
         <p class="panier-sous"><span>${ca ? 'Livraison Canada' : eu ? 'Livraison Europe' : 'Livraison France'}</span><span>${port > 0 ? prixEur(port) : 'Offerte'}</span></p>` : ''}
         <p class="panier-total"><span>Total</span><strong>${prixEur(tot - bf + port)}</strong></p></div>
       ${phys === 0 || ca || eu ? `<p class="small muted" style="margin-top:-10px">${phys === 0 ? 'Aucune livraison : carte cadeau envoyée par code.' : ca ? 'D’éventuels droits et taxes d’importation sont à la charge du destinataire. Pas de livraison aux États-Unis.' : 'Hors Union européenne (Suisse, Royaume-Uni…), d’éventuels droits de douane sont à la charge du destinataire.'}</p>` : ''}
@@ -4853,8 +4853,8 @@ function majBandeauBF(){
     ? (en ? `last day · ends in ${d2(h)}:${d2(m)}:${d2(sec)}` : `dernier jour · fin dans ${h} h ${d2(m)} min ${d2(sec)} s`)
     : (en ? `${jours} days left` : `plus que ${jours} jours`);
   const html = en
-    ? `<strong>BLACK FRIDAY</strong> · 25% off all our tiles and gift boxes · <strong class="bf-compte">${compte}</strong><span class="bf-plus"> · automatically applied in your basket</span>`
-    : `<strong>BLACK FRIDAY</strong> · -25 % sur tous nos carreaux et coffrets · <strong class="bf-compte">${compte}</strong><span class="bf-plus"> · remise appliquée automatiquement au panier</span>`;
+    ? `<strong>${BF.nom.toUpperCase()}</strong> · 25% off all our tiles and gift boxes · <strong class="bf-compte">${compte}</strong><span class="bf-plus"> · automatically applied in your basket</span>`
+    : `<strong>${BF.nom.toUpperCase()}</strong> · -25 % sur tous nos carreaux et coffrets · <strong class="bf-compte">${compte}</strong><span class="bf-plus"> · remise appliquée automatiquement au panier</span>`;
   if(bfb.innerHTML !== html) bfb.innerHTML = html;
   bfb.hidden = false;
 }

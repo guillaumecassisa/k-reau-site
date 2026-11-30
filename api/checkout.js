@@ -24,8 +24,8 @@ async function codePromo(code) {
 // Black Friday : -25 % sur tous les produits (hors cartes cadeaux) du 15 au 27 novembre 2026 inclus, heure de Paris.
 // Sans autre code ni carte cadeau dans le panier, le code Stripe BLACKFRIDAY25 est appliqué automatiquement ;
 // sinon (une seule remise possible par paiement Stripe), les 25 % sont déduits directement du prix des produits.
-const BF = { code: 'BLACKFRIDAY25', coupon: 'BLACK-FRIDAY-2026', pct: 25,
-  debut: Date.parse('2026-11-15T00:00:00+01:00'), fin: Date.parse('2026-11-28T00:00:00+01:00') };
+const BF = { code: 'BLACKFRIDAY25', coupon: 'BLACK-FRIDAY-2026', pct: 25, nom: 'Cyber Monday',
+  debut: Date.parse('2026-11-30T00:00:00+01:00'), fin: Date.parse('2026-12-01T00:00:00+01:00') };   // Cyber Monday 30/11 (Black Friday 15→27/11 terminé)
 const bfActif = () => Date.now() >= BF.debut && Date.now() < BF.fin;
 async function codeBlackFriday() {
   let p = await codePromo(BF.code);
@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
         const nom = it.price_data.product_data.name;
         if (/^Carte cadeau/.test(nom)) continue;
         const ua = it.price_data.unit_amount; it.price_data.unit_amount = ua - Math.round(ua * BF.pct / 100);
-        if (/^Carreau K-Reau · |^Chevalet/.test(nom)) it.price_data.product_data.description = 'Prix Black Friday -25 %';
+        if (/^Carreau K-Reau · |^Chevalet/.test(nom)) it.price_data.product_data.description = `Prix ${BF.nom} -25 %`;
       }
     }
   }
