@@ -11,7 +11,7 @@ function construire(n, email, en) {
   const lang = en ? 'en' : 'fr';
   const lien = lienDesinscription(email);
   const pre = `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${echap(n.preheader[lang])}</div>`;
-  const html = gabarit({ lang, titre: n.titre[lang], corps: pre + n.corps(en), bouton: n.bouton[lang], lien: n.lien[lang],
+  const html = gabarit({ lang, titre: n.titre[lang], corps: pre + n.corps(en), bouton: n.bouton[lang], lien: n.lien[lang], accent: n.accent,
     pied: (en ? `You are receiving this email because you signed up on k-reau.fr. <a href="${lien}" style="color:#51573D">Unsubscribe</a>.`
               : `Vous recevez cet e-mail car vous vous êtes inscrit sur k-reau.fr. <a href="${lien}" style="color:#51573D">Se désinscrire</a>.`) + '<br><br>' });
   return { html, entetes: { 'List-Unsubscribe': `<${lien}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } };

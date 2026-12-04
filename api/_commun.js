@@ -112,7 +112,7 @@ const signer = v => crypto.createHmac('sha256', 'kreau-liens:' + (process.env.KR
 const signatureOk = (v, sig) => { const a = Buffer.from(signer(v)), b = Buffer.from(String(sig || '')); return a.length === b.length && crypto.timingSafeEqual(a, b); };
 
 // Gabarit commun des e-mails clients (même présentation que l'e-mail de commande).
-function gabarit({ lang = 'fr', titre, corps, bouton, lien, pied = '' }) {
+function gabarit({ lang = 'fr', titre, corps, bouton, lien, pied = '', accent = '#51573D' }) {
   const en = lang === 'en';
   return `<!doctype html><html lang="${en ? 'en' : 'fr'}"><body style="margin:0;background:#F5F1EA;font-family:Arial,Helvetica,sans-serif;color:#22211E">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F1EA"><tr><td align="center" style="padding:28px 12px">
@@ -122,7 +122,7 @@ function gabarit({ lang = 'fr', titre, corps, bouton, lien, pied = '' }) {
 <h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:12px 0 14px">${titre}</h1>
 ${corps}
 </td></tr>
-${bouton ? `<tr><td align="center" style="padding:20px 32px 8px"><a href="${lien}" style="display:inline-block;background:#51573D;color:#fff;text-decoration:none;padding:12px 22px;font-weight:600">${bouton}</a></td></tr>` : ''}
+${bouton ? `<tr><td align="center" style="padding:20px 32px 8px"><a href="${lien}" style="display:inline-block;background:${accent};color:#fff;text-decoration:none;padding:12px 22px;font-weight:600">${bouton}</a></td></tr>` : ''}
 <tr><td style="padding:16px 32px 28px;font-size:13px;line-height:1.6;color:#5E5A52">${pied}
 <em style="font-family:Georgia,serif;font-size:15px;color:#22211E">${en ? 'The places we love, to keep at home.' : 'Les lieux qu’on aime, à garder chez soi.'}</em><br>K-Reau · <a href="https://k-reau.fr${en ? '/en' : ''}" style="color:#51573D">k-reau.fr</a> · <a href="https://www.instagram.com/kreau.studio/" style="color:#51573D">Instagram</a></td></tr>
 </table></td></tr></table></body></html>`;

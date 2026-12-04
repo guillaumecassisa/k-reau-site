@@ -48,7 +48,85 @@ function modeles(en) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 10px"><tr>${cell(MODELES[0])}${cell(MODELES[1])}</tr><tr>${cell(MODELES[2])}${cell(MODELES[3])}</tr></table>`;
 }
 
+
+// ---- Noël : tons rouges
+const ROUGE = '#A3262A', ROUGE_CLAIR = '#F6E7E3';
+const h2r = t => `<h2 style="font-family:Georgia,serif;font-weight:400;font-size:21px;margin:26px 0 10px;color:${ROUGE}">${t}</h2>`;
+const NOEL = [
+  { slug: 'marseille-vieux-port', fr: 'Le Vieux-Port', en: 'The Old Port', prix: 1990 },
+  { slug: 'marseille-bonne-mere-doree', fr: 'La Bonne Mère dorée', en: 'La Bonne Mère in gold', prix: 2190 },
+  { slug: 'luberon-gordes', fr: 'Gordes', en: 'Gordes', prix: 1990 },
+  { slug: 'montagnes-sainte-victoire', fr: 'La Sainte-Victoire', en: 'Sainte-Victoire', prix: 1990 }
+];
+function noelModeles(en) {
+  const cell = m => `<td width="50%" valign="top" style="padding:5px"><a href="${S}${en ? '/en' : ''}/produits/${m.slug}?utm_source=newsletter&utm_campaign=noel" style="color:#22211E;text-decoration:none">
+<img src="${IMG}/noel-${m.slug}.jpg" width="236" alt="${en ? m.en : m.fr}" style="display:block;width:100%;height:auto;border:0">
+<span style="display:block;font-size:14px;padding:7px 0 0;text-align:center">${en ? m.en : m.fr}</span>
+<span style="display:block;font-size:13px;padding:2px 0 8px;text-align:center;color:${ROUGE}"><b>${eur(m.prix)}</b></span></a></td>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 6px"><tr>${cell(NOEL[0])}${cell(NOEL[1])}</tr><tr>${cell(NOEL[2])}${cell(NOEL[3])}</tr></table>`;
+}
+function bandeauNoel(haut, bas) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ROUGE};margin:4px 0 20px"><tr><td style="padding:18px 20px;color:#fff;text-align:center;font-size:15px;line-height:1.6">
+<span style="font-size:20px">🎄</span><br><strong style="letter-spacing:3px">${haut}</strong><br>${bas}</td></tr></table>`;
+}
+function etapes(liste) {
+  const ligne = (n, t) => `<tr><td width="40" valign="top" style="padding:6px 0"><div style="width:30px;height:30px;line-height:30px;border-radius:15px;background:${ROUGE};color:#fff;text-align:center;font-family:Georgia,serif;font-size:16px">${n}</div></td><td valign="top" style="padding:9px 0 6px;font-size:15px;line-height:1.5">${t}</td></tr>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:2px 0 10px">${liste.map((t, i) => ligne(i + 1, t)).join('')}</table>`;
+}
+const boutonRouge = (t, href) => `<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:4px auto 8px"><tr><td style="background:${ROUGE}"><a href="${href}" style="display:inline-block;color:#fff;text-decoration:none;padding:12px 22px;font-weight:600;font-family:Arial,Helvetica,sans-serif">${t}</a></td></tr></table>`;
+function encadreLivraison(t) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ROUGE_CLAIR};border-left:4px solid ${ROUGE};margin:6px 0 16px"><tr><td style="padding:14px 18px;font-size:15px;line-height:1.6;color:#22211E">${t}</td></tr></table>`;
+}
+
 const NEWSLETTERS = [
+  {
+    id: '2026-12-06-noel-derniere-semaine',
+    date: '2026-12-06',
+    expire: '2026-12-14',   // plus envoyée aux nouveaux inscrits après la date limite de Noël
+    valide: false,   // à valider par Guillaume après relecture
+    accent: ROUGE,
+    sujet: { fr: 'Dernière semaine pour être livré avant Noël 🎄', en: 'Last week for delivery before Christmas 🎄' },
+    preheader: { fr: 'Commandez avant le dimanche 13 décembre. Coffret de 3 carreaux à 54,90 €, livraison offerte.', en: 'Order by Sunday 13 December. Gift box of 3 tiles for €54.90, free delivery.' },
+    titre: { fr: 'Noël arrive à grands pas…', en: 'Christmas is just around the corner…' },
+    bouton: { fr: 'Composer mon coffret', en: 'Build my gift box' },
+    lien: { fr: `${S}/coffrets?utm_source=newsletter&utm_campaign=noel`, en: `${S}/en/coffrets?utm_source=newsletter&utm_campaign=noel` },
+    corps(en) {
+      if (en) return `${bandeauNoel('LAST WEEK', 'Order by <b>Sunday 13 December</b><br>to receive your tiles before Christmas.')}
+${p('Hello,')}
+${p('The lights are up in Mallemort and the workshop smells of cardboard boxes and tissue paper: Christmas is on its way! For your gifts to arrive under the tree on time, <b>this is the last week to order</b>.')}
+${img(`${IMG}/noel-coffret.jpg`, 'K-Reau kraft gift box with three ceramic tiles')}
+${h2r('Build your gift box in 3 steps')}
+${etapes([
+  `Go to the <a href="${S}/en/coffrets?utm_source=newsletter&utm_campaign=noel" style="color:${ROUGE};font-weight:bold">Gift boxes</a> page.`,
+  'Pick a ready-made trio (Marseille, Calanques, Luberon, Côte Bleue…) or choose <b>3 tiles of your choice</b> from all our collections.',
+  'Add the gift box to your basket: <b>€54.90 instead of €59.70</b>, delivered in a kraft box ready to give.'
+])}
+${encadreLivraison(`🎁 <b>Free delivery</b> on every gift box, and on all orders from €50.`)}
+${boutonRouge('See all the tiles', `${S}/en/carreaux?utm_source=newsletter&utm_campaign=noel`)}
+${h2r('Our favourites for Christmas')}
+${noelModeles(true)}
+${p(`And more than 70 places of the South to choose from: <a href="${S}/en/carreaux?utm_source=newsletter&utm_campaign=noel" style="color:${ROUGE};font-weight:bold">see all the tiles</a>.`)}
+${p('A question, a hesitation between two places? Just reply to this email, I read every one myself.')}
+${p('Merry Christmas in advance,<br><b>Guillaume</b><br><span style="color:#5E5A52">K-Reau, in Mallemort (Provence)</span>')}`;
+      return `${bandeauNoel('DERNIÈRE SEMAINE', 'Commandez avant le <b>dimanche 13 décembre</b><br>pour recevoir vos carreaux avant Noël.')}
+${p('Bonjour,')}
+${p('Les illuminations sont allumées à Mallemort et l’atelier sent le carton kraft et le papier de soie : Noël arrive ! Pour que vos cadeaux soient sous le sapin à temps, <b>c’est la dernière semaine pour commander</b>.')}
+${img(`${IMG}/noel-coffret.jpg`, 'Coffret cadeau K-Reau en carton kraft avec trois carreaux en céramique')}
+${h2r('Composez votre coffret en 3 étapes')}
+${etapes([
+  `Rendez-vous sur la page <a href="${S}/coffrets?utm_source=newsletter&utm_campaign=noel" style="color:${ROUGE};font-weight:bold">Coffrets</a>.`,
+  'Choisissez un trio tout prêt (Marseille, Calanques, Luberon, Côte Bleue…) ou <b>3 carreaux de votre choix</b> parmi toutes nos collections.',
+  'Ajoutez le coffret au panier : <b>54,90 € au lieu de 59,70 €</b>, livré dans un coffret kraft prêt à offrir.'
+])}
+${encadreLivraison(`🎁 <b>Frais de port offerts</b> sur tous les coffrets, et sur toutes les commandes dès 50 €.`)}
+${boutonRouge('Voir tous les carreaux', `${S}/carreaux?utm_source=newsletter&utm_campaign=noel`)}
+${h2r('Nos coups de cœur pour Noël')}
+${noelModeles(false)}
+${p(`Et plus de 70 lieux du Sud au choix : <a href="${S}/carreaux?utm_source=newsletter&utm_campaign=noel" style="color:${ROUGE};font-weight:bold">voir tous les carreaux</a>.`)}
+${p('Une question, une hésitation entre deux lieux ? Répondez simplement à ce mail, je les lis tous moi-même.')}
+${p('Joyeux Noël en avance,<br><b>Guillaume</b><br><span style="color:#5E5A52">K-Reau, à Mallemort</span>')}`;
+    }
+  },
   {
     id: '2026-11-25-black-friday',
     date: '2026-11-25',
