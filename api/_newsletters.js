@@ -96,7 +96,7 @@ const NEWSLETTERS = [
     id: '2026-12-06-noel-derniere-semaine',
     date: '2026-12-06',
     expire: '2026-12-14',   // plus envoyée aux nouveaux inscrits après la date limite de Noël
-    valide: false,   // à valider par Guillaume après relecture
+    valide: true,   // validée par Guillaume le 04/12/2026
     accent: ROUGE,
     sujet: { fr: 'Dernière semaine pour être livré avant Noël 🎄', en: 'Last week for delivery before Christmas 🎄' },
     preheader: { fr: 'Commandez avant le dimanche 13 décembre. Coffret de 3 carreaux à 54,90 €, livraison offerte.', en: 'Order by Sunday 13 December. Gift box of 3 tiles for €54.90, free delivery.' },
