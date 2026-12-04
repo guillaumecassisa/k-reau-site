@@ -74,6 +74,19 @@ function etapes(liste) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:2px 0 10px">${liste.map((t, i) => ligne(i + 1, t)).join('')}</table>`;
 }
 const boutonRouge = (t, href) => `<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:4px auto 8px"><tr><td style="background:${ROUGE}"><a href="${href}" style="display:inline-block;color:#fff;text-decoration:none;padding:12px 22px;font-weight:600;font-family:Arial,Helvetica,sans-serif">${t}</a></td></tr></table>`;
+function partage(en) {
+  const sujet = encodeURIComponent(en ? 'An original gift idea: K-Reau' : 'Une idée cadeau originale : K-Reau');
+  const corps = encodeURIComponent(en
+    ? 'Hi! If you are looking for an original gift, have a look at K-Reau: hand-drawn ceramic tiles of places in the South of France, made in Provence. https://k-reau.fr/en?utm_source=parrainage'
+    : 'Coucou ! Si tu cherches une idée cadeau originale, jette un œil à K-Reau : des carreaux en céramique dessinés à la main avec les lieux du Sud, faits en Provence. https://k-reau.fr/?utm_source=parrainage');
+  const wa = encodeURIComponent(decodeURIComponent(corps));
+  const lien = (href, t) => `<a href="${href}" style="display:inline-block;margin:4px 6px;padding:10px 16px;border:1px solid ${ROUGE};color:${ROUGE};text-decoration:none;font-weight:600;font-size:14px">${t}</a>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px dashed ${ROUGE};margin:22px 0 18px"><tr><td style="padding:18px 20px;text-align:center;font-size:15px;line-height:1.6">
+<span style="font-family:Georgia,serif;font-size:19px;color:${ROUGE}">${en ? 'A friend still looking for a gift idea?' : 'Un ami cherche encore une idée cadeau ?'}</span><br>
+${en ? 'Tell them about K-Reau! Forward them this email, or send them the link in one click:' : 'Parlez-lui de K-Reau ! Transférez-lui ce mail, ou envoyez-lui le lien en un clic :'}<br>
+${lien(`mailto:?subject=${sujet}&body=${corps}`, en ? '✉️ By email' : '✉️ Par e-mail')}${lien(`https://wa.me/?text=${wa}`, en ? '💬 On WhatsApp' : '💬 Par WhatsApp')}
+</td></tr></table>`;
+}
 function encadreLivraison(t) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ROUGE_CLAIR};border-left:4px solid ${ROUGE};margin:6px 0 16px"><tr><td style="padding:14px 18px;font-size:15px;line-height:1.6;color:#22211E">${t}</td></tr></table>`;
 }
@@ -106,6 +119,7 @@ ${boutonRouge('See all the tiles', `${S}/en/carreaux?utm_source=newsletter&utm_c
 ${h2r('Our favourites for Christmas')}
 ${noelModeles(true)}
 ${p(`And more than 70 places of the South to choose from: <a href="${S}/en/carreaux?utm_source=newsletter&utm_campaign=noel" style="color:${ROUGE};font-weight:bold">see all the tiles</a>.`)}
+${partage(true)}
 ${p('A question, a hesitation between two places? Just reply to this email, I read every one myself.')}
 ${p('Merry Christmas in advance,<br><b>Guillaume</b><br><span style="color:#5E5A52">K-Reau, in Mallemort (Provence)</span>')}`;
       return `${bandeauNoel('DERNIÈRE SEMAINE', 'Commandez avant le <b>dimanche 13 décembre</b><br>pour recevoir vos carreaux avant Noël.')}
@@ -123,6 +137,7 @@ ${boutonRouge('Voir tous les carreaux', `${S}/carreaux?utm_source=newsletter&utm
 ${h2r('Nos coups de cœur pour Noël')}
 ${noelModeles(false)}
 ${p(`Et plus de 70 lieux du Sud au choix : <a href="${S}/carreaux?utm_source=newsletter&utm_campaign=noel" style="color:${ROUGE};font-weight:bold">voir tous les carreaux</a>.`)}
+${partage(false)}
 ${p('Une question, une hésitation entre deux lieux ? Répondez simplement à ce mail, je les lis tous moi-même.')}
 ${p('Joyeux Noël en avance,<br><b>Guillaume</b><br><span style="color:#5E5A52">K-Reau, à Mallemort</span>')}`;
     }
