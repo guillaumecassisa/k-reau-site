@@ -91,13 +91,13 @@ const COLLECTIONS = {
     offrir:'Un souvenir des châteaux de France à offrir',
     texte:'Versailles et Fontainebleau, puis les châteaux de la Loire – Chambord, Chenonceau, Amboise, Blois, Azay-le-Rideau, Villandry, Ussé et Saumur : les grands châteaux de France dessinés au trait sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour les amoureux d’histoire et de patrimoine.' },
   'les-embiez': { nom:'Les Embiez', titre:'Les Embiez et les îles', cle:'Signature', region:'Var', img:'/img/mises-en-scene/les-embiez-rochers.webp', w:512, h:508,
-    court:'Les Embiez, notre modèle signature, et Porquerolles : les îles du Var.',
-    intro:'Les Embiez, notre modèle signature, avec sa tour et ses rochers, et Porquerolles, son petit port et son fort : les îles du Var dessinées au trait, chacune avec son nom en calligraphie.',
+    court:'Les Embiez, notre modèle signature, Porquerolles et le port de Sanary : les îles du Var et leur côte.',
+    intro:'Les Embiez, notre modèle signature, avec sa tour et ses rochers, Porquerolles, son petit port et son fort, et Sanary, ses pointus et ses palmiers juste en face : les îles du Var et leur côte dessinées au trait, chacune avec son nom en calligraphie.',
     seo:'Carreaux décoratifs Les Embiez et Porquerolles | Îles du Var – K-Reau',
-    seoDesc:'Carreaux en céramique illustrés des îles du Var : Les Embiez, notre modèle signature, et Porquerolles. Dessin au trait et nom calligraphié, 15 × 15 cm, 19,90 €.',
+    seoDesc:'Carreaux en céramique illustrés des îles du Var : Les Embiez, notre modèle signature, Porquerolles et le port de Sanary. Dessin au trait et nom calligraphié, 15 × 15 cm, 19,90 €.',
     h1:'Carreaux décoratifs des Embiez et des îles du Var',
     offrir:'Un souvenir des îles à offrir',
-    texte:'Les Embiez au large de Six-Fours, Porquerolles au large de Hyères : des îles où l’on arrive en bateau et dont on repart toujours à regret. Des carreaux en céramique de 15 × 15 cm pour garder chez soi un peu de cette lumière, ou l’offrir à ceux qui y passent leurs étés.' }
+    texte:'Les Embiez au large de Six-Fours, Porquerolles au large de Hyères, et Sanary juste en face des Embiez : des îles où l’on arrive en bateau et dont on repart toujours à regret, et un port où l’on revient chaque été. Des carreaux en céramique de 15 × 15 cm pour garder chez soi un peu de cette lumière, ou l’offrir à ceux qui y passent leurs étés.' }
 };
 const TEST_BOUTIQUE = false; // accès test désactivé : une clé Stripe réelle est en place
 const LIVE = TEST_BOUTIQUE || CONFIG.STORE_MODE === 'live';
