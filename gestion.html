@@ -70,6 +70,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .stat small{color:var(--doux);font-size:.8rem}
 .stat.cle{background:var(--olivier);border-color:var(--olivier);color:var(--blanc)}.stat.cle span,.stat.cle small{color:#E3E6D6}
 .stat.neg strong{color:#B4532A}.stat.cle.neg{background:#8A3A1C;border-color:#8A3A1C}.stat.cle.neg strong{color:#fff}
+.seo-corps{padding:4px 16px 16px}.seo-corps h3{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--olivier);margin:16px 0 6px}
+.seo-corps ul{margin:0;padding-left:18px}.seo-corps li{margin:4px 0;font-size:.92rem}.seo-corps li small{display:block;color:var(--doux)}
+.seo-corps .stats{margin:8px 0 4px}.seo-corps pre{white-space:pre-wrap;background:#f6f3ee;border:1px solid var(--joint);padding:8px 10px;font:inherit;font-size:.85rem;margin:6px 0 0}
+.seo-corps a{color:var(--olivier)}.seo-hausse{color:#3c7a3c}.seo-baisse{color:#a3262a}
 details.panneau{background:var(--blanc);border:1px solid var(--joint);margin-bottom:12px}
 details.panneau summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--olivier);list-style-position:inside}
 .panneau-corps{padding:4px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -134,7 +138,7 @@ const euros = c => (c / 100).toLocaleString('fr-FR', { style:'currency', currenc
 const STATUTS = [['a-faire','À faire','--afaire'],['en-preparation','En préparation','--prep'],['envoye','Envoyé','--envoye'],['livre','Livré','--livre'],['annule','Annulé','--annule']];
 const nomStatut = k => (STATUTS.find(s => s[0] === k) || STATUTS[0])[1];
 const couleur = k => `var(${(STATUTS.find(s => s[0] === k) || STATUTS[0])[2]})`;
-let CA = null, BOUT = { boutiques: [], ventes: [] }, PARCOURS = [], PPROD = [], DUREES = [], parcoursJours = '7', ABONNES = null, COUTS = {}, code = '', CMDS = [], filtre = 'a-traiter', recherche = '', jours = 90;
+let SEO = null, CA = null, BOUT = { boutiques: [], ventes: [] }, PARCOURS = [], PPROD = [], DUREES = [], parcoursJours = '7', ABONNES = null, COUTS = {}, code = '', CMDS = [], filtre = 'a-traiter', recherche = '', jours = 90;
 try { code = sessionStorage.getItem('kreau-gestion') || ''; } catch {}
 
 async function api(corps) {
@@ -165,6 +169,7 @@ async function charger() {
   $('#deco').hidden = false;
   vueListe();
   api({ action:'boutiques' }).then(r => { BOUT = r; repeindreStats(); }).catch(() => {});
+  api({ action:'seo' }).then(r => { SEO = r.rapports || []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); }).catch(() => { SEO = []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); });
   api({ action:'ca' }).then(r => { CA = r; const z = $('#ca'); if (z) z.outerHTML = blocCA(); }).catch(() => { const z = $('#ca'); if (z) z.innerHTML = '<p class="meta">Chiffre d’affaires indisponible pour le moment.</p>'; });
 }
 
@@ -455,6 +460,33 @@ document.addEventListener('click', async e => {
 function repeindreStats() { const ouvert = [...document.querySelectorAll('#stats details')].map(x => x.open); peindreStats(); document.querySelectorAll('#stats details').forEach((x, i) => x.open = ouvert[i]); }
 // ventes en boutique au format des commandes du site (midi du jour de la vente)
 const ventesB = () => (BOUT.ventes || []).map(v => { const [a, m, j] = v.jour.split('-'); return { id: 'b' + v.id, t: +new Date(+a, +m - 1, +j, 12), total: v.montant_centimes, boutique: true }; });
+// Rapport hebdomadaire de l'agent SEO (chaque mardi)
+function blocSEO() {
+  if (SEO === null) return '<div id="seo"></div>';
+  const R = SEO || [], r = R[0];
+  if (!r) return `<details class="panneau" id="seo"><summary>Référencement (SEO) · premier rapport le mardi matin</summary><div class="seo-corps"><p class="meta">L’agent SEO publie son rapport chaque mardi : positions Google, trafic estimé, actions mises en ligne et ce qu’il te reste à faire.</p></div></details>`;
+  const c = r.chiffres || {}, p = R[1] && R[1].chiffres || {};
+  const evo = (v, ref, inv) => { if (v == null || ref == null || v === ref) return ''; const d = v - ref, bon = inv ? d < 0 : d > 0; return ` <small class="${bon ? 'seo-hausse' : 'seo-baisse'}">${d > 0 ? '+' : ''}${d.toLocaleString('fr-FR')}</small>`; };
+  const nb = v => v == null ? '—' : Number(v).toLocaleString('fr-FR');
+  const date = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+  const lien = u => u ? ` <a href="${esc(/^https?:/.test(u) ? u : 'https://k-reau.fr' + u)}" target="_blank" rel="noopener">voir</a>` : '';
+  const pos = (r.positions || []).map(x => `<tr><td>${esc(x.mot_cle)}</td><td>${nb(x.position)}${x.evolution ? ` <small class="${x.evolution > 0 ? 'seo-hausse' : 'seo-baisse'}">${x.evolution > 0 ? '▲' : '▼'} ${Math.abs(x.evolution)}</small>` : ''}</td><td>${x.url ? `<a href="${esc('https://k-reau.fr' + x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>` : ''}</td></tr>`).join('');
+  const hist = R.map(x => { const k = x.chiffres || {}; return `<tr><td>${esc(new Date(x.date + 'T12:00:00').toLocaleDateString('fr-FR'))}</td><td>${nb(k.mots_cles)}</td><td>${nb(k.top10)}</td><td>${nb(k.trafic_estime)}</td><td>${(x.actions || []).length}</td></tr>`; }).join('');
+  return `<details class="panneau" id="seo" open><summary>Référencement (SEO) · rapport du ${esc(date(r.date))}</summary><div class="seo-corps">
+    ${r.resume ? `<p>${esc(r.resume)}</p>` : ''}
+    <div class="stats">
+      <div class="stat"><span>Mots-clés positionnés</span><strong>${nb(c.mots_cles)}${evo(c.mots_cles, p.mots_cles)}</strong><small>sur Google France (Semrush)</small></div>
+      <div class="stat"><span>Dans le top 10</span><strong>${nb(c.top10)}${evo(c.top10, p.top10)}</strong><small>dont ${nb(c.top3)} dans le top 3</small></div>
+      <div class="stat"><span>Trafic estimé</span><strong>${nb(c.trafic_estime)}${evo(c.trafic_estime, p.trafic_estime)}</strong><small>visites / mois depuis Google</small></div>
+      <div class="stat"><span>Actions mises en ligne</span><strong>${(r.actions || []).length}</strong><small>cette semaine</small></div>
+    </div>
+    ${(r.actions || []).length ? `<h3>Ce que l’agent a amélioré</h3><ul>${r.actions.map(a => `<li><b>${esc(a.titre)}</b>${lien(a.url)}${a.detail ? `<small>${esc(a.detail)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+    ${(r.a_faire || []).length ? `<h3>À faire de ton côté</h3><ul>${r.a_faire.map(a => `<li><b>${esc(a.titre)}</b>${a.detail ? `<small>${esc(a.detail)}</small>` : ''}${a.texte ? `<pre>${esc(a.texte)}</pre>` : ''}</li>`).join('')}</ul>` : ''}
+    ${pos ? `<h3>Positions à suivre</h3><table class="t"><tr><th>Mot-clé</th><th>Position</th><th>Page</th></tr>${pos}</table>` : ''}
+    ${R.length > 1 ? `<details style="margin-top:12px"><summary class="meta" style="cursor:pointer;font-size:.85rem">Historique des semaines</summary><table class="t"><tr><th>Semaine du</th><th>Mots-clés</th><th>Top 10</th><th>Trafic estimé</th><th>Actions</th></tr>${hist}</table></details>` : ''}
+  </div></details>`;
+}
+
 function peindreStats() {
   const valides = CMDS.filter(c => c.suivi.statut !== 'annule');
   const r = chiffres(valides);
@@ -504,6 +536,7 @@ function peindreStats() {
     ${ABONNES ? `<div class="news"><span class="t">Newsletter</span><span><b>${ABONNES.actifs}</b> abonné${ABONNES.actifs > 1 ? 's' : ''}</span><span>+${ABONNES.semaine} sur 7 jours</span><span>+${ABONNES.mois} sur 30 jours</span><span>${ABONNES.desinscrits} désinscrit${ABONNES.desinscrits > 1 ? 's' : ''}</span>${ABONNES.dernier ? `<span class="meta">dernière inscription le ${new Date(ABONNES.dernier).toLocaleDateString('fr-FR', { day:'numeric', month:'long' })}</span>` : ''}<button type="button" class="btn-s" id="voir-abonnes" style="margin-left:auto;padding:5px 12px;font-size:.85rem">Voir la liste</button></div>
     <div class="abonnes" id="abonnes" hidden></div>` : ''}
     ${blocParcours()}
+    ${blocSEO()}
     ${blocBoutiques()}
     <details class="panneau"><summary>Détail du résultat, par mois et meilleures ventes</summary><div class="panneau-corps">
       <div><table class="t"><tr><th>Sur ${jours} jours, hors annulées</th><th>Montant</th></tr>

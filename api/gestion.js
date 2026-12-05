@@ -139,6 +139,12 @@ module.exports = async function handler(req, res) {
       const ok = await envoyerMail(`K-Reau · Récap commande ${euros(s.amount_total)} · ${(s.customer_details && (s.customer_details.name || s.customer_details.email)) || ''}`, htmlCommande(s, { recap: true }), s.customer_details && s.customer_details.email);
       return res.status(ok ? 200 : 502).json({ ok, commande: s.id.slice(-8).toUpperCase() });
     }
+    if (d.action === 'seo') {   // rapports hebdomadaires de l'agent SEO (fichier api/_seo-rapports.json, mis à jour par l'agent)
+      let rapports = [];
+      try { rapports = require('./_seo-rapports.json'); } catch (e) { console.error('gestion seo', e.message); }
+      rapports = (Array.isArray(rapports) ? rapports : []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 26);
+      return res.status(200).json({ rapports });
+    }
     if (d.action === 'abonnes') {   // liste des inscrits à la newsletter (page Gestion uniquement, derrière le code)
       const liste = await base('abonnes_detail', {});
       return res.status(200).json({ abonnes: liste || [] });
