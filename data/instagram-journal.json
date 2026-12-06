@@ -27,5 +27,52 @@
   "theme": "Nouveauté Sanary (carrousel 3 images)",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=101520529128833985",
   "statut": "programmé (déplacé au lundi 14/12)"
+ },
+ {
+  "date": "2026-12-16T10:00",
+  "slugs": [
+   "carte-cadeau"
+  ],
+  "theme": "Carte cadeau, après la date limite de livraison",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=7544289752905501841",
+  "statut": "programmé"
+ },
+ {
+  "date": "2026-12-18T10:00",
+  "slugs": [
+   "marseille-vieux-port",
+   "marseille-bonne-mere-doree"
+  ],
+  "theme": "Marseille : Vieux-Port et Bonne Mère dorée",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-3296145536995995768",
+  "statut": "programmé"
+ },
+ {
+  "date": "2026-12-21T10:00",
+  "slugs": [
+   "luberon-gordes",
+   "luberon-mallemort"
+  ],
+  "theme": "Le Luberon en hiver : Gordes et Mallemort",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=9141285727574772473",
+  "statut": "programmé"
+ },
+ {
+  "date": "2026-12-23T10:00",
+  "slugs": [
+   "carte-cadeau"
+  ],
+  "theme": "Carte cadeau de dernière minute",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=2284260221616474418",
+  "statut": "programmé"
+ },
+ {
+  "date": "2026-12-25T10:00",
+  "slugs": [
+   "les-embiez"
+  ],
+  "theme": "Joyeux Noël, merci",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-8527324285650189654",
+  "statut": "programmé"
  }
 ]
