@@ -1,5 +1,31 @@
 [
- {"date": "2026-12-07T10:00", "slugs": ["cote-bleue-phare-la-couronne"], "theme": "Nouveauté La Couronne, devinette (carrousel 4 images)", "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=3650643560864893544"},
- {"date": "2026-12-09T10:00", "slugs": ["coffret-trio", "marseille-cap-canaille", "aix-la-rotonde"], "theme": "Noël : composer son coffret, frais de port offerts, date limite 13/12", "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=678164960782536055"},
- {"date": "2026-12-11T10:00", "slugs": ["sanary"], "theme": "Nouveauté Sanary (carrousel 3 images)", "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=101520529128833985"}
+ {
+  "date": "2026-12-07T10:00",
+  "slugs": [
+   "cote-bleue-phare-la-couronne"
+  ],
+  "theme": "Nouveauté La Couronne, devinette (carrousel 4 images)",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=3650643560864893544",
+  "statut": "annulé par Guillaume (brouillon dans Metricool, non publié)"
+ },
+ {
+  "date": "2026-12-09T10:00",
+  "slugs": [
+   "coffret-trio",
+   "marseille-cap-canaille",
+   "aix-la-rotonde"
+  ],
+  "theme": "Noël : composer son coffret, frais de port offerts, date limite 13/12",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=678164960782536055",
+  "statut": "annulé par Guillaume (brouillon dans Metricool, non publié)"
+ },
+ {
+  "date": "2026-12-14T10:00",
+  "slugs": [
+   "sanary"
+  ],
+  "theme": "Nouveauté Sanary (carrousel 3 images)",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=101520529128833985",
+  "statut": "programmé (déplacé au lundi 14/12)"
+ }
 ]
