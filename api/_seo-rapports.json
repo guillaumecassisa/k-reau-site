@@ -1,1 +1,117 @@
-[]
+[
+  {
+    "date": "2026-12-07",
+    "resume": "Premier relevé Semrush : 31 mots-clés positionnés, dont « cadeau provençal » en 3e position. Cette semaine : un guide sur le Vallon des Auffes (12 100 recherches/mois) et des titres et descriptions réécrits sur 4 guides proches du top 10.",
+    "chiffres": {
+      "mots_cles": 31,
+      "top3": 1,
+      "top10": 2,
+      "trafic_estime": 3
+    },
+    "positions": [
+      {
+        "mot_cle": "cadeau provençal",
+        "position": 3,
+        "evolution": 0,
+        "url": "/guides/idee-cadeau-noel-original-provence"
+      },
+      {
+        "mot_cle": "spécialité provençale à offrir",
+        "position": 10,
+        "evolution": 0,
+        "url": "/guides/idees-cadeaux-provence"
+      },
+      {
+        "mot_cle": "le cour mirabeau aix en provence",
+        "position": 22,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "cours mirabeau aix en provence france",
+        "position": 39,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "cr mirabeau",
+        "position": 56,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "souvenir nice france",
+        "position": 61,
+        "evolution": 0,
+        "url": "/guides/que-ramener-de-la-cote-d-azur"
+      },
+      {
+        "mot_cle": "citadelle saint tropez",
+        "position": 65,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-saint-tropez"
+      },
+      {
+        "mot_cle": "la rotonde aix en provence",
+        "position": 66,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "calanques de sormiou",
+        "position": 77,
+        "evolution": 0,
+        "url": "/guides/calanques-de-marseille-sormiou-morgiou"
+      },
+      {
+        "mot_cle": "bon cadeau de provence",
+        "position": 77,
+        "evolution": 0,
+        "url": "/guides/idees-cadeaux-provence"
+      }
+    ],
+    "actions": [
+      {
+        "titre": "Nouveau guide : le Vallon des Auffes",
+        "detail": "Guide d’environ 1 000 mots (histoire du nom, pont de 60 m à trois arches, monument de l’Armée d’Orient, accès en bus 83, balade sur la Corniche) avec FAQ et des liens vers 10 fiches produits. Faits vérifiés auprès de l’Office de tourisme de Marseille. Mot-clé « vallon des auffes » : 12 100 recherches/mois, difficulté 26. Lien ajouté depuis le guide Marseille en un week-end.",
+        "url": "/guides/vallon-des-auffes-marseille"
+      },
+      {
+        "titre": "Titre et description : idées cadeaux Provence",
+        "detail": "Viser « spécialité provençale à offrir » (position 10) et « cadeau provençal » : nouveau titre « Cadeau provençal : 8 spécialités de Provence à offrir ».",
+        "url": "/guides/idees-cadeaux-provence"
+      },
+      {
+        "titre": "Titre et description : Aix-en-Provence",
+        "detail": "« cours mirabeau » (3 600 recherches/mois) et « fontaine de la rotonde » (2 400) placés en tête du titre ; le guide est en position 22 à 66 sur ces requêtes.",
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "titre": "Titre et description : calanques de Sormiou et Morgiou",
+        "detail": "« calanques de sormiou » (4 400 recherches/mois, position 77) : titre recentré sur Sormiou et l’accès, sujet déjà traité dans le guide.",
+        "url": "/guides/calanques-de-marseille-sormiou-morgiou"
+      },
+      {
+        "titre": "Titre et description : que ramener de Marseille",
+        "detail": "Ajout de « cadeau Marseille » (260 recherches/mois) et « souvenir de Marseille » (170), intentions de saison avant Noël.",
+        "url": "/guides/que-ramener-de-marseille"
+      }
+    ],
+    "a_faire": [
+      {
+        "titre": "Google Search Console",
+        "detail": "Demander l’indexation de la nouvelle page /guides/vallon-des-auffes-marseille (Inspection de l’URL > Demander une indexation) et vérifier que le sitemap est bien lu.",
+        "texte": "https://k-reau.fr/guides/vallon-des-auffes-marseille"
+      },
+      {
+        "titre": "Fiche Google Business Profile",
+        "detail": "Si elle n’existe pas encore, créer la fiche K-Reau (atelier à Mallemort, zone de livraison) et y publier un post « Cadeaux de Noël » avec lien vers une fiche produit. C’est le levier principal pour les recherches locales."
+      },
+      {
+        "titre": "Avis clients réels",
+        "detail": "Envoyer un court message aux clients des commandes de novembre pour leur demander un avis (Google et page /avis). Uniquement des avis réels.",
+        "texte": "Bonjour, merci encore pour votre commande K-Reau ! Si le carreau vous plaît, un petit avis nous aiderait beaucoup à faire connaître l’atelier : [lien]. Belle fin d’année, Guillaume"
+      }
+    ]
+  }
+]

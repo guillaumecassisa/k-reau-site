@@ -1031,8 +1031,8 @@ const GUIDES_TOUS = [
 {
   slug: 'que-ramener-de-marseille',
   titre: 'Que ramener de Marseille ? 10 idées de souvenirs authentiques',
-  metaT: "Que ramener de Marseille ? 10 souvenirs authentiques à offrir | K-Reau",
-  metaD: 'Savon de Marseille, navettes, santons, pastis, carreau illustré du Vieux-Port… Notre sélection de souvenirs authentiques à ramener de Marseille, loin des objets touristiques.',
+  metaT: "Que ramener de Marseille ? 10 souvenirs et cadeaux de Marseille | K-Reau",
+  metaD: 'Savon de Marseille, navettes, santons, pastis, carreau illustré du Vieux-Port… 10 idées de souvenir de Marseille et de cadeau marseillais authentiques, loin des objets touristiques.',
   date: '2026-10-31',
   image: '/img/03_Produits_Marseille/marseille-vieux-port.webp',
   intro: 'Le Vieux-Port, la Bonne Mère, les calanques… Marseille laisse des souvenirs forts. Encore faut-il trouver le bon objet pour les garder, ou pour les offrir. Vous vous demandez que ramener de Marseille ? Voici dix idées qui ont vraiment le goût de la ville, loin des magnets fabriqués à l’autre bout du monde.',
@@ -1068,8 +1068,8 @@ const GUIDES_TOUS = [
 {
   slug: 'idees-cadeaux-provence',
   titre: 'Idées cadeaux Provence : 8 cadeaux qui sentent le Sud',
-  metaT: "Idée cadeau Provence : 8 cadeaux provençaux originaux | K-Reau",
-  metaD: 'Lavande, huile d’olive, calissons, carreau illustré de la Sainte-Victoire ou du Ventoux… Nos idées de cadeaux provençaux originaux pour un anniversaire, Noël ou une crémaillère.',
+  metaT: "Cadeau provençal : 8 spécialités de Provence à offrir | K-Reau",
+  metaD: 'Quelle spécialité provençale offrir ? Lavande, calissons d’Aix, huile d’olive de moulin, santon ou carreau illustré de la Sainte-Victoire : 8 idées de cadeau provençal pour Noël, un anniversaire ou une crémaillère.',
   date: '2026-10-31',
   image: '/img/09_Produits_Montagnes/montagnes-sainte-victoire.webp',
   intro: 'Offrir la Provence, c’est offrir un peu de soleil, de lumière et d’art de vivre. Que ce soit pour un Provençal exilé, un amoureux du Luberon ou un ami de passage, voici huit idées cadeaux Provence qui sentent vraiment le Sud.',
@@ -1252,7 +1252,7 @@ const GUIDES_TOUS = [
 <h2>Jour 1, fin de journée : Notre-Dame de la Garde</h2>
 <p>Au coucher du soleil, montez à ${PL('marseille-notre-dame-de-la-garde','Notre-Dame de la Garde')}, la « Bonne Mère » qui veille sur la ville depuis sa colline. La vue à 360° embrasse les toits de Marseille, les îles du Frioul et le château d’If. C’est le meilleur endroit pour comprendre la géographie de la ville.</p>
 <h2>Jour 2, matin : la Corniche et le Vallon des Auffes</h2>
-<p>Longez la mer par ${PL('marseille-corniche-kennedy','la Corniche Kennedy')}, la route en balcon bordée d’un très long banc de pierre. À mi-chemin, descendez au ${PL('marseille-vallon-des-auffes','Vallon des Auffes')}, petit port de pêcheurs caché sous un pont, avec ses cabanons et ses barques colorées. Poursuivez jusqu’aux plages du ${PL('marseille-le-prado','Prado')} et à la statue du ${PL('marseille-david','David')}.</p>
+<p>Longez la mer par ${PL('marseille-corniche-kennedy','la Corniche Kennedy')}, la route en balcon bordée d’un très long banc de pierre. À mi-chemin, descendez au ${PL('marseille-vallon-des-auffes','Vallon des Auffes')}, petit port de pêcheurs caché sous un pont, avec ses cabanons et ses barques colorées (voir notre <a class="lien" href="/guides/vallon-des-auffes-marseille">guide du Vallon des Auffes</a>). Poursuivez jusqu’aux plages du ${PL('marseille-le-prado','Prado')} et à la statue du ${PL('marseille-david','David')}.</p>
 <h2>Jour 2, après-midi : les îles ou les calanques</h2>
 <p>Deux options s’offrent à vous. Depuis le Vieux-Port, une navette rejoint ${PL('marseille-chateau-d-if','le Château d’If')}, rendu célèbre par Alexandre Dumas dans Le Comte de Monte-Cristo, et ${PL('marseille-iles-du-frioul','les îles du Frioul')}, leurs criques et leur port. Ou bien, cap au sud vers le Parc national des Calanques et les calanques de ${PL('marseille-calanque-sormiou','Sormiou')} et de ${PL('marseille-calanque-morgiou','Morgiou')}. En été, l’accès est réglementé : renseignez-vous avant de partir.</p>
 <h2>Pour les amateurs d’architecture et de sport</h2>
@@ -1266,8 +1266,8 @@ const GUIDES_TOUS = [
 {
   slug: 'calanques-de-marseille-sormiou-morgiou',
   titre: 'Calanques de Marseille : Sormiou, Morgiou et les plus belles criques',
-  metaT: "Calanques de Marseille : Sormiou, Morgiou, Sugiton, En-Vau | K-Reau",
-  metaD: 'Sormiou, Morgiou, Sugiton, En-Vau : découvrez les plus belles calanques de Marseille, comment y accéder et comment garder un souvenir du Parc national des Calanques.',
+  metaT: "Calanque de Sormiou et Morgiou : accès et conseils | K-Reau",
+  metaD: 'Calanque de Sormiou, la plus grande de Marseille, Morgiou et son port, Sugiton, En-Vau : comment y accéder en saison, à pied ou en voiture, et nos conseils pour visiter les calanques de Marseille.',
   date: '2026-10-31',
   image: '/img/03_Produits_Marseille/marseille-calanque-sormiou.webp',
   intro: 'Falaises de calcaire blanc, eau turquoise, pins accrochés à la roche : les calanques sont le trésor naturel de Marseille. Entre la ville et Cassis, elles forment un paysage unique en Europe. Voici les plus belles calanques de Marseille, et quelques conseils pour les découvrir.',
@@ -1936,8 +1936,8 @@ const GUIDES_TOUS = [
 {
   slug: 'que-voir-a-aix-en-provence',
   titre: 'Que voir à Aix-en-Provence : la Rotonde, le cours Mirabeau et la Sainte-Victoire',
-  metaT: 'Que voir à Aix-en-Provence : Rotonde, cours Mirabeau | K-Reau',
-  metaD: 'La fontaine de la Rotonde, le cours Mirabeau, le vieil Aix, l’atelier de Cézanne et la Sainte-Victoire : les incontournables d’Aix-en-Provence.',
+  metaT: 'Cours Mirabeau, Rotonde : que voir à Aix-en-Provence | K-Reau',
+  metaD: 'Le cours Mirabeau et ses platanes, la fontaine de la Rotonde (1860), la fontaine Moussue, le vieil Aix, l’atelier de Cézanne et la Sainte-Victoire : que voir à Aix-en-Provence.',
   date: '2026-11-05',
   image: '/img/13_Produits_Aix/aix-la-rotonde.webp',
   intro: 'Ville d’eau, de fontaines et de lumière, Aix-en-Provence se découvre à pied, des platanes du cours Mirabeau aux places du vieil Aix. Voici ce qu’il ne faut pas manquer, de la fontaine de la Rotonde à la montagne Sainte-Victoire que Cézanne a tant peinte.',
@@ -2832,6 +2832,43 @@ const GUIDES_TOUS = [
    ['Quel cadeau de Saint-Valentin personnalisé ?', 'Un carreau sur mesure de votre lieu, d’après photo, avec vos prénoms ou une date en calligraphie, pour 34,90 €.'],
    ['Quand commander un cadeau de Saint-Valentin personnalisé ?', 'Au moins trois semaines avant le 14 février pour un carreau sur mesure, une dizaine de jours pour un lieu existant.'],
    ['Quel cadeau pour un couple ensemble depuis longtemps ?', 'Un coffret de trois carreaux réunissant les étapes de leur histoire : la rencontre, le premier voyage, la maison.']
+  ]
+},
+{
+  slug: 'vallon-des-auffes-marseille',
+  publication: '2026-12-07',
+  date: '2026-12-07',
+  titre: 'Vallon des Auffes : le petit port de pêcheurs caché sous la Corniche de Marseille',
+  metaT: "Vallon des Auffes à Marseille : histoire, accès et que voir | K-Reau",
+  metaD: 'Pointus, cabanons colorés et pont à trois arches : tout savoir sur le Vallon des Auffes à Marseille, l’origine de son nom, comment y aller en bus 83 et que voir autour.',
+  image: '/img/03_Produits_Marseille/marseille-vallon-des-auffes.webp',
+  intro: 'Sur la Corniche, on passe au-dessus sans toujours le remarquer. Pourtant, quelques marches plus bas, le Vallon des Auffes ressemble à un village de pêcheurs posé en pleine ville : des barques qui se balancent, des cabanons aux façades colorées et un grand pont de pierre qui enjambe le tout. Voici ce qu’il faut savoir pour découvrir ce coin de Marseille.',
+  corps: () => `
+<h2>Un port de pêcheurs en pleine ville</h2>
+<p>Situé dans le 7e arrondissement, entre la plage des Catalans et la baie de Malmousque, ${PL('marseille-vallon-des-auffes','le Vallon des Auffes')} est une petite crique devenue port. Une cinquantaine de cabanons s’y serrent autour d’un bassin où sont amarrés des pointus, les barques traditionnelles provençales, à côté de petits bateaux de plaisance. Le port compte 88 anneaux et n’accueille que des bateaux de huit mètres au plus. À quelques minutes du ${PL('marseille-vieux-port','Vieux-Port')}, on a pourtant l’impression d’avoir quitté la ville.</p>
+<h2>D’où vient le nom « Auffes » ?</h2>
+<p>Le nom du vallon vient de l’auffe, « auffo » en provençal : une plante, l’alfa, que l’on utilisait autrefois pour fabriquer les cordages des navires et les filets de pêche. Le nom rappelle ainsi le lien très ancien entre ce coin de côte et la mer, bien avant que la ville ne s’étende jusque-là.</p>
+<h2>Le pont de la Corniche et ses trois arches</h2>
+<p>La silhouette du vallon, c’est d’abord son pont. Construit au XIXe siècle lors de l’aménagement de la Corniche, sous la direction de l’ingénieur Jean-François Mayor de Montricher, il franchit la crique sur 60 mètres grâce à trois arches qui culminent à 17 mètres de hauteur. En haut, les voitures filent sur ${PL('marseille-corniche-kennedy','la Corniche Kennedy')} ; en bas, sous les arches, le temps semble s’être arrêté. C’est cette superposition, la route en balcon et le port minuscule, qui fait le charme du lieu et qui a inspiré notre carreau.</p>
+<h2>Que faire au Vallon des Auffes ?</h2>
+<p>On y vient d’abord pour flâner : longer le quai, regarder les pêcheurs ranger leurs filets, observer les couleurs des cabanons et des barques. Le vallon est aussi réputé pour ses restaurants de poissons et de fruits de mer, dont certains servent la bouillabaisse ; en été, mieux vaut réserver. Il n’y a pas de plage : les plus courageux passent sous les arches pour se baigner dans le petit bassin naturel que les Marseillais appellent la « piscine du Vallon », une baignade non surveillée. Le soir, montez sur le pont ou installez-vous sur les rochers pour regarder le soleil se coucher sur la mer.</p>
+<h2>Le monument aux morts de l’Armée d’Orient</h2>
+<p>À l’entrée du vallon, sur la Corniche, se dresse le monument aux morts de l’Armée d’Orient et des terres lointaines. Inauguré en 1927 par le président Gaston Doumergue, il est dominé par une statue de cinq mètres, allégorie de la Victoire, tournée vers la Méditerranée. Il est classé monument historique depuis 2009. Un arrêt s’impose avant de descendre vers le port.</p>
+<h2>Comment aller au Vallon des Auffes ?</h2>
+<p>Le vallon est facile d’accès à pied, en voiture ou en transports en commun. Le plus simple est de prendre le bus 83 : comptez environ quinze minutes depuis le Vieux-Port et vingt-cinq minutes depuis les plages du Prado. Le bus évite de chercher une place sur la Corniche aux beaux jours. À pied, la promenade le long de la mer depuis les Catalans est l’une des plus belles de Marseille.</p>
+<h2>Une balade le long de la Corniche</h2>
+<p>Le Vallon des Auffes est une étape idéale sur une promenade en bord de mer. En partant du ${PL('marseille-vieux-port','Vieux-Port')}, on longe le ${PL('marseille-fort-saint-jean','fort Saint-Jean')} et le ${PL('marseille-mucem','Mucem')}, puis on rejoint la Corniche. Après le vallon, la route continue vers Malmousque, avec la vue sur ${PL('marseille-iles-du-frioul','les îles du Frioul')} et ${PL('marseille-chateau-d-if','le château d’If')}, jusqu’au parc balnéaire du ${PL('marseille-le-prado','Prado')} et à la statue du ${PL('marseille-david','David')}. Au-dessus de vous, ${PL('marseille-notre-dame-de-la-garde','Notre-Dame de la Garde')} veille sur toute la côte. Pour un itinéraire complet, consultez notre guide <a class="lien" href="/guides/marseille-en-un-week-end">Marseille en un week-end</a>.</p>
+<h2>Nos conseils pour une visite réussie</h2>
+<p>Venez tôt le matin pour profiter du calme et de la lumière sur les façades, ou en fin de journée pour le coucher du soleil. Le vallon reste un lieu de vie : les cabanons sont habités et les bateaux sont ceux de pêcheurs et de plaisanciers, on y circule donc avec discrétion. Hors saison, il garde tout son charme, et l’on profite des terrasses sans la foule de l’été.</p>
+<h2>Garder un souvenir du Vallon des Auffes</h2>
+<p>Notre carreau ${PL('marseille-vallon-des-auffes','Le Vallon des Auffes')} dessine au trait le pont, les cabanons et les pointus, avec le nom du lieu en calligraphie, sur un carreau en céramique de 15 × 15 cm. Il fait un joli cadeau pour un Marseillais installé loin de chez lui ou pour garder la trace d’un dîner au bord de l’eau. Pour réunir plusieurs lieux de la ville, composez un <a class="lien" href="/coffrets">coffret de 3 carreaux</a> ou parcourez toute notre ${CL('marseille','collection Marseille')}.</p>`,
+  produits: ['marseille-vallon-des-auffes','marseille-corniche-kennedy','marseille-vieux-port','marseille-notre-dame-de-la-garde','marseille-iles-du-frioul','marseille-chateau-d-if','marseille-le-prado','marseille-david'],
+  motCle: 'Vallon des Auffes',
+  faq: [
+   ['Où se trouve le Vallon des Auffes ?', 'Dans le 7e arrondissement de Marseille, sous le pont de la Corniche Kennedy, entre la plage des Catalans et la baie de Malmousque, à quelques minutes du Vieux-Port.'],
+   ['Comment aller au Vallon des Auffes ?', 'À pied le long de la Corniche, ou avec le bus 83 : environ 15 minutes depuis le Vieux-Port et 25 minutes depuis les plages du Prado.'],
+   ['Pourquoi s’appelle-t-il le Vallon des Auffes ?', 'Son nom vient de l’auffe (auffo en provençal), une plante utilisée autrefois pour fabriquer les cordages des navires et les filets de pêche.'],
+   ['Peut-on se baigner au Vallon des Auffes ?', 'Il n’y a pas de plage. Certains se baignent sous les arches du pont, dans la « piscine du Vallon », mais la baignade n’y est pas surveillée.']
   ]
 }
 ];
