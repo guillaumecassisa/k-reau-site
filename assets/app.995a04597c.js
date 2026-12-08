@@ -1058,7 +1058,7 @@ const GUIDES_TOUS = [
 <h2>10. Un coffret à composer</h2>
 <p>Impossible de choisir ? Composez un ${`<a class="lien" href="/coffrets">coffret de 3 carreaux</a>`} : le Vieux-Port, la Bonne Mère et une calanque, par exemple. Il est livré dans son coffret kraft, prêt à offrir, avec la livraison offerte.</p>
 <h2>Où trouver ces souvenirs ?</h2>
-<p>Pour les produits du terroir, privilégiez les épiceries fines du centre-ville, le marché des Capucins près de Noailles ou les boutiques du Panier, où l’on trouve savons, santons et créations d’artisans locaux. Évitez les échoppes qui vendent les mêmes objets que partout ailleurs : un vrai souvenir de Marseille se reconnaît à son lien avec la ville. Et pour les carreaux K-Reau, tout se commande en ligne, avec une livraison partout en France.</p>
+<p>Pour les produits du terroir, privilégiez les épiceries fines du centre-ville, le marché des Capucins près de Noailles ou les boutiques du <a class="lien" href="/guides/quartier-du-panier-marseille">quartier du Panier</a>, où l’on trouve savons, santons et créations d’artisans locaux. Évitez les échoppes qui vendent les mêmes objets que partout ailleurs : un vrai souvenir de Marseille se reconnaît à son lien avec la ville. Et pour les carreaux K-Reau, tout se commande en ligne, avec une livraison partout en France.</p>
 <h2>Bien choisir son souvenir de Marseille</h2>
 <p>Le meilleur souvenir est celui qui rappelle un lieu précis : le quartier où l’on a vécu, le port où l’on a mangé, la calanque où l’on s’est baigné. C’est tout l’esprit de K-Reau : des <strong>carreaux d’ici</strong>, pour garder chez soi les lieux qu’on aime.</p>`,
   produits: ['marseille-vieux-port','marseille-notre-dame-de-la-garde','marseille-le-panier','marseille-calanque-sormiou','marseille-velodrome','marseille-panisse','marseille-mucem','marseille-vallon-des-auffes'],
@@ -1246,7 +1246,7 @@ const GUIDES_TOUS = [
   intro: 'Deux jours pour découvrir Marseille, c’est court, mais suffisant pour tomber amoureux de la ville. Voici un itinéraire pour visiter Marseille en un week-end, du Vieux-Port aux calanques, en passant par la Bonne Mère et la Corniche.',
   corps: () => `
 <h2>Jour 1, matin : le Vieux-Port et le Panier</h2>
-<p>Tout commence sur ${PL('marseille-vieux-port','le Vieux-Port')}, cœur historique de la ville, fondée il y a plus de 2 600 ans par des marins grecs. Le matin, les pêcheurs vendent leur poisson sur le quai des Belges, à deux pas de l’ombrière miroir qui reflète les passants. Prenez ensuite les escaliers qui grimpent vers ${PL('marseille-le-panier','le Panier')}, le plus vieux quartier de Marseille : ruelles en pente, façades colorées, ateliers d’artisans et la Vieille Charité, ancien hospice devenu lieu culturel.</p>
+<p>Tout commence sur ${PL('marseille-vieux-port','le Vieux-Port')}, cœur historique de la ville, fondée il y a plus de 2 600 ans par des marins grecs. Le matin, les pêcheurs vendent leur poisson sur le quai des Belges, à deux pas de l’ombrière miroir qui reflète les passants. Prenez ensuite les escaliers qui grimpent vers ${PL('marseille-le-panier','le Panier')}, le plus vieux quartier de Marseille : ruelles en pente, façades colorées, ateliers d’artisans et la Vieille Charité, ancien hospice devenu lieu culturel (voir notre <a class="lien" href="/guides/quartier-du-panier-marseille">guide du quartier du Panier</a>).</p>
 <h2>Jour 1, après-midi : le Mucem et le Fort Saint-Jean</h2>
 <p>Redescendez vers la mer pour rejoindre ${PL('marseille-mucem','le Mucem')}, le musée des Civilisations de l’Europe et de la Méditerranée, reconnaissable à sa résille de béton. Une passerelle le relie au ${PL('marseille-fort-saint-jean','Fort Saint-Jean')}, dont les jardins offrent l’une des plus belles vues sur l’entrée du port. Juste à côté, la cathédrale de ${PL('marseille-la-major','La Major')} impressionne par ses coupoles et ses rayures de pierre.</p>
 <h2>Jour 1, fin de journée : Notre-Dame de la Garde</h2>
@@ -2207,8 +2207,8 @@ const GUIDES_TOUS = [
 {
   slug: 'port-grimaud-venise-provencale',
   titre: 'Port Grimaud, la Venise provençale : visiter la cité lacustre',
-  metaT: 'Port Grimaud, la Venise provençale : que voir, que faire | K-Reau',
-  metaD: 'Canaux, petits ponts, maisons colorées et coches d’eau : comment visiter Port Grimaud, la cité lacustre du golfe de Saint-Tropez imaginée par François Spoerry.',
+  metaT: 'Que faire à Port Grimaud ? Visiter la Venise provençale | K-Reau',
+  metaD: 'Que faire à Port Grimaud : balade le long des canaux et des petits ponts, coche d’eau, maisons colorées… Comment visiter la cité lacustre du golfe de Saint-Tropez imaginée par François Spoerry.',
   date: '2026-11-10',
   image: '/img/14_Produits_Cote_Azur/cote-d-azur-port-grimaud.webp',
   intro: 'Au fond du golfe de Saint-Tropez, Port Grimaud ne ressemble à aucun autre port : ici, chaque maison a son bateau amarré devant la porte, et l’on passe d’un quartier à l’autre par les canaux. Voici comment découvrir la Venise provençale, à pied ou au fil de l’eau.',
@@ -2869,6 +2869,47 @@ const GUIDES_TOUS = [
    ['Comment aller au Vallon des Auffes ?', 'À pied le long de la Corniche, ou avec le bus 83 : environ 15 minutes depuis le Vieux-Port et 25 minutes depuis les plages du Prado.'],
    ['Pourquoi s’appelle-t-il le Vallon des Auffes ?', 'Son nom vient de l’auffe (auffo en provençal), une plante utilisée autrefois pour fabriquer les cordages des navires et les filets de pêche.'],
    ['Peut-on se baigner au Vallon des Auffes ?', 'Il n’y a pas de plage. Certains se baignent sous les arches du pont, dans la « piscine du Vallon », mais la baignade n’y est pas surveillée.']
+  ]
+},
+{
+  slug: 'quartier-du-panier-marseille',
+  publication: '2026-12-08',
+  date: '2026-12-08',
+  titre: 'Le quartier du Panier à Marseille : que voir dans le plus vieux quartier de la ville',
+  metaT: "Quartier du Panier à Marseille : que voir, histoire et balade | K-Reau",
+  metaD: 'Vieille Charité, place de Lenche, place des Moulins, maison Diamantée, clocher des Accoules : que voir dans le quartier du Panier, le plus vieux quartier de Marseille, et comment le visiter à pied.',
+  image: '/img/03_Produits_Marseille/marseille-le-panier.webp',
+  intro: 'Juste au-dessus du Vieux-Port, derrière l’Hôtel de Ville, un village s’accroche à la colline : ruelles en pente, escaliers, linge aux fenêtres et façades ocre, roses ou jaunes. C’est le Panier, le plus vieux quartier de Marseille, celui où la ville est née il y a plus de 2 600 ans. Voici ce qu’il faut y voir et comment le découvrir.',
+  corps: () => `
+<h2>Le berceau de Marseille</h2>
+<p>Situé dans le 2e arrondissement, au nord du ${PL('marseille-vieux-port','Vieux-Port')}, ${PL('marseille-le-panier','le Panier')} occupe l’emplacement de Massalia, la cité fondée vers 600 av. J.-C. par des Grecs venus de Phocée. Les premiers habitants se sont installés sur la butte Saint-Laurent, puis la ville s’est étendue vers la butte des Moulins. L’agora, la place publique grecque, se trouvait à l’endroit de l’actuelle place de Lenche. Se promener au Panier, c’est donc marcher sur les traces des origines de la ville.</p>
+<h2>D’où vient le nom « Panier » ?</h2>
+<p>Selon l’Office de tourisme de Marseille, le nom viendrait de l’enseigne d’une auberge, « Le Logis du Panier », installée au XVIIe siècle. Le nom aurait d’abord désigné la rue, avant de s’étendre à tout le quartier.</p>
+<h2>La Vieille Charité, chef-d’œuvre de Pierre Puget</h2>
+<p>C’est le monument incontournable du quartier. Ancien hospice destiné à accueillir les pauvres de la ville, la Vieille Charité a été dessinée par Pierre Puget, architecte du roi et enfant du quartier. La première pierre a été posée en 1671 et l’ensemble n’a été achevé qu’en 1749. Ses trois étages de galeries ouvertes entourent une cour au centre de laquelle se dresse une chapelle coiffée d’un dôme ovale. Classée monument historique en 1951 puis restaurée, elle abrite aujourd’hui le musée d’Archéologie méditerranéenne, le musée des Arts africains, océaniens et amérindiens, des expositions temporaires et un cinéma. Même sans visiter les musées, la cour vaut le détour.</p>
+<h2>Les places du Panier</h2>
+<p>Le quartier se découvre de place en place. La <strong>place de Lenche</strong>, sur l’ancienne agora grecque, doit son nom à la famille Lincio, des Corses installés au XVIe siècle qui y travaillaient le corail ; ses terrasses offrent une échappée sur la mer. Plus haut, la <strong>place des Moulins</strong> est le point culminant de la vieille ville : on y comptait une quinzaine de moulins en 1596, dont il reste quelques bases cachées dans les immeubles. Entre les deux, la petite place des Treize-Coins et ses cafés invitent à faire une pause.</p>
+<h2>Le clocher des Accoules et la montée des Accoules</h2>
+<p>Au bas du quartier, le clocher des Accoules est l’un des plus anciens repères de Marseille : sa cloche sonnait autrefois le tocsin et convoquait le Conseil de ville. L’église a été rasée à la Révolution, mais le clocher est resté debout. Tout près, la montée des Accoules, avec ses marches et ses grilles en fer forgé, est l’une des rues les plus photogéniques du Panier.</p>
+<h2>La maison Diamantée et l’hôtel de Cabre</h2>
+<p>Deux demeures rappellent l’ancien Marseille, à la limite du Vieux-Port. La maison Diamantée doit son nom à sa façade taillée en pointes de diamant ; classée monument historique en 1925, elle a échappé aux destructions de 1943. L’hôtel de Cabre, construit en 1535, est l’une des plus anciennes maisons de la ville : épargné lui aussi, il a été déplacé d’un bloc et tourné de 90° pour s’aligner sur les nouvelles rues.</p>
+<h2>1943 : la mémoire d’un quartier détruit</h2>
+<p>Du 22 au 24 janvier 1943, sur ordre des autorités allemandes, la partie basse du vieux quartier, entre le Vieux-Port et la rue Caisserie, a été évacuée puis dynamitée. Plus de 30 000 habitants ont été expulsés et quelque 1 500 immeubles détruits. Les immeubles d’après-guerre qui bordent aujourd’hui le quai du Port ont été construits à leur place. Le haut du Panier, lui, a gardé son tissu de ruelles d’Ancien Régime.</p>
+<h2>Un quartier d’artisans et d’artistes</h2>
+<p>Longtemps mal aimé, le Panier est devenu l’un des quartiers les plus vivants de Marseille. Ateliers de céramistes et de peintres, galeries, boutiques de créateurs et fresques de street art se succèdent au fil des ruelles. C’est aussi un quartier habité, où l’on croise les voisins qui discutent sur le pas de la porte : on le visite avec respect et discrétion.</p>
+<h2>Que voir autour du Panier ?</h2>
+<p>Le quartier est le point de départ idéal pour découvrir le centre historique. En contrebas, au bord de l’eau, la cathédrale ${PL('marseille-la-major','La Major')}, bâtie au XIXe siècle, se reconnaît à ses pierres rayées et à ses coupoles. Une passerelle relie le parvis de l’église Saint-Laurent au ${PL('marseille-fort-saint-jean','fort Saint-Jean')}, d’où l’on rejoint le ${PL('marseille-mucem','Mucem')}. De l’autre côté du port, ${PL('marseille-notre-dame-de-la-garde','Notre-Dame de la Garde')} domine la ville, et ${PL('marseille-canebiere','la Canebière')} part du Vieux-Port vers l’est. Pour un itinéraire complet, consultez notre guide <a class="lien" href="/guides/marseille-en-un-week-end">Marseille en un week-end</a>.</p>
+<h2>Comment visiter le Panier ?</h2>
+<p>Le Panier se visite à pied. Depuis le Vieux-Port, montez derrière l’Hôtel de Ville par les escaliers et laissez-vous guider par les ruelles : l’Office de tourisme propose un parcours d’environ 2,3 km, à faire en 1 h 30 environ. Prévoyez de bonnes chaussures, car les rues sont en pente et souvent pavées. Le matin, le quartier est calme et la lumière est belle sur les façades ; en fin d’après-midi, les terrasses de la place de Lenche s’animent. La voiture est à éviter : les rues sont étroites et le stationnement difficile.</p>
+<h2>Garder un souvenir du Panier</h2>
+<p>Notre carreau ${PL('marseille-le-panier','Le Panier')} dessine au trait les ruelles, les escaliers et le linge aux fenêtres, avec le nom du quartier en calligraphie, sur un carreau en céramique de 15 × 15 cm. Un cadeau pour un Marseillais installé loin de chez lui ou pour garder la trace d’une balade dans le vieux Marseille. Pour réunir plusieurs lieux de la ville, composez un <a class="lien" href="/coffrets">coffret de 3 carreaux</a> ou parcourez toute notre ${CL('marseille','collection Marseille')}. Et pour d’autres idées, lisez notre guide <a class="lien" href="/guides/que-ramener-de-marseille">que ramener de Marseille</a>.</p>`,
+  produits: ['marseille-le-panier','marseille-la-major','marseille-vieux-port','marseille-fort-saint-jean','marseille-mucem','marseille-notre-dame-de-la-garde','marseille-canebiere','marseille-vallon-des-auffes'],
+  motCle: 'quartier du Panier Marseille',
+  faq: [
+   ['Où se trouve le quartier du Panier ?', 'Dans le 2e arrondissement de Marseille, au nord du Vieux-Port, derrière l’Hôtel de Ville. On y monte à pied depuis le port par des escaliers et des ruelles en pente.'],
+   ['Pourquoi le Panier est-il le plus vieux quartier de Marseille ?', 'Parce qu’il occupe l’emplacement de Massalia, la cité fondée vers 600 av. J.-C. par des Grecs venus de Phocée. L’agora grecque se trouvait à l’endroit de l’actuelle place de Lenche.'],
+   ['Que voir absolument au Panier ?', 'La Vieille Charité de Pierre Puget, la place de Lenche, la place des Moulins, le clocher et la montée des Accoules, la maison Diamantée et, juste en contrebas, la cathédrale La Major.'],
+   ['Combien de temps faut-il pour visiter le Panier ?', 'Comptez environ une heure et demie pour une balade à pied d’environ 2 km dans les ruelles, et davantage si vous visitez les musées de la Vieille Charité.']
   ]
 }
 ];

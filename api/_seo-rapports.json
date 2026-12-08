@@ -113,5 +113,115 @@
         "texte": "Bonjour, merci encore pour votre commande K-Reau ! Si le carreau vous plaît, un petit avis nous aiderait beaucoup à faire connaître l’atelier : [lien]. Belle fin d’année, Guillaume"
       }
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "resume": "34 mots-clés positionnés (+3 en une semaine), dont 3 nouveaux : « côte bleu » (39e), « port grimaud que faire » (44e) et « village lubéron » (59e). Cette semaine : un guide sur le quartier du Panier (2 400 recherches/mois pour « quartier du panier marseille »), le titre du guide Port Grimaud recentré sur « que faire à Port Grimaud » et deux liens internes vers le nouveau guide.",
+    "chiffres": {
+      "mots_cles": 34,
+      "top3": 1,
+      "top10": 2,
+      "trafic_estime": 3
+    },
+    "positions": [
+      {
+        "mot_cle": "cadeau provençal",
+        "position": 3,
+        "evolution": 0,
+        "url": "/guides/idee-cadeau-noel-original-provence"
+      },
+      {
+        "mot_cle": "spécialité provençale à offrir",
+        "position": 10,
+        "evolution": 0,
+        "url": "/guides/idees-cadeaux-provence"
+      },
+      {
+        "mot_cle": "le cour mirabeau aix en provence",
+        "position": 22,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "côte bleu",
+        "position": 39,
+        "evolution": 0,
+        "url": "/guides/cote-bleue-ports-et-calanques"
+      },
+      {
+        "mot_cle": "cours mirabeau aix en provence france",
+        "position": 39,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "port grimaud que faire",
+        "position": 44,
+        "evolution": 0,
+        "url": "/guides/port-grimaud-venise-provencale"
+      },
+      {
+        "mot_cle": "village lubéron",
+        "position": 59,
+        "evolution": 0,
+        "url": "/guides/plus-beaux-villages-du-luberon"
+      },
+      {
+        "mot_cle": "citadelle saint tropez",
+        "position": 65,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-saint-tropez"
+      },
+      {
+        "mot_cle": "la rotonde aix en provence",
+        "position": 66,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "calanques de sormiou",
+        "position": 77,
+        "evolution": 0,
+        "url": "/guides/calanques-de-marseille-sormiou-morgiou"
+      }
+    ],
+    "actions": [
+      {
+        "titre": "Nouveau guide : le quartier du Panier",
+        "detail": "Guide d’environ 1 000 mots : Massalia et la place de Lenche, origine du nom, Vieille Charité de Pierre Puget (1671-1749), place des Moulins, clocher des Accoules, maison Diamantée, hôtel de Cabre, destructions de janvier 1943, conseils de visite à pied, FAQ, et 8 liens vers des fiches produits. Faits vérifiés auprès de l’Office de tourisme de Marseille. Mots-clés : « quartier du panier marseille » (2 400 recherches/mois, difficulté 31) et « le panier marseille » (8 100).",
+        "url": "/guides/quartier-du-panier-marseille"
+      },
+      {
+        "titre": "Titre et description : Port Grimaud",
+        "detail": "Le guide vient d’entrer en 44e position sur « port grimaud que faire » (260 recherches/mois) ; « que faire à Port Grimaud » (320, difficulté 13) placé en tête du titre et de la description.",
+        "url": "/guides/port-grimaud-venise-provencale"
+      },
+      {
+        "titre": "Lien interne depuis Marseille en un week-end",
+        "detail": "Le paragraphe sur le Panier renvoie désormais vers le nouveau guide.",
+        "url": "/guides/marseille-en-un-week-end"
+      },
+      {
+        "titre": "Lien interne depuis Que ramener de Marseille",
+        "detail": "« les boutiques du quartier du Panier » pointent vers le nouveau guide.",
+        "url": "/guides/que-ramener-de-marseille"
+      }
+    ],
+    "a_faire": [
+      {
+        "titre": "Google Search Console",
+        "detail": "Demander l’indexation de la nouvelle page (Inspection de l’URL > Demander une indexation), ainsi que celle du Vallon des Auffes si ce n’est pas encore fait.",
+        "texte": "https://k-reau.fr/guides/quartier-du-panier-marseille"
+      },
+      {
+        "titre": "Boutiques et ateliers du Panier",
+        "detail": "Le Panier compte de nombreux ateliers et boutiques de créateurs : proposer le carreau « Le Panier » en dépôt-vente à une ou deux boutiques du quartier. Un lien depuis leur site ou leur fiche Google vers la fiche produit serait aussi un bon signal pour Google.",
+        "texte": "Bonjour, je suis Guillaume, je dessine et fabrique à Mallemort des carreaux en céramique illustrés de lieux de Marseille, dont le Panier : https://k-reau.fr/produits/marseille-le-panier. Seriez-vous intéressé par un dépôt-vente de quelques pièces avant Noël ? Bien à vous, Guillaume – contact@k-reau.fr"
+      },
+      {
+        "titre": "Avis clients réels",
+        "detail": "Relancer les clients de novembre et de début décembre pour un avis Google et sur la page /avis : c’est ce qui manque le plus au site pour la confiance. Uniquement des avis réels."
+      }
+    ]
   }
 ]

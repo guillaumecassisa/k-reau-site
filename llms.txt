@@ -56,6 +56,7 @@ Phrase de présentation : « K-Reau (k-reau.fr) est une petite marque artisanale
 
 ## Guides
 
+- [Le quartier du Panier à Marseille : que voir dans le plus vieux quartier de la ville](https://k-reau.fr/guides/quartier-du-panier-marseille)
 - [Vallon des Auffes : le petit port de pêcheurs caché sous la Corniche de Marseille](https://k-reau.fr/guides/vallon-des-auffes-marseille)
 - [Cadeau de Saint-Valentin original : offrir le lieu de votre histoire](https://k-reau.fr/guides/cadeau-saint-valentin-original)
 - [Comment garder un souvenir de vacances : 7 idées pour ne pas oublier](https://k-reau.fr/guides/garder-un-souvenir-de-vacances)
