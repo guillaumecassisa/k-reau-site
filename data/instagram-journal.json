@@ -74,5 +74,62 @@
   "theme": "Joyeux Noël, merci",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-8527324285650189654",
   "statut": "programmé"
+ },
+ {
+  "date": "2026-12-28T10:00",
+  "slugs": [
+   "cote-bleue-martigues"
+  ],
+  "theme": "Nouveauté Martigues, Miroir aux oiseaux (carrousel 3 images)",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-6090231873553217928",
+  "statut": "programmé"
+ },
+ {
+  "date": "2026-12-30T10:00",
+  "slugs": [
+   "marseille-cassis"
+  ],
+  "theme": "Nouveauté Cassis (carrousel 3 images)",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=7400447372528668655",
+  "statut": "programmé"
+ },
+ {
+  "date": "2027-01-01T11:00",
+  "slugs": [
+   "marseille-vieux-port",
+   "les-embiez",
+   "cote-bleue-port-niolon"
+  ],
+  "theme": "Bonne année 2027, question : quel lieu en 2027 ?",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=4882428351382438105",
+  "statut": "programmé"
+ },
+ {
+  "date": "2027-01-04T10:00",
+  "slugs": [
+   "sur-mesure"
+  ],
+  "theme": "Sur mesure à partir d'une photo, 34,90 €",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=430763022173359794",
+  "statut": "programmé"
+ },
+ {
+  "date": "2027-01-06T10:00",
+  "slugs": [
+   "montagnes-sainte-victoire",
+   "montagnes-mont-ventoux"
+  ],
+  "theme": "Montagnes en janvier : Sainte-Victoire et Ventoux",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-1811168298902336081",
+  "statut": "programmé"
+ },
+ {
+  "date": "2027-01-08T10:00",
+  "slugs": [
+   "cote-d-azur-port-grimaud"
+  ],
+  "theme": "Devinette Port Grimaud, autre Venise provençale",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=7153436863743869804",
+  "statut": "programmé"
  }
 ]
