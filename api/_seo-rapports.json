@@ -205,6 +205,21 @@
         "titre": "Lien interne depuis Que ramener de Marseille",
         "detail": "« les boutiques du quartier du Panier » pointent vers le nouveau guide.",
         "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "titre": "Search Console : collection Marseille ciblée « cadeau Marseille original »",
+        "detail": "Titre, description et H1 réécrits pour « idée cadeau original Marseille », « cadeau Marseille », « objet Marseille », « souvenir de Marseille » (positions 10 à 60 dans la Search Console).",
+        "url": "/collections/marseille"
+      },
+      {
+        "titre": "Search Console : carte cadeau ciblée « bon cadeau Provence »",
+        "detail": "Titre et description réécrits (requêtes « bon cadeau Provence » en position 15 et « bon cadeau de Provence » en position 23).",
+        "url": "/carte-cadeau"
+      },
+      {
+        "titre": "Search Console : guide Luberon + section « carte des plus beaux villages »",
+        "detail": "Requête « carte plus beaux villages luberon » en position 16 : titre avec « carte » et nouvelle section reliée à la carte des lieux.",
+        "url": "/guides/plus-beaux-villages-du-luberon"
       }
     ],
     "a_faire": [
@@ -221,6 +236,10 @@
       {
         "titre": "Avis clients réels",
         "detail": "Relancer les clients de novembre et de début décembre pour un avis Google et sur la page /avis : c’est ce qui manque le plus au site pour la confiance. Uniquement des avis réels."
+      },
+      {
+        "titre": "Créer un modèle Lantosque (vallée de la Vésubie)",
+        "detail": "La Search Console montre 25 affichages sur « cadeaux lantosque » sans page dédiée : un carreau de Lantosque répondrait directement à cette recherche."
       }
     ]
   }

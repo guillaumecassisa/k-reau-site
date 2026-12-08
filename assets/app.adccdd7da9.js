@@ -29,10 +29,10 @@ const COLLECTIONS = {
   'marseille': { nom:'Marseille', titre:'Collection Marseille', cle:'Marseille', img:'/img/mises-en-scene/marseille-port.webp', w:545, h:462,
     court:'Le Vieux-Port, le Panier, les calanques, la Bonne Mère… Les lieux de la ville.',
     intro:'Du Vieux-Port aux calanques, du Panier à la Corniche, de la Bonne Mère à la Cité radieuse : les lieux de Marseille dessinés au trait, chacun avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs Marseille | Cadeau souvenir de Marseille – K-Reau',
-    seoDesc:'Carreaux en céramique illustrés de Marseille : Vieux-Port, Notre-Dame de la Garde, le Panier, la Canebière, la Corniche, calanques… Idée cadeau souvenir à 19,90 €.',
-    h1:'Carreaux décoratifs de Marseille',
-    offrir:'Un souvenir de Marseille à offrir',
+    seo:'Cadeau Marseille original : carreaux souvenirs de Marseille | K-Reau',
+    seoDesc:'Idée cadeau original de Marseille : le Vieux-Port, la Bonne Mère, le Panier, les calanques… dessinés au trait sur un carreau en céramique 15 × 15 cm. Souvenir de Marseille fait en Provence, 19,90 €.',
+    h1:'Carreaux de Marseille, l’idée cadeau originale',
+    offrir:'Un souvenir de Marseille original à offrir',
     texte:'Des carreaux en céramique de 15 × 15 cm pour garder un morceau de Marseille chez soi ou l’offrir : la Bonne Mère, le Vieux-Port, le Mucem, La Major, le Vallon des Auffes, le Château d’If, les îles du Frioul, les calanques de Sormiou et de Morgiou, le Palais Longchamp, le Panier, la Canebière, la Corniche Kennedy, le Fort Saint-Jean, la Cité radieuse, les plages du Prado et le David, la tour CMA CGM, le Vélodrome, et jusqu’au Cap Canaille à Cassis… et même la panisse. Une idée cadeau souvenir de Marseille pour les Marseillais d’ici et d’ailleurs.' },
   'cote-bleue': { nom:'La Côte Bleue', titre:'Collection Côte Bleue', cle:'Côte Bleue', img:'/img/mises-en-scene/cote-bleue-calanque.webp', w:548, h:465,
     court:'De L’Estaque à Carro, des ports et des criques à garder près de soi.',
@@ -1901,7 +1901,7 @@ const GUIDES_TOUS = [
 {
   slug: 'plus-beaux-villages-du-luberon',
   titre: 'Les plus beaux villages du Luberon : Gordes, Lourmarin, Lacoste et les autres',
-  metaT: 'Plus beaux villages du Luberon : Gordes, Lourmarin | K-Reau',
+  metaT: 'Plus beaux villages du Luberon : carte, Gordes, Lourmarin | K-Reau',
   metaD: 'Gordes, Lourmarin, Lacoste, Ansouis, Cucuron, L’Isle-sur-la-Sorgue, Fontaine-de-Vaucluse : les villages du Luberon à voir, et nos conseils pour les visiter.',
   date: '2026-11-05',
   image: '/img/12_Produits_Luberon/luberon-gordes.webp',
@@ -1909,6 +1909,8 @@ const GUIDES_TOUS = [
   corps: () => `
 <h2>Gordes, la carte postale du Luberon</h2>
 <p>Accroché à un éperon des monts de Vaucluse, face à la vallée et au Luberon, ${PL('luberon-gordes','Gordes')} empile ses maisons de pierre sèche autour d’un château Renaissance et de son église. Classé parmi les Plus Beaux Villages de France, c’est le village le plus photographié de la région. À quelques kilomètres, l’abbaye de Sénanque et ses champs de lavande forment l’autre image incontournable du Luberon.</p>
+<h2>La carte des plus beaux villages du Luberon</h2>
+<p>Pour situer les villages les uns par rapport aux autres et préparer votre itinéraire, ouvrez notre <a class="lien" href="/carte-des-lieux">carte des lieux</a> : Gordes, Lourmarin, Lacoste, Ansouis, Cucuron, Mallemort et les autres villages du Luberon y sont placés, chacun avec son carreau illustré.</p>
 <h2>Lourmarin, le village de Camus</h2>
 <p>Au pied du versant sud, ${PL('luberon-lourmarin','Lourmarin')} se reconnaît à son château Renaissance posé à l’écart du village, entre cyprès et oliviers. L’écrivain Albert Camus y a vécu ses dernières années et repose au cimetière du village. Ruelles animées, terrasses et galeries d’art en font l’un des villages les plus vivants du Luberon.</p>
 <h2>Lacoste, le village du marquis de Sade</h2>
@@ -3772,7 +3774,7 @@ function noelFiche(){
 }
 
 function vueCarteCadeau(){
-  setMeta('Carte cadeau K-Reau | Carreaux décoratifs à offrir', 'Offrez une carte cadeau K-Reau de 25 € à 100 €, valable 12 mois sur tous les carreaux, coffrets et créations sur mesure. Code reçu immédiatement.');
+  setMeta('Bon cadeau Provence : carte cadeau K-Reau de 25 à 100 €', 'Offrez un bon cadeau de Provence : la carte cadeau K-Reau de 25 € à 100 €, envoyée par e-mail dès le paiement, valable 12 mois sur tous nos carreaux des lieux du Sud, coffrets et créations sur mesure.');
   let montant = 50;
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Carte cadeau','']])}
