@@ -731,6 +731,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
         <ul>
           <li><a href="/coffrets">Coffrets &amp; trios</a></li>
           <li><a href="/sur-mesure">Carreau sur mesure</a></li>
+          <li><a href="/photo-sur-carreau">Votre photo sur un carreau</a></li>
           <li><a href="/carte-cadeau">Carte cadeau</a></li>
           <li><a href="/projet-specifique">Projet spécifique</a></li>
           <li><a href="/carte-des-lieux">La carte des lieux</a></li>
@@ -1713,7 +1714,7 @@ function inviterNewsletter(){
     if(fait) return;
     const ch = cleDepuisChemin(cheminFR());
     const couche = $('#couche');
-    if(invitationMontree || ['merci','avis','panier','sur-mesure','contact','newsletter'].includes(ch) || document.querySelector('.news-carte') || (couche && !couche.hidden && couche.innerHTML.trim()) || store.get('kreau-news', null)) return;
+    if(invitationMontree || ['merci','avis','panier','sur-mesure','photo-sur-carreau','contact','newsletter'].includes(ch) || document.querySelector('.news-carte') || (couche && !couche.hidden && couche.innerHTML.trim()) || store.get('kreau-news', null)) return;
     fait = true; clearInterval(minuteur); removeEventListener('scroll', auDefilement); document.removeEventListener('mouseout', aLaSortie);
     const d = document.createElement('aside'); d.className = 'news-carte'; d.setAttribute('aria-label', 'Inscription aux nouvelles de K-Reau');
     d.innerHTML = `<button class="fermer" type="button" aria-label="Fermer">×</button><h2>-10 % sur votre première commande</h2>
@@ -3902,7 +3903,7 @@ const GUIDES_TOUS = [
   intro: 'Les photos dorment par milliers dans nos téléphones. Les plus belles méritent mieux : un objet qu’on regarde tous les jours. Le carreau sur mesure K-Reau transforme une photo en cadeau personnalisé, dessinée à la main ou imprimée sur la céramique. Voici comment en tirer le meilleur.',
   corps: () => `
 <h2>Trois rendus au choix</h2>
-<p>Dans le formulaire du <a class="lien" href="/sur-mesure">carreau sur mesure</a>, vous choisissez le style : un dessin au trait noir, dans le style de nos carreaux de lieux ; une illustration en aquarelle, plus douce et colorée ; ou la photo imprimée telle quelle sur la céramique. Dans tous les cas, le carreau mesure 15 × 15 cm et coûte 34,90 €.</p>
+<p>Sur la fiche <a class="lien" href="/photo-sur-carreau">votre photo sur un carreau</a>, vous ajoutez votre photo et voyez l’aperçu en direct. Dans le formulaire du <a class="lien" href="/sur-mesure">carreau sur mesure</a>, vous choisissez le style : un dessin au trait noir, dans le style de nos carreaux de lieux ; une illustration en aquarelle, plus douce et colorée ; ou la photo imprimée telle quelle sur la céramique. Dans tous les cas, le carreau mesure 15 × 15 cm et coûte 34,90 €.</p>
 <h2>Imprimé, pas gravé</h2>
 <p>On parle souvent de photo « gravée » : nos carreaux sont en réalité imprimés en UV sur une céramique blanche brillante. L’impression permet des traits très fins, des couleurs, et un rendu net qui s’entretient d’un simple coup de chiffon doux. Le nom ou la date que vous ajoutez sont écrits en calligraphie sous l’image.</p>
 <h2>Quelles photos choisir ?</h2>
@@ -4436,6 +4437,97 @@ const SM_PROJETS = [
   { f:'argentine-2025', t:'Argentine 2025', alt:'Carreau K-Reau dessiné sur mesure : montagnes de Patagonie au bord d’un lac, posé dans une crédence de cuisine' },
   { f:'maldives-2026', t:'Maldives 2026', alt:'Carreau K-Reau dessiné sur mesure : bungalows sur pilotis et palmier aux Maldives, posé dans une crédence de cuisine' }
 ];
+// Fiche « Votre photo sur un carreau » : le sur-mesure en style photo, présenté comme une fiche produit
+function vuePhotoCarreau(){
+  const D = '/img/photo-sur-carreau/photo-sur-carreau', url = 'https://k-reau.fr/photo-sur-carreau';
+  const vues = [
+    { src:D+'.webp', alt:'Carreau en céramique 15 × 15 cm avec une photo de famille à la plage imprimée et le texte « Nos vacances » en calligraphie', label:'Le carreau', pos:'50% 50%' },
+    { src:D+'-salon.webp', alt:'Carreau photo personnalisé accroché au mur d’un salon, à côté d’une bougie et d’un olivier', label:'Le carreau au mur', pos:'48% 45%' },
+    { src:D+'-etagere.webp', alt:'Carreau photo personnalisé posé sur un chevalet dans une bibliothèque en bois', label:'Le carreau chez vous', pos:'52% 45%' },
+    { src:D+'-coffret.webp', alt:'Carreau photo personnalisé dans son coffret K-Reau en carton kraft', label:'Dans son coffret d’expédition', pos:'60% 72%' },
+    { src:D+'-dimensions.webp', alt:'Dimensions du carreau photo : 15 cm de largeur et 15 cm de hauteur', label:'Dimensions : 15 × 15 cm', pos:'50% 50%' }
+  ];
+  const prixSM = bfActif() ? prixBF(CONFIG.prix.surMesure) : CONFIG.prix.surMesure;
+  setMeta('Votre photo sur un carreau en céramique personnalisé | K-Reau',
+    `Votre photo imprimée sur un carreau en céramique 15 × 15 cm, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. ${prixEur(prixSM)}.`,
+    { image: D+'.webp', ld: { '@context':'https://schema.org', '@type':'Product', name:'Votre photo sur un carreau en céramique', sku:'photo-sur-carreau', url,
+      image: vues.map(v => 'https://k-reau.fr'+v.src), description:'Votre photo imprimée en UV sur un carreau en céramique blanche de 15 × 15 cm, avec le texte de votre choix en calligraphie. Visuel soumis avant impression.',
+      brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',
+      width:{ '@type':'QuantitativeValue', value:15, unitCode:'CMT' }, height:{ '@type':'QuantitativeValue', value:15, unitCode:'CMT' },
+      offers:{ '@type':'Offer', url, price: prixSM.toFixed(2), priceCurrency:'EUR', availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition', seller:{ '@type':'Organization', name:'K-Reau' },
+        shippingDetails:{ '@type':'OfferShippingDetails', shippingRate:{ '@type':'MonetaryAmount', value:'7.90', currency:'EUR' }, shippingDestination:{ '@type':'DefinedRegion', addressCountry:'FR' } } } } });
+  app.innerHTML = `
+  <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Sur mesure','/sur-mesure'],['Votre photo sur un carreau','']])}</div>
+  <div class="wrap fiche">
+    <div class="galerie">
+      <div class="galerie-cadre">
+        <button class="galerie-principale" type="button" id="g-princ" aria-label="Agrandir l’image">
+          <img src="${vues[0].src}" srcset="${D}-mini.webp 600w, ${vues[0].src} 1254w" sizes="(max-width:860px) 92vw, 640px" width="1254" height="1254" alt="${esc(vues[0].alt)}" fetchpriority="high">
+          <span class="galerie-loupe">${ICONES.loupe} Agrandir</span>
+        </button>
+        <button class="fleche fleche-prec" type="button" id="g-prec" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="fleche fleche-suiv" type="button" id="g-suiv" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="galerie-compteur" id="g-compteur" aria-live="polite">1 / ${vues.length}</span>
+      </div>
+      <div class="vignettes" role="group" aria-label="Photos du carreau">
+        ${vues.map((v,i)=>`<button class="vignette" type="button" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(v.label)}"><img src="${v.src.replace(/^\/img\//, '/img/vignettes/')}" alt="" loading="lazy" width="130" height="130" style="object-position:${v.pos}"></button>`).join('')}
+      </div>
+    </div>
+    <div class="fiche-infos">
+      <span class="eyebrow">Carreau personnalisé</span>
+      <h1>Votre photo sur un carreau</h1>
+      <p class="small muted" style="margin-top:-8px">Carreau décoratif en céramique · 15 × 15 cm</p>
+      <p class="fiche-desc">Une photo de famille, de vacances, de votre maison ou de votre animal, imprimée sur un carreau en céramique blanche, avec un nom, une date ou quelques mots en calligraphie. Un cadeau photo personnalisé qui se pose sur un meuble ou s’accroche au mur.</p>
+      <p class="prix">${prixBarre(CONFIG.prix.surMesure)}</p>
+      <form class="formulaire encart" id="form-sm" novalidate style="max-width:none">
+        <div class="sm-photos"><label for="sm-fichiers"><strong>Votre photo</strong></label>
+          <label class="sm-depot" for="sm-fichiers"><input type="file" id="sm-fichiers" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
+            <span class="sm-depot-txt"><strong>Ajouter votre photo</strong><span class="small muted">JPG ou PNG, nette et bien éclairée · jusqu’à 3 photos</span></span></label>
+          <div class="sm-vignettes" id="sm-vignettes"></div>
+          <span class="small muted">Votre photo nous est transmise en toute confidentialité et sert uniquement à réaliser votre carreau.</span>
+          <span class="err" id="sm-photos-err" aria-live="polite"></span></div>
+        <aside class="sm-apercu" aria-label="Aperçu en direct de votre carreau">
+          <span class="eyebrow">Aperçu en direct</span>
+          <div class="sm-apercu-cadre"><canvas id="sm-canvas" width="800" height="1000" role="img" aria-label="Votre carreau au mur, avec votre photo et votre texte"></canvas></div>
+          <p class="small muted" id="sm-apercu-note">${NOTES_SM.photo}</p>
+        </aside>
+        <div class="champ"><label for="sm-texte">Texte sous la photo <span class="muted" style="font-weight:400">(facultatif)</span></label><input type="text" id="sm-texte" maxlength="32" placeholder="Ex. : Nos vacances 2026"><span class="small muted">32 caractères maximum. Laissez vide pour un carreau sans texte.</span><span class="err" aria-live="polite"></span>
+          <div class="sm-polices" role="radiogroup" aria-label="Police du texte">${Object.entries(POLICES_SM).map(([k, p], i) => `<label class="sm-police"><input type="radio" name="sm-police" value="${k}" ${i ? '' : 'checked'}><span class="sm-police-ex" style="${p.css}" translate="no">La Bastide</span><span class="sm-police-nom">${p.nom}</span></label>`).join('')}</div></div>
+        <div class="champ"><label for="sm-details">Un mot pour nous <span class="muted" style="font-weight:400">(facultatif)</span></label><textarea id="sm-details" maxlength="300" placeholder="Ex. : recadrer sur les enfants, garder la mer en arrière-plan"></textarea><span class="err" aria-live="polite"></span></div>
+        <label class="consent"><input type="checkbox" id="sm-ok" required> <span>J’ai compris qu’un carreau personnalisé ne peut pas faire l’objet d’une rétractation, et que le visuel me sera soumis avant impression.</span></label>
+        <button class="btn btn-p" type="submit" style="justify-self:start">Ajouter au panier · ${prixEur(prixSM)}</button>
+        <div class="retour" aria-live="polite"></div>
+        <p class="small muted">Délai : visuel envoyé par e-mail sous 5 jours ouvrés, puis expédition sous 5 à 7 jours après votre validation. Livraison 7,90 €, offerte dès 50 € d’achat.</p>
+      </form>
+      <table class="carac">
+        <caption class="eyebrow" style="text-align:left;padding-bottom:10px">Caractéristiques</caption>
+        <tbody>
+          ${[['Dimensions','15 × 15 cm'],['Matière','Céramique'],['Finition','Céramique blanche brillante, photo imprimée en UV'],['Personnalisation','Votre photo et un texte de 32 caractères maximum, quatre écritures au choix'],['Entretien','Nettoyer avec un chiffon doux légèrement humide. Éviter les produits abrasifs.'],['Utilisation','Décoration intérieure : à poser sur un meuble ou à accrocher au mur avec une fixation adaptée'],['Livraison','Dans son coffret kraft, prêt à offrir']].map(([k,v])=>`<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <div class="prose" style="gap:10px"><h2 style="font-size:1.6rem;margin-top:8px">Comment ça marche</h2>
+        <p class="muted">Ajoutez votre photo et, si vous le souhaitez, un texte : l’aperçu vous montre le carreau au mur. Après votre commande, nous préparons le visuel (cadrage, lumière, mise en page) et vous l’envoyons par e-mail. Vous pouvez demander une retouche ; le carreau n’est imprimé qu’après votre accord, puis expédié dans son coffret.</p>
+        <p class="muted">Vous préférez un dessin ? Avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, votre photo est dessinée au trait ou en aquarelle. Besoin d’idées ? Lisez notre guide <a class="lien" href="/guides/cadeau-photo-personnalise-ceramique">cadeau photo personnalisé</a>.</p>
+      </div>
+    </div>
+  </div>`;
+  const princ = $('#g-princ'); let vueActive = 0;
+  const afficherVue = i => {
+    vueActive = (i + vues.length) % vues.length; const v = vues[vueActive], img = princ.querySelector('img');
+    img.srcset = vueActive === 0 ? `${D}-mini.webp 600w, ${v.src} 1254w` : ''; img.src = v.src; img.alt = v.alt; img.style.objectPosition = v.pos;
+    app.querySelectorAll('.vignette').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === vueActive));
+    $('#g-compteur').textContent = `${vueActive+1} / ${vues.length}`;
+  };
+  app.querySelectorAll('.vignette').forEach(b => b.addEventListener('click', () => afficherVue(+b.dataset.i)));
+  $('#g-prec').addEventListener('click', () => afficherVue(vueActive - 1));
+  $('#g-suiv').addEventListener('click', () => afficherVue(vueActive + 1));
+  $('.galerie').addEventListener('keydown', e => { if(e.key==='ArrowLeft'){ e.preventDefault(); afficherVue(vueActive-1); } if(e.key==='ArrowRight'){ e.preventDefault(); afficherVue(vueActive+1); } });
+  let x0 = null;
+  princ.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive:true });
+  princ.addEventListener('touchend', e => { if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 45){ afficherVue(vueActive + (dx < 0 ? 1 : -1)); princ.dataset.glisse = '1'; setTimeout(()=>delete princ.dataset.glisse, 300); } });
+  princ.addEventListener('click', () => { if(princ.dataset.glisse) return; ouvrirLightbox(vues[vueActive].src, vues[vueActive].alt); });
+  brancherSM('photo');
+}
 function vueSurMesure(){
   setMeta('Carreau personnalisé sur mesure : votre lieu dessiné | K-Reau', `Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique 15 × 15 cm, avec le nom de votre choix en calligraphie. ${prixEur(CONFIG.prix.surMesure)}.`);
   app.innerHTML = `
@@ -4444,7 +4536,8 @@ function vueSurMesure(){
       <div class="bloc-titre" style="margin:0"><span class="eyebrow">Carreau sur mesure</span><h1>Votre lieu, votre souvenir dessiné pour vous</h1>
       <p class="lead">La maison de famille, le village de vacances, la plage de votre enfance : nous dessinons le lieu de votre choix au trait et l’imprimons sur un carreau en céramique de 15 × 15 cm, avec le nom de votre choix en calligraphie.</p>
       <p class="offre-prix" style="font-size:1.5rem">${prixBarre(CONFIG.prix.surMesure)}</p>
-      <div class="sm-boutons"><a class="btn btn-p" href="#form-sm">Créer mon carreau</a><a class="btn btn-s" href="/projet-specifique">Projet en quantité ? Demande spécifique</a></div></div>
+      <div class="sm-boutons"><a class="btn btn-p" href="#form-sm">Créer mon carreau</a><a class="btn btn-s" href="/projet-specifique">Projet en quantité ? Demande spécifique</a></div>
+      <p class="small muted" style="margin-top:14px">Vous voulez votre photo telle quelle ? <a class="lien" href="/photo-sur-carreau">Votre photo sur un carreau</a></p></div>
       <figure class="sm-exemple" id="sm-galerie" tabindex="-1">
         <div class="galerie-cadre">
           <img id="sm-img" src="/img/sur-mesure/${SM_EXEMPLES[0].f}.webp" srcset="/img/sur-mesure/${SM_EXEMPLES[0].f}-mini.webp 700w, /img/sur-mesure/${SM_EXEMPLES[0].f}.webp ${SM_EXEMPLES[0].w}w" sizes="(max-width:860px) 100vw, 560px" width="${SM_EXEMPLES[0].w}" height="${SM_EXEMPLES[0].h}" style="aspect-ratio:${SM_EXEMPLES[0].w}/${SM_EXEMPLES[0].h}" fetchpriority="high" alt="${esc(SM_EXEMPLES[0].alt)}">
@@ -4510,6 +4603,10 @@ function vueSurMesure(){
     img.addEventListener('touchend', e => { if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 45) voir(n + (dx < 0 ? 1 : -1)); });
     SM_EXEMPLES.slice(1).forEach(e => { const p = new Image(); p.src = `/img/sur-mesure/${e.f}-mini.webp`; });
   }
+  brancherSM();
+}
+// Formulaire du carreau sur mesure (page sur mesure et fiche photo) : envoi des photos, aperçu, panier
+function brancherSM(styleFixe){
   const form = $('#form-sm');
   photosSM = []; afficherPhotosSM();
   form.addEventListener('submit', async e => {
@@ -4538,8 +4635,8 @@ function vueSurMesure(){
       btn.disabled = false; btn.textContent = lib;
     }
     Panier.ajouter({ type:'sur-mesure', ...infos, photo });
-    form.reset(); photosSM = []; styleSM = 'trait'; policeSM = 'calligraphie'; afficherPhotosSM(); majPolicesSM();
-    ret.innerHTML = `<p class="msg ok">Votre carreau sur mesure est dans le panier${photo ? ', avec vos photos' : ''}.</p>`;
+    form.reset(); photosSM = []; styleSM = styleFixe || 'trait'; policeSM = 'calligraphie'; afficherPhotosSM(); majPolicesSM();
+    ret.innerHTML = `<p class="msg ok">Votre carreau ${styleFixe === 'photo' ? 'photo' : 'sur mesure'} est dans le panier${photo ? ', avec vos photos' : ''}.</p>`;
     Panier.ouvrir();
   });
   $('#sm-fichiers').addEventListener('change', async e => {
@@ -4557,7 +4654,7 @@ function vueSurMesure(){
     const b = e.target.closest('[data-retirer]'); if(!b) return; photosSM.splice(+b.dataset.retirer, 1); afficherPhotosSM(); });
   $('#sm-texte').addEventListener('input', () => { ApercuSM.planifier(); majPolicesSM(); });
   policeSM = 'calligraphie'; document.querySelectorAll('input[name="sm-police"]').forEach(r => r.addEventListener('change', () => { policeSM = r.value; ApercuSM.planifier(); }));
-  styleSM = 'trait'; document.querySelectorAll('input[name="sm-style"]').forEach(r => r.addEventListener('change', () => { styleSM = r.value; ApercuSM.planifier(); const n = $('#sm-apercu-note'); if(n) n.textContent = NOTES_SM[styleSM]; }));
+  styleSM = styleFixe || 'trait'; document.querySelectorAll('input[name="sm-style"]').forEach(r => r.addEventListener('change', () => { styleSM = r.value; ApercuSM.planifier(); const n = $('#sm-apercu-note'); if(n) n.textContent = NOTES_SM[styleSM]; }));
   ApercuSM.init();
 }
 
@@ -4659,7 +4756,7 @@ const ApercuSM = {
     else {
       x.strokeStyle = '#B9B2A6'; x.setLineDash([10, 10]); x.lineWidth = 2; x.strokeRect(zx, zy, zl, zh); x.setLineDash([]);
       x.fillStyle = '#8A8478'; x.font = `500 ${Math.round(T * 0.036)}px Manrope, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-      const en = LANG === 'en'; x.fillText(en ? 'Add a photo of your place' : 'Ajoutez une photo de votre lieu', T / 2, zy + zh / 2 - T * 0.025); x.fillText(en ? 'to see it drawn here' : 'pour la voir dessinée ici', T / 2, zy + zh / 2 + T * 0.025);
+      const en = LANG === 'en'; const pho = styleSM === 'photo'; x.fillText(en ? (pho ? 'Add your photo' : 'Add a photo of your place') : (pho ? 'Ajoutez votre photo' : 'Ajoutez une photo de votre lieu'), T / 2, zy + zh / 2 - T * 0.025); x.fillText(en ? (pho ? 'to see it on the tile' : 'to see it drawn here') : (pho ? 'pour la voir sur le carreau' : 'pour la voir dessinée ici'), T / 2, zy + zh / 2 + T * 0.025);
     }
     // nom facultatif : sans nom, rien n'est écrit (un exemple grisé seulement tant qu'il n'y a pas de photo)
     const saisi = ($('#sm-texte') || {}).value?.trim(), nom = saisi || (ph ? '' : (LANG === 'en' ? 'Your place' : 'Votre lieu'));
@@ -5084,6 +5181,7 @@ function route(){
   else if(h==='avis') vueAvis();
   else if(h==='coffrets') vueCoffrets();
   else if(h==='sur-mesure') vueSurMesure();
+  else if(h==='photo-sur-carreau') vuePhotoCarreau();
   else if(h==='carte-cadeau') vueCarteCadeau();
   else if(h==='projet-specifique') vueProjet();
   else if(h==='revendeurs') vueRevendeurs();

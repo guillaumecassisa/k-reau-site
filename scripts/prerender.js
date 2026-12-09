@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const RACINE = path.resolve(__dirname, '..');
 const cat = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/catalogue_produits.json'), 'utf8')).filter(p => p.publie !== false);
 const collections = [...new Set(cat.map(p => p.collection_slug))].filter(c => c !== 'les-embiez' || cat.filter(p => p.collection_slug === c).length > 1);
-const pagesSimples = ['carreaux','coffrets','sur-mesure','carte-cadeau','projet-specifique','guides','notre-histoire','faq','contact','mentions-legales','cgv','livraison-retours','confidentialite','merci','panier','avis','revendeurs','carte-des-lieux','newsletter'];
+const pagesSimples = ['carreaux','coffrets','sur-mesure','photo-sur-carreau','carte-cadeau','projet-specifique','guides','notre-histoire','faq','contact','mentions-legales','cgv','livraison-retours','confidentialite','merci','panier','avis','revendeurs','carte-des-lieux','newsletter'];
 const appSrc = fs.readFileSync(path.join(RACINE, 'app.html'), 'utf8');
 // guides publiés seulement (champ « publication » ≤ aujourd'hui, heure de Paris)
 const aujourdhui = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
