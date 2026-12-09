@@ -195,19 +195,20 @@ const ICONES = {
 };
 
 /* ===== Données ===== */
-let PRODUITS = null, ERREUR = null;
+let PRODUITS = null, VARIANTES = [], ERREUR = null;
 async function charger(){
   try{
     const r = await fetch('/data/catalogue_produits.json');
     if(!r.ok) throw new Error(r.status);
     const abs = u => u ? '/'+u.replace(/^\//,'') : u;
     if(LANG === 'en' && !window.__kreauI18n) await new Promise(ok => { addEventListener('kreau-i18n', ok, { once:true }); setTimeout(ok, 4000); }); // traduction chargée avant d'afficher
-    PRODUITS = (await r.json()).filter(p => p.publie !== false).map(p => ({...p, image_principale: abs(p.image_principale), miniature: abs(p.miniature), image_detail: abs(p.image_detail), image_coffret: abs(p.image_coffret), image_dimensions: abs(p.image_dimensions), image_etagere: abs(p.image_etagere), image_en_main: abs(p.image_en_main), image_salon: abs(p.image_salon)})); ERREUR = null;
+    const tous = (await r.json()).filter(p => p.publie !== false).map(p => ({...p, image_principale: abs(p.image_principale), miniature: abs(p.miniature), image_detail: abs(p.image_detail), image_coffret: abs(p.image_coffret), image_dimensions: abs(p.image_dimensions), image_etagere: abs(p.image_etagere), image_en_main: abs(p.image_en_main), image_salon: abs(p.image_salon)})); ERREUR = null;
+    VARIANTES = tous.filter(p => p.variante_de); PRODUITS = tous.filter(p => !p.variante_de);
   }catch(e){ ERREUR = e; }
   document.querySelectorAll('[data-coll]').forEach(el => el.hidden = !collPubliee(el.dataset.coll));
   route();
 }
-const parSlug = s => PRODUITS?.find(p => p.slug === s);
+const parSlug = s => PRODUITS?.find(p => p.slug === s) || VARIANTES.find(p => p.slug === s);
 const COLLS_PRINCIPALES = ['marseille','cote-bleue','aix-en-provence','luberon','cote-d-azur','montagnes-du-sud','alpes','chateaux'];
 const ORDRE_COLLS = [...COLLS_PRINCIPALES, 'les-embiez'];
 // une collection n'apparaît que si elle contient au moins un carreau publié
@@ -614,6 +615,15 @@ function trioHTML(p){
   </div>`;
 }
 
+function versionsHTML(p){
+  const base = parSlug(p.variante_de || p.slug);
+  const vs = [base, ...VARIANTES.filter(v => v.variante_de === base?.slug)].filter(Boolean);
+  if(vs.length < 2) return '';
+  return `<div class="versions" role="group" aria-label="Version du carreau" style="margin:-4px 0 18px">
+    <p class="small muted" style="margin-bottom:8px">Version</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:300px">${vs.map(v => `<a class="choix" style="text-decoration:none" href="/produits/${esc(v.slug)}"${v.slug===p.slug?' aria-current="page"':''}><img src="${esc(v.miniature)}" alt="" width="150" height="150" loading="lazy"><span><strong>${esc(v.version || (v.variante_de ? 'En couleur' : 'Noir et blanc'))}</strong><br>${prixEur(prixDe(v.slug))}</span></a>`).join('')}</div>
+  </div>`;
+}
 function vueProduit(slug){
   if(PRODUITS && parSlug(slug)) suivre('fiche', [slug]);
   if(!PRODUITS){ app.innerHTML = `<div class="wrap" style="padding-block:80px"><div class="grille">${grilleHTML([])}</div></div>`; return; }
@@ -672,6 +682,7 @@ function vueProduit(slug){
       <p class="small muted" style="margin-top:-8px">Carreau décoratif en céramique · 15 × 15 cm</p>
       <p class="fiche-desc">${esc(p.description)}</p>
       ${prix ? `<p class="prix">${prix}</p>` : ''}
+      ${versionsHTML(p)}
       ${prix ? `<p class="livraison-estimee" id="livraison-estimee"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><strong>${livraisonEstimee()}</strong><br><span class="small muted">si vous commandez aujourd’hui · expédition sous 5 à 7 jours, livraison en ${LANG === 'en' ? 'Europe' : 'France'}</span></span></p>
       <p class="noel-fiche" id="noel-fiche" hidden></p>` : ''}
       ${LIVE && prix ? `
