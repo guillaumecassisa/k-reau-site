@@ -242,5 +242,74 @@
         "detail": "La Search Console montre 25 affichages sur « cadeaux lantosque » sans page dédiée : un carreau de Lantosque répondrait directement à cette recherche."
       }
     ]
+  },
+  {
+    "date": "2026-12-09",
+    "resume": "Campagne « cadeaux personnalisés » demandée par Guillaume : 7 nouveaux guides, une fiche « Votre photo sur un carreau » et des liens dans le pied de page de tout le site.",
+    "chiffres": {
+      "mots_cles": null,
+      "top3": null,
+      "top10": null,
+      "trafic_estime": null
+    },
+    "positions": [],
+    "actions": [
+      {
+        "titre": "Guide : cadeau mamie personnalisé",
+        "detail": "Nouveau guide ciblant « cadeau mamie personnalisé (590/mois, « cadeau mamie » 4 400) », avec liens vers le sur mesure, les coffrets et les fiches.",
+        "url": "/guides/cadeau-mamie-grands-parents-personnalise"
+      },
+      {
+        "titre": "Guide : cadeau famille personnalisé",
+        "detail": "Nouveau guide ciblant « cadeau famille personnalisé (720/mois) », avec liens vers le sur mesure, les coffrets et les fiches.",
+        "url": "/guides/cadeau-famille-personnalise"
+      },
+      {
+        "titre": "Guide : cadeau baptême",
+        "detail": "Nouveau guide ciblant « cadeau baptême (1 000/mois) », avec liens vers le sur mesure, les coffrets et les fiches.",
+        "url": "/guides/cadeau-bapteme-personnalise"
+      },
+      {
+        "titre": "Guide : cadeau couple personnalisé",
+        "detail": "Nouveau guide ciblant « cadeau couple personnalisé (1 600/mois) », avec liens vers le sur mesure, les coffrets et les fiches.",
+        "url": "/guides/cadeau-couple-personnalise"
+      },
+      {
+        "titre": "Guide : cadeau meilleure amie",
+        "detail": "Nouveau guide ciblant « cadeau meilleure amie (2 400/mois) », avec liens vers le sur mesure, les coffrets et les fiches.",
+        "url": "/guides/cadeau-meilleure-amie-bff"
+      },
+      {
+        "titre": "Guide : plaque maison personnalisée",
+        "detail": "Nouveau guide ciblant « plaque maison personnalisée (880/mois) », avec liens vers le sur mesure, les coffrets et les fiches.",
+        "url": "/guides/plaque-maison-personnalisee"
+      },
+      {
+        "titre": "Guide : cadeau photo personnalisé",
+        "detail": "Nouveau guide ciblant « cadeau photo personnalisé (1 900/mois) », avec liens vers le sur mesure, les coffrets et les fiches.",
+        "url": "/guides/cadeau-photo-personnalise-ceramique"
+      },
+      {
+        "titre": "Fiche « Votre photo sur un carreau »",
+        "detail": "Nouvelle page produit (34,90 €) avec 5 photos, envoi de photo, aperçu en direct et ajout au panier.",
+        "url": "/photo-sur-carreau"
+      },
+      {
+        "titre": "Pied de page : « Idées cadeaux personnalisés »",
+        "detail": "10 liens sur toutes les pages : mamie, famille, naissance, baptême, couple, meilleure amie, crémaillère, plaque de maison, photo, souvenir de Provence.",
+        "url": "/"
+      },
+      {
+        "titre": "Titres : naissance et souvenir de Provence",
+        "detail": "Titres des guides naissance (« bébé ») et cadeau personnalisé Sud (« souvenir de Provence ») retravaillés.",
+        "url": "/guides/cadeau-naissance-original-personnalise"
+      }
+    ],
+    "a_faire": [
+      {
+        "titre": "Demander l’indexation des nouvelles pages",
+        "detail": "Dans Search Console, inspecter /photo-sur-carreau et les 7 nouveaux guides, puis « Demander une indexation »."
+      }
+    ]
   }
 ]
