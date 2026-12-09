@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<script>if(/^\/en(\/|$)/.test(location.pathname)){document.documentElement.lang="en";var t=document.createElement("script");t.id="i18n-js";t.src="/assets/i18n-en.19ec793f05.js";document.head.appendChild(t);}</script>
+<script>if(/^\/en(\/|$)/.test(location.pathname)){document.documentElement.lang="en";var t=document.createElement("script");t.id="i18n-js";t.src="/assets/i18n-en.c03b035d05.js";document.head.appendChild(t);}</script>
 <meta name="p:domain_verify" content="4ce472af7cf6db5c3630e0afcc8f43d1">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://k-reau.fr/mentions-legales">
@@ -411,6 +411,15 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--mer);outline-off
 .choix[aria-pressed="true"],.choix[aria-current="page"]{outline:2px solid var(--olivier);outline-offset:-2px}
 .choix[aria-pressed="true"]::after,.choix[aria-current="page"]::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--olivier);color:var(--blanc);display:grid;place-items:center;font-size:.8rem;font-weight:700}
 .choix:disabled{opacity:.45;cursor:not-allowed}
+.options-fiche{display:grid;gap:14px;margin:-4px 0 6px}
+.opt-ligne{display:grid;gap:8px}
+.opt-titre{font-size:.82rem;font-weight:600;color:var(--doux,#5E5A52)}
+.opt-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.opt{position:relative;display:grid;gap:2px;align-content:start;padding:11px 14px;border:1.5px solid var(--joint);background:var(--blanc);border-radius:var(--r);cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){border-color:var(--olivier);box-shadow:inset 0 0 0 1px var(--olivier)}
+.opt:has(input:focus-visible){outline:2px solid var(--olivier);outline-offset:2px}
+.opt-nom{font-weight:600}.opt-detail{font-size:.8rem;color:var(--doux,#5E5A52)}.opt-prix{font-size:.85rem;font-weight:700;color:var(--olivier)}
 .barre-coffret{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 16px;background:var(--encre);color:var(--ceramique);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
 .barre-coffret .places{display:flex;gap:6px}
 .barre-coffret .place{width:44px;height:44px;border:1px dashed rgba(247,245,240,.4);overflow:hidden}
@@ -730,6 +739,10 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
         <div class="champ"><label for="sm-texte">Text under the photo <span class="muted" style="font-weight:400">(optional)</span></label><input type="text" id="sm-texte" maxlength="32" placeholder="Ex. : Nos vacances 2026"><span class="small muted">32 characters maximum. Leave empty for a tile without text.</span><span class="err" aria-live="polite"></span>
           <div class="sm-polices" role="radiogroup" aria-label="Écriture du texte"><label class="sm-police"><input type="radio" name="sm-police" value="calligraphie" checked=""><span class="sm-police-ex" style="font-family:'Great Vibes',cursive;font-size:1.45rem" translate="no">La Bastide</span><span class="sm-police-nom">Calligraphy</span></label><label class="sm-police"><input type="radio" name="sm-police" value="elegante"><span class="sm-police-ex" style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500" translate="no">La Bastide</span><span class="sm-police-nom">Elegant</span></label><label class="sm-police"><input type="radio" name="sm-police" value="capitales"><span class="sm-police-ex" style="font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em" translate="no">La Bastide</span><span class="sm-police-nom">Capitals</span></label><label class="sm-police"><input type="radio" name="sm-police" value="moderne"><span class="sm-police-ex" style="font-family:Manrope,sans-serif;font-size:1rem;font-weight:500" translate="no">La Bastide</span><span class="sm-police-nom">Modern</span></label></div></div>
         <div class="champ"><label for="sm-details">A note for us <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="sm-details" maxlength="300" placeholder="Ex. : recadrer sur les enfants, garder la mer en arrière-plan"></textarea><span class="err" aria-live="polite"></span></div>
+        <div class="options-fiche"><div class="opt-ligne"><span class="opt-titre">Size</span><div class="opt-choix" role="radiogroup" aria-label="Size">
+    <label class="opt"><input type="radio" name="taille-sm" value="15" checked=""><span class="opt-nom">Classic</span><span class="opt-detail">15 × 15 cm (about 6 × 6 in)</span><span class="opt-prix">€34.90</span></label>
+    <label class="opt"><input type="radio" name="taille-sm" value="10"><span class="opt-nom">Small</span><span class="opt-detail">10 × 10 cm</span><span class="opt-prix">€30.90</span></label>
+  </div></div></div>
         <label class="consent"><input type="checkbox" id="sm-ok" required=""> <span>I understand that a personalised tile cannot be returned under the withdrawal right, and that the design will be sent to me for approval before printing.</span></label>
         <button class="btn btn-p" type="submit" style="justify-self:start">Add to basket · €34.90</button>
         <div class="retour" aria-live="polite"></div>
@@ -835,7 +848,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
 
 <div id="couche"></div>
 
-<script src="/assets/app.6f7dbe3daa.js" defer=""></script>
+<script src="/assets/app.9ba2b2b973.js" defer=""></script>
 
 
 

@@ -57,22 +57,30 @@ module.exports = async function handler(req, res) {
   const items = []; const resume = []; const cartes = []; let physique = 0; let surMesure = 0; const smDetails = [];
   for (const l of lignes) {
     const type = l.type || 'carreau';
+    const petit = l.taille === '10';   // format 10 × 10 cm (le 15 × 15 cm reste le format par défaut)
+    const T10 = petit ? ' · 10 × 10 cm' : '';
     if (type === 'carreau' && PRODUITS[l.slug]) {
-      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: prixCarreau(l.slug), product_data: { name: `Carreau K-Reau · ${PRODUITS[l.slug].nom}`, images: [image(l.slug)] } } });
-      physique += prixCarreau(l.slug) * q(l); resume.push(`${l.slug}x${q(l)}`);
+      const pu = prixCarreau(l.slug) - (petit ? PRIX.reduction10 : 0);
+      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: pu, product_data: { name: `Carreau K-Reau · ${PRODUITS[l.slug].nom}${T10}`, images: [image(l.slug)] } } });
+      physique += pu * q(l); resume.push(`${l.slug}${petit ? '@10' : ''}x${q(l)}`);
     } else if (type === 'coffret' && Array.isArray(l.slugs) && l.slugs.length === 3 && l.slugs.every(s => PRODUITS[s])) {
       const noms = l.slugs.map(s => PRODUITS[s].nom);
-      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: prixCoffret(l.slugs), product_data: {
-        name: `Coffret 3 carreaux K-Reau${l.nom ? ' · ' + texte(l.nom, 40) : ''}`, description: noms.join(' · '), images: l.slugs.map(image) } } });
-      physique += prixCoffret(l.slugs) * q(l); resume.push(`coffret(${l.slugs.join('+')})x${q(l)}`);
+      const pc = petit ? PRIX.coffret10 : prixCoffret(l.slugs);
+      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: pc, product_data: {
+        name: `Coffret 3 carreaux K-Reau${l.nom ? ' · ' + texte(l.nom, 40) : ''}${T10}`, description: noms.join(' · '), images: l.slugs.map(image) } } });
+      physique += pc * q(l); resume.push(`coffret(${l.slugs.join('+')})x${q(l)}${petit ? '@10' : ''}`);
     } else if (type === 'sur-mesure') {   // le nom en calligraphie est facultatif
       surMesure++;
       const style = { trait: 'Dessin au trait', photo: 'Photo originale', aquarelle: 'Aquarelle', carte: 'Carte du lieu de rencontre' }[l.style] || 'Dessin au trait';
       const police = { calligraphie: 'Calligraphie', elegante: 'Élégante', capitales: 'Capitales', moderne: 'Moderne' }[l.police] || 'Calligraphie';
       const desc = `Style : ${style} · ${texte(l.texte, 40) ? `Texte : « ${texte(l.texte, 40)} » (police ${police})` : 'Sans nom'}${l.lieu ? ' · Lieu : ' + texte(l.lieu, 120) : ''}${l.details ? ' · ' + texte(l.details, 300) : ''}${l.photo ? ' · Photo : ' + texte(l.photo, 200) : ''}`;
-      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: PRIX.surMesure, product_data: { name: 'Carreau K-Reau sur mesure', description: desc.slice(0, 480) } } });
-      physique += PRIX.surMesure * q(l); resume.push(`sur-mesure(${texte(l.texte, 40) || 'sans nom'})x${q(l)}`);
+      const ps = petit ? PRIX.surMesure10 : PRIX.surMesure;
+      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: ps, product_data: { name: `Carreau K-Reau sur mesure${T10}`, description: desc.slice(0, 480) } } });
+      physique += ps * q(l); resume.push(`sur-mesure(${texte(l.texte, 40) || 'sans nom'})x${q(l)}`);
       smDetails.push(desc);
+    } else if (type === 'attache') {
+      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: PRIX.attache, product_data: { name: 'Attache murale adhésive', description: 'À coller au dos du carreau, pour l’accrocher sans percer' } } });
+      physique += PRIX.attache * q(l); resume.push(`attache x${q(l)}`);
     } else if (type === 'chevalet') {
       items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: PRIX.chevalet, product_data: { name: 'Chevalet trépied en bois brut', description: 'Support pour carreau · L 8 × H 15 cm' } } });
       physique += PRIX.chevalet * q(l); resume.push(`chevalet x${q(l)}`);
@@ -98,7 +106,7 @@ module.exports = async function handler(req, res) {
         const nom = it.price_data.product_data.name;
         if (/^Carte cadeau/.test(nom)) continue;
         const ua = it.price_data.unit_amount; it.price_data.unit_amount = ua - Math.round(ua * BF.pct / 100);
-        if (/^Carreau K-Reau · |^Chevalet/.test(nom)) it.price_data.product_data.description = `Prix ${BF.nom} -25 %`;
+        if (/^Carreau K-Reau · |^Chevalet|^Attache/.test(nom)) it.price_data.product_data.description = `Prix ${BF.nom} -25 %`;
       }
     }
   }
@@ -109,7 +117,7 @@ module.exports = async function handler(req, res) {
     if (deja) return res.status(400).json({ erreur: corps.lang === 'en' ? 'This code has already been used or has expired' : 'Ce code a déjà été utilisé ou a expiré' });
     // un seul carreau à l'unité (le plus cher du panier) et un seul accessoire (chevalet)
     const plusCher = re => Math.max(0, ...items.filter(it => re.test(it.price_data.product_data.name)).map(it => it.price_data.unit_amount));
-    carreauxOfferts = plusCher(/^Carreau K-Reau · /) + plusCher(/^Chevalet/);
+    carreauxOfferts = plusCher(/^Carreau K-Reau · /) + plusCher(/^Chevalet|^Attache/);
     if (!carreauxOfferts) return res.status(400).json({ erreur: corps.lang === 'en' ? 'This code applies to one single tile and one accessory: add a tile to your basket' : 'Ce code s’applique à un carreau à l’unité et un accessoire (pas aux coffrets) : ajoutez un carreau à votre panier' });
     codeCarreaux = code; code = '';
   }

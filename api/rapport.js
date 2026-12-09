@@ -53,7 +53,7 @@ function lire(s) {
     if (/^Carreau K-Reau · /.test(nom)) { type = 'carreau'; modele = nom.replace(/^Carreau K-Reau · /, ''); modeles = [modele]; }
     else if (/^Coffret/.test(nom)) { type = 'coffret'; modeles = desc.split(' · ').filter(Boolean); detail = desc; }
     else if (/sur mesure/i.test(nom)) { type = 'sur-mesure'; modele = 'Carreau sur mesure'; detail = desc; }
-    else if (/^Chevalet/.test(nom)) { type = 'accessoire'; }
+    else if (/^Chevalet|^Attache/.test(nom)) { type = 'accessoire'; }
     else if (/^Carte cadeau/.test(nom)) { type = 'carte'; detail = 'Code envoyé par e-mail (pas d’envoi postal)'; }
     return { q: l.quantity || 1, type, nom, modele, detail, modeles, montant: l.amount_total || 0 };
   });

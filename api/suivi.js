@@ -3,7 +3,7 @@
 // Le navigateur n'envoie chaque étape qu'une fois par visite (sessionStorage), et la durée de la visite au départ du visiteur.
 // Fiches vues et ajouts au panier sont aussi comptés par produit (une fois par visite et par produit).
 const { base, origineAutorisee, tropDeRequetes, PRODUITS } = require('./_commun');
-const AUTRES = ['coffret', 'sur-mesure', 'chevalet', 'carte-cadeau'];   // articles du panier qui ne sont pas des fiches carreaux
+const AUTRES = ['coffret', 'sur-mesure', 'chevalet', 'attache', 'carte-cadeau'];   // articles du panier qui ne sont pas des fiches carreaux
 const ETAPES = ['visite', 'fiche', 'panier', 'paiement'];
 const SOURCES = ['pinterest', 'instagram', 'facebook', 'google', 'newsletter', 'direct', 'autre'];
 const ROBOTS = /bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|pinterest\/|bingpreview/i;

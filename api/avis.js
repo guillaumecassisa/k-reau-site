@@ -10,9 +10,9 @@ const { PRODUITS, stripe, base, payee, signatureOk, texte, echap, envoyerMail, o
 function carreauxDeLaCommande(panier) {
   const slugs = [];
   for (const t of String(panier || '').split(',')) {
-    let m = t.match(/^coffret\(([a-z0-9+-]+)\)x\d+$/);
+    let m = t.match(/^coffret\(([a-z0-9+-]+)\)x\d+(@10)?$/);
     if (m) { m[1].split('+').forEach(s => PRODUITS[s] && slugs.push(s)); continue; }
-    m = t.match(/^([a-z0-9-]+)x\d+$/);
+    m = t.match(/^([a-z0-9-]+)(?:@10)?x\d+$/);
     if (m && PRODUITS[m[1]]) slugs.push(m[1]);
   }
   return [...new Set(slugs)];

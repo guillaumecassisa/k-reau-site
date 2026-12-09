@@ -8,6 +8,10 @@ const PRIX = {
   coffret: 5490,          // 3 carreaux au choix (au lieu de 3 × 19,90 €)
   surMesure: 3490,
   chevalet: 290,          // chevalet trépied en bois brut (accessoire)
+  attache: 200,           // attache murale adhésive (accessoire)
+  reduction10: 400,       // format 10 × 10 cm : 4 € de moins par carreau (15,90 € ; 17,90 € en couleur)
+  coffret10: 4290,        // coffret de 3 carreaux en 10 × 10 cm
+  surMesure10: 3090,      // sur mesure en 10 × 10 cm
   cartes: [2500, 5000, 7500, 10000]
 };
 const PRODUITS = Object.fromEntries(CATALOGUE.filter(p => p.publie !== false).map(p => [p.slug, p]));
