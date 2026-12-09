@@ -247,13 +247,13 @@ function carte(p, eager=false){
 // Dernière carte de chaque collection : le carreau sur mesure, qui renvoie vers le module de création
 function carteSurMesure(){
   return `<article class="carte carte-sm">
-    <a class="carte-img" href="/sur-mesure#form-sm" tabindex="-1" aria-hidden="true">${bfActif() ? '<span class="badge-bf">-25 %</span>' : ''}
+    <a class="carte-img" href="/sur-mesure?ajout=dessin" tabindex="-1" aria-hidden="true">${bfActif() ? '<span class="badge-bf">-25 %</span>' : ''}
       <img src="/img/sur-mesure/photo-vers-carreau-mini.webp" width="600" height="600" alt="Une photo de maison transformée en carreau dessiné au trait" loading="lazy" decoding="async">
     </a>
     <span class="carte-coll">Sur mesure</span>
-    <h3><a href="/sur-mesure#form-sm">Votre lieu, dessiné pour vous</a></h3>
+    <h3><a href="/sur-mesure?ajout=dessin">Votre lieu, dessiné pour vous</a></h3>
     <span class="carte-prix">${prixBarre(CONFIG.prix.surMesure)}</span>
-    <a class="btn btn-s" href="/sur-mesure#form-sm">Créer mon carreau</a>
+    <a class="btn btn-s" href="/sur-mesure?ajout=dessin">Créer mon carreau</a>
   </article>`;
 }
 function grilleHTML(list){
@@ -629,25 +629,25 @@ function trioHTML(p){
 
 // Maquette « pour se rendre compte de la taille » : photo d'une étagère provençale (mur vide), sur laquelle on pose
 // un carreau blanc à l'échelle (30,3 px par cm) avec le dessin de la fiche : sur l'étagère, sur son chevalet ou accroché au mur.
-const MQ = { pxcm: 30.33, sol: 757, cx: 920 };
+const MQ = { pxcm: 22.5, sol: 930, cx: 628, haut: 250, attache: 610 };
 function maquetteHTML(p){
   return `<figure class="maquette" aria-label="Le carreau à l’échelle sur une étagère">
-    <svg viewBox="0 0 1754 896" role="img" aria-labelledby="mq-titre"><title id="mq-titre">Le carreau ${esc(p.nom)} à l’échelle, sur une étagère</title>
+    <svg viewBox="0 ${MQ.haut} 1254 860" role="img" aria-labelledby="mq-titre"><title id="mq-titre">Le carreau ${esc(p.nom)} à l’échelle, sur une étagère</title>
       <defs>
         <filter id="mq-ombre" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="12" dy="8" stdDeviation="10" flood-color="#3B2A1A" flood-opacity=".28"/></filter>
         <linearGradient id="mq-brillant" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#E8E1D6" stop-opacity=".35"/></linearGradient>
         <linearGradient id="mq-bois" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A8794A"/><stop offset=".5" stop-color="#C79A68"/><stop offset="1" stop-color="#9A6C3F"/></linearGradient>
       </defs>
-      <image href="/img/maquette/etagere-provence.webp" width="1754" height="896"/>
+      <image href="/img/maquette/etagere-provence.webp" width="1254" height="1254"/>
       <g id="mq-carreau"></g>
     </svg>
   </figure>`;
 }
-function majMaquette(p, taille, support){
+function majMaquette(p, taille, support, face){
   const g = $('#mq-carreau'); if(!g) return;
   const cm = taille === '10' ? 10 : 15, c = cm * MQ.pxcm, ep = 9, cx = MQ.cx, sol = MQ.sol;
   let x = cx - c / 2, y, extra = '';
-  if(support === 'attache') y = 470 - c / 2;
+  if(support === 'attache') y = MQ.attache - c / 2;
   else if(support === 'chevalet'){
     y = sol - 34 - c; const h = c + 90;   // chevalet trépied en bois, derrière le carreau
     extra = `<g stroke-linecap="round" filter="url(#mq-ombre)"><path d="M${cx - c * .42} ${sol} L${cx - 6} ${sol - h}" stroke="url(#mq-bois)" stroke-width="14"/><path d="M${cx + c * .42} ${sol} L${cx + 6} ${sol - h}" stroke="url(#mq-bois)" stroke-width="14"/>
@@ -657,15 +657,13 @@ function majMaquette(p, taille, support){
   const bleu = '#22324A', txt = (t, tx, ty, s = 34) => `<text x="${tx}" y="${ty}" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-weight="600" font-size="${s}" fill="${bleu}" stroke="#EADDD2" stroke-width="18" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
   const fleche = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), t = (X, Y, s) => `M${X} ${Y} l${(Math.cos(a + s) * 16).toFixed(1)} ${(Math.sin(a + s) * 16).toFixed(1)}`;
     return `<path d="M${x1} ${y1} L${x2} ${y2} ${t(x1, y1, -.45 + 0)} ${t(x1, y1, .45)} ${t(x2, y2, Math.PI - .45)} ${t(x2, y2, Math.PI + .45)}" stroke="${bleu}" stroke-width="3" fill="none" stroke-linecap="round"/>`; };
-  const yh = y - 40, xv = x - 42;
-  const cotes = `<g>${fleche(x, yh, x + c, yh)}${txt(cm + ' cm', cx, yh + 12)}
-    ${fleche(xv, y, xv, y + c)}${txt(cm + ' cm', xv, y + c / 2 + 12)}
-    <path d="M${x} ${yh + 8} V${y - 6} M${x + c} ${yh + 8} V${y - 6} M${xv + 8} ${y} H${x - 6} M${xv + 8} ${y + c} H${x - 6}" stroke="${bleu}" stroke-width="1.6" stroke-dasharray="5 5"/></g>`;
-  const etiquette = `<g><rect x="${cx - 215}" y="58" width="430" height="122" rx="61" fill="#F6F1E8" opacity=".94"/>${txt('Format carreau', cx, 104, 34).replace('stroke-width="18"','stroke-width="0"')}${txt(cm + ' × ' + cm + ' cm', cx, 155, 48).replace('stroke-width="18"','stroke-width="0"')}</g>`;
+  const yh = y - 34;
+  const cotes = `<g>${fleche(x, yh, x + c, yh)}${txt(cm + ' × ' + cm + ' cm', cx, yh - 16, 40)}<path d="M${x} ${yh + 8} V${y - 6} M${x + c} ${yh + 8} V${y - 6}" stroke="${bleu}" stroke-width="1.6" stroke-dasharray="5 5"/></g>`;
+  const etiquette = '';
   g.innerHTML = `${extra}<g filter="url(#mq-ombre)">
       <rect x="${x}" y="${y}" width="${c}" height="${c + ep}" rx="7" fill="#DDD6CB"/>
       <rect x="${x}" y="${y}" width="${c}" height="${c}" rx="7" fill="#FBFAF6"/></g>
-    <svg x="${x + c * .02}" y="${y + c * .02}" width="${c * .96}" height="${c * .96}" viewBox="57 64 492 485" preserveAspectRatio="none" style="mix-blend-mode:multiply"><image href="${esc(m)}" width="600" height="600"/></svg>
+    <svg x="${x + c * .02}" y="${y + c * .02}" width="${c * .96}" height="${c * .96}" viewBox="${face ? '0 0 1000 1000' : '57 64 492 485'}" preserveAspectRatio="none" style="mix-blend-mode:multiply"><image href="${esc(face || m)}" width="${face ? 1000 : 600}" height="${face ? 1000 : 600}"/></svg>
     <rect x="${x}" y="${y}" width="${c}" height="${c}" rx="7" fill="url(#mq-brillant)" stroke="#E6DFD4" stroke-width="2"/>
     ${cotes}${etiquette}`;
 }
@@ -3192,7 +3190,7 @@ const GUIDES_TOUS = [
   intro: 'Les photos dorment par milliers dans nos téléphones. Les plus belles méritent mieux : un objet qu’on regarde tous les jours. Le carreau sur mesure K-Reau transforme une photo en cadeau personnalisé, dessinée à la main ou imprimée sur la céramique. Voici comment en tirer le meilleur.',
   corps: () => `
 <h2>Trois rendus au choix</h2>
-<p>Sur la fiche <a class="lien" href="/photo-sur-carreau">votre photo sur un carreau</a>, vous ajoutez votre photo et voyez l’aperçu en direct. Dans le formulaire du <a class="lien" href="/sur-mesure">carreau sur mesure</a>, vous choisissez le style : un dessin au trait noir, dans le style de nos carreaux de lieux ; une illustration en aquarelle, plus douce et colorée ; ou la photo imprimée telle quelle sur la céramique. Dans tous les cas, le carreau mesure 15 × 15 cm et coûte 34,90 €.</p>
+<p>Sur la fiche <a class="lien" href="/sur-mesure?ajout=image">votre photo sur un carreau</a>, vous ajoutez votre photo et voyez l’aperçu en direct. Dans le formulaire du <a class="lien" href="/sur-mesure">carreau sur mesure</a>, vous choisissez le style : un dessin au trait noir, dans le style de nos carreaux de lieux ; une illustration en aquarelle, plus douce et colorée ; ou la photo imprimée telle quelle sur la céramique. Dans tous les cas, le carreau mesure 15 × 15 cm et coûte 34,90 €.</p>
 <h2>Imprimé, pas gravé</h2>
 <p>On parle souvent de photo « gravée » : nos carreaux sont en réalité imprimés en UV sur une céramique blanche brillante. L’impression permet des traits très fins, des couleurs, et un rendu net qui s’entretient d’un simple coup de chiffon doux. Le nom ou la date que vous ajoutez sont écrits en calligraphie sous l’image.</p>
 <h2>Quelles photos choisir ?</h2>
@@ -3739,7 +3737,7 @@ const SM_PROJETS = [
 // Produits personnalisés présentés comme des fiches produit (photo, carte du lieu de rencontre) : même circuit que le sur-mesure
 const PERSO = {
   photo: {
-    url:'/photo-sur-carreau', D:'/img/photo-sur-carreau/photo-sur-carreau', style:'photo', sku:'photo-sur-carreau',
+    url:'/sur-mesure?ajout=image', D:'/img/photo-sur-carreau/photo-sur-carreau', style:'photo', sku:'photo-sur-carreau',
     titreMeta:'Votre photo sur un carreau en céramique personnalisé | K-Reau',
     descMeta: p => `Votre photo imprimée sur un carreau en céramique 15 × 15 cm, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. ${p}.`,
     nom:'Votre photo sur un carreau', carteTitre:'Votre photo sur un carreau', carteLien:'Ajouter ma photo',
@@ -3767,7 +3765,7 @@ const PERSO = {
         <p class="muted">Vous préférez un dessin ? Avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, votre photo est dessinée au trait ou en aquarelle. Besoin d’idées ? Lisez notre guide <a class="lien" href="/guides/cadeau-photo-personnalise-ceramique">cadeau photo personnalisé</a>.</p>`
   },
   carte: {
-    url:'/carte-lieu-de-rencontre', D:'/img/carte-rencontre/carte-rencontre', style:'carte', sku:'carte-lieu-de-rencontre',
+    url:'/sur-mesure?ajout=carte', D:'/img/carte-rencontre/carte-rencontre', style:'carte', sku:'carte-lieu-de-rencontre',
     titreMeta:'Carte du lieu de rencontre personnalisée sur carreau | K-Reau',
     descMeta: p => `Le lieu de votre rencontre sur une carte illustrée, avec une épingle cœur, vos prénoms et la date en calligraphie, sur un carreau en céramique 15 × 15 cm. Cadeau couple personnalisé, visuel validé avant impression. ${p}.`,
     nom:'La carte de votre rencontre', carteTitre:'La carte de votre rencontre', carteLien:'Créer ma carte',
@@ -3800,11 +3798,11 @@ function champTexteSM(label, ex, aide){
 function cartePerso(k){
   if(k === 'sur-mesure') return carteSurMesure();
   if(k === 'libre') return `<article class="carte carte-sm">
-    <a class="carte-img" href="/creation-libre" tabindex="-1" aria-hidden="true"><img src="/img/creation-libre/creation-libre-mini.webp" width="600" height="600" alt="Carreau en céramique composé en création libre : prénoms, date et branches d’olivier" loading="lazy" decoding="async"></a>
+    <a class="carte-img" href="/sur-mesure" tabindex="-1" aria-hidden="true"><img src="/img/creation-libre/creation-libre-mini.webp" width="600" height="600" alt="Carreau en céramique composé en création libre : prénoms, date et branches d’olivier" loading="lazy" decoding="async"></a>
     <span class="carte-coll">Personnalisé</span>
-    <h3><a href="/creation-libre">Création libre</a></h3>
+    <h3><a href="/sur-mesure">Création libre</a></h3>
     <span class="carte-prix">${prixBarre(CONFIG.prix.creation)}</span>
-    <a class="btn btn-s" href="/creation-libre">Composer mon carreau</a>
+    <a class="btn btn-s" href="/sur-mesure">Composer mon carreau</a>
   </article>`;
   const c = PERSO[k];
   return `<article class="carte carte-sm">
@@ -4028,7 +4026,7 @@ function vueSurMesure(){
       <p class="lead">La maison de famille, le village de vacances, la plage de votre enfance : nous dessinons le lieu de votre choix au trait et l’imprimons sur un carreau en céramique de 15 × 15 cm, avec le nom de votre choix en calligraphie.</p>
       <p class="offre-prix" style="font-size:1.5rem">${prixBarre(CONFIG.prix.surMesure)}</p>
       <div class="sm-boutons"><a class="btn btn-p" href="#form-sm">Créer mon carreau</a><a class="btn btn-s" href="/projet-specifique">Projet en quantité ? Demande spécifique</a></div>
-      <p class="small muted" style="margin-top:14px">Vous voulez votre photo telle quelle ? <a class="lien" href="/photo-sur-carreau">Votre photo sur un carreau</a> · Envie de tout composer vous-même ? <a class="lien" href="/creation-libre">Création libre</a></p></div>
+      <p class="small muted" style="margin-top:14px">Vous voulez votre photo telle quelle ? <a class="lien" href="/sur-mesure?ajout=image">Votre photo sur un carreau</a> · Envie de tout composer vous-même ? <a class="lien" href="/sur-mesure">Création libre</a></p></div>
       <figure class="sm-exemple" id="sm-galerie" tabindex="-1">
         <div class="galerie-cadre">
           <img id="sm-img" src="/img/sur-mesure/${SM_EXEMPLES[0].f}.webp" srcset="/img/sur-mesure/${SM_EXEMPLES[0].f}-mini.webp 700w, /img/sur-mesure/${SM_EXEMPLES[0].f}.webp ${SM_EXEMPLES[0].w}w" sizes="(max-width:860px) 100vw, 560px" width="${SM_EXEMPLES[0].w}" height="${SM_EXEMPLES[0].h}" style="aspect-ratio:${SM_EXEMPLES[0].w}/${SM_EXEMPLES[0].h}" fetchpriority="high" alt="${esc(SM_EXEMPLES[0].alt)}">
@@ -4389,6 +4387,16 @@ function clFace(ctx, T, sortie){
     } else if(el.type === 'image'){
       const im = clImage(el.src); w = el.s * T; h = im.naturalWidth ? w * im.naturalHeight / im.naturalWidth : w;
       if(im.naturalWidth){ if(el.nb) ctx.filter = 'grayscale(1)'; ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.filter = 'none'; }
+    } else if(el.type === 'dessin'){
+      w = el.s * T; h = w * .78; const ph = (el.photos || [])[0], tr = ph && el.mode !== 'carte' ? clTraits(ph.apercu) : null;
+      if(tr){ ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(tr, -w / 2, -h / 2, w, h); ctx.globalCompositeOperation = 'source-over'; }
+      else {
+        ctx.save(); ctx.strokeStyle = '#8A7F70'; ctx.fillStyle = '#8A7F70'; ctx.setLineDash([T * .012, T * .01]); ctx.lineWidth = T * .003; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.setLineDash([]);
+        const s = Math.min(w, h) * .32; ctx.save(); ctx.translate(-s / 2, -h * .3); ctx.scale(s / 100, s / 100); ctx.lineWidth = 3; ctx.stroke(new Path2D((el.mode === 'carte' ? CL_MOTIFS.epingle : CL_MOTIFS.maison).d)); ctx.restore();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `500 ${Math.round(T * .03)}px Manrope, sans-serif`;
+        ctx.fillText(el.mode === 'carte' ? 'La carte de votre lieu' : 'Votre lieu', 0, h * .16); ctx.font = `500 ${Math.round(T * .024)}px Manrope, sans-serif`;
+        ctx.fillText(el.mode === 'carte' ? 'dessinée à la main par K-Reau' : (ph ? 'dessiné à la main par K-Reau' : 'ajoutez une photo, nous le dessinons'), 0, h * .16 + T * .04); ctx.restore();
+      }
     } else if(el.type === 'qr'){
       w = h = el.s * T; const q = clQR(el);
       if(q){ const n = q.getModuleCount(), c = w / n; for(let r = 0; r < n; r++) for(let k = 0; k < n; k++) if(q.isDark(r, k)) ctx.fillRect(-w / 2 + k * c, -h / 2 + r * c, c + 0.6, c + 0.6); }
@@ -4400,6 +4408,12 @@ function clFace(ctx, T, sortie){
   });
   ctx.restore();
 }
+// aperçu « au trait » d'une photo (le dessin final est fait à la main par K-Reau)
+const clTraitsCache = {};
+function clTraits(src){
+  if(clTraitsCache[src] === undefined){ clTraitsCache[src] = null; ApercuSM.traite(src, 900, 702, 'trait').then(c => { clTraitsCache[src] = c; clDessiner(); }); }
+  return clTraitsCache[src];
+}
 function clCoord(el){
   const la = parseFloat(el.lat), lo = parseFloat(el.lon); if(!isFinite(la) || !isFinite(lo)) return '';
   const f = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60); return `${d}°${String(m).padStart(2,'0')}′${String(s).padStart(2,'0')}″${v >= 0 ? p : n}`; };
@@ -4410,32 +4424,23 @@ function clDessiner(){
   const x = cv.getContext('2d'); clFace(x, cv.width, false);
   clSituation();
 }
-// aperçu en situation : la face posée sur le carreau du salon (même méthode que l'aperçu du sur-mesure)
+// aperçu en situation : la création posée à l'échelle sur l'étagère (même maquette que les fiches produit)
 let clSitMinuteur = 0;
 function clSituation(){
   clearTimeout(clSitMinuteur);
-  clSitMinuteur = setTimeout(() => {
-    const cv = $('#cl-situation'); if(!cv || !ApercuSM.fond) return;
-    const T = ApercuSM.T, f = document.createElement('canvas'); f.width = f.height = T; clFace(f.getContext('2d'), T, true);
-    const x = cv.getContext('2d'), W = cv.width, H = cv.height; x.drawImage(ApercuSM.fond, 0, 0, W, H);
-    const fd = x.getImageData(0, 0, W, H), p = fd.data, fp = f.getContext('2d').getImageData(0, 0, T, T).data, Q = ApercuSM.QUAD;
-    const Hm = ApercuSM.homographie(Q, [[0, 0], [T, 0], [T, T], [0, T]]), xs = Q.map(q => q[0]), ys = Q.map(q => q[1]);
-    for(let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) for(let X = Math.floor(Math.min(...xs)); X <= Math.ceil(Math.max(...xs)); X++){
-      const w = Hm[6] * X + Hm[7] * y + 1, u = (Hm[0] * X + Hm[1] * y + Hm[2]) / w, v = (Hm[3] * X + Hm[4] * y + Hm[5]) / w;
-      if(u < 0 || v < 0 || u >= T - 1 || v >= T - 1) continue;
-      const i = 4 * ((v | 0) * T + (u | 0)), j = 4 * (y * W + X);
-      for(let ch = 0; ch < 3; ch++) p[j + ch] *= fp[i + ch] / 255;
-    }
-    x.putImageData(fd, 0, 0);
-  }, 120);
+  clSitMinuteur = setTimeout(() => { if(!$('#mq-carreau')) return;
+    const f = document.createElement('canvas'); f.width = f.height = 1000; clFace(f.getContext('2d'), 1000, true);
+    majMaquette({ nom:'votre carreau' }, CRE.taille, CRE.support, f.toDataURL('image/jpeg', .85)); }, 150);
 }
 function clMajBoutons(){ const a = $('#cl-annuler'), r = $('#cl-retablir'); if(a) a.disabled = !clHist.length; if(r) r.disabled = !clFutur.length; }
-function clPrix(){ return arrondi(CL_PRIX[CRE.taille] + (CRE.support ? CONFIG.prix[CRE.support] : 0)); }
-function clMajPrix(){ const v = clPrix(); $('#cl-prix').innerHTML = prixBarre(v); $('#cl-valider').textContent = `Valider ma création · ${prixEur(bfActif() ? prixBF(v) : v)}`; }
-const CL_LIB = { texte:'Texte', motif:'Motif', image:'Image', lieu:'Lieu', qr:'QR code' };
-const clIcone = t => ({ texte:'T', motif:'♡', image:'▣', lieu:'⌖', qr:'▦' })[t];
+const clDessin = () => CRE.els.some(e => e.type === 'dessin');
+function clPrix(){ return arrondi((clDessin() ? prixSurMesure(CRE.taille) : CL_PRIX[CRE.taille]) + (CRE.support ? CONFIG.prix[CRE.support] : 0)); }
+function clMajPrix(){ const v = clPrix(), d = clDessin();
+  app.querySelectorAll('input[name="taille-cl"]').forEach(x => { const s = x.closest('.opt')?.querySelector('.opt-prix'); if(s) s.textContent = prixEur(d ? prixSurMesure(x.value) : CL_PRIX[x.value]); }); $('#cl-prix').innerHTML = prixBarre(v); $('#cl-valider').textContent = `Valider ma création · ${prixEur(bfActif() ? prixBF(v) : v)}`; }
+const CL_LIB = { texte:'Texte', motif:'Motif', image:'Image', lieu:'Lieu', qr:'QR code', dessin:'Dessiné par K-Reau' };
+const clIcone = t => ({ texte:'T', motif:'♡', image:'▣', lieu:'⌖', qr:'▦', dessin:'✎' })[t];
 function clListe(){
-  $('#cl-liste').innerHTML = CRE.els.length ? CRE.els.map((el, i) => `<li><button type="button" class="cl-el${i === CRE.sel ? ' actif' : ''}" data-sel="${i}"><span class="cl-ico" aria-hidden="true">${clIcone(el.type)}</span><span>${esc(el.type === 'texte' ? (el.txt || 'Texte').split('\n')[0] : el.type === 'motif' ? (CL_MOTIFS[el.motif] || {}).nom : el.type === 'lieu' ? (el.nom || 'Lieu') : el.type === 'qr' ? 'QR code · ' + (CL_QR[el.qr] || CL_QR.site).nom : 'Image')}</span></button><button type="button" class="cl-suppr" data-suppr="${i}" aria-label="Supprimer cet élément">×</button></li>`).join('') : '<li class="small muted">Aucun élément : ajoutez-en un ci-dessous.</li>';
+  $('#cl-liste').innerHTML = CRE.els.length ? CRE.els.map((el, i) => `<li><button type="button" class="cl-el${i === CRE.sel ? ' actif' : ''}" data-sel="${i}"><span class="cl-ico" aria-hidden="true">${clIcone(el.type)}</span><span>${esc(el.type === 'texte' ? (el.txt || 'Texte').split('\n')[0] : el.type === 'motif' ? (CL_MOTIFS[el.motif] || {}).nom : el.type === 'lieu' ? (el.nom || 'Lieu') : el.type === 'qr' ? 'QR code · ' + (CL_QR[el.qr] || CL_QR.site).nom : el.type === 'dessin' ? (el.mode === 'carte' ? 'Carte dessinée par K-Reau' : 'Lieu dessiné par K-Reau') : 'Image')}</span></button><button type="button" class="cl-suppr" data-suppr="${i}" aria-label="Supprimer cet élément">×</button></li>`).join('') : '<li class="small muted">Aucun élément : ajoutez-en un ci-dessous.</li>';
 }
 function clProprietes(){
   const z = $('#cl-props'), el = CRE.els[CRE.sel];
@@ -4455,6 +4460,15 @@ function clProprietes(){
     h = `<div class="cl-champ"><span class="opt-titre">Le QR code ouvre…</span><div class="cl-qr-types">${Object.entries(CL_QR).map(([k, q]) => `<button type="button" class="opt" data-qr="${k}" aria-pressed="${el.qr === k}">${q.nom}</button>`).join('')}</div></div>
     ${t.champs.map(([k, l, ph]) => `<div class="champ"><label for="cl-qr-${k}">${l}</label><input type="text" id="cl-qr-${k}" data-champ="${k}" maxlength="200" value="${esc((el.champs || {})[k] || '')}" placeholder="${esc(ph)}"></div>`).join('')}
     <p class="small muted">Pour être lu facilement, le QR code mesure au moins 3 cm : sa taille minimale est bloquée.</p>${couleurs}${curseurs(CRE.taille === '10' ? .3 : .2, .6)}`; }
+  if(el.type === 'dessin'){ const carte = el.mode === 'carte';
+    h = `<div class="cl-champ"><span class="opt-titre">Que dessinons-nous ?</span><div class="opt-choix">
+        <button type="button" class="opt" data-mode="lieu" aria-pressed="${!carte}" style="text-align:left;font:inherit;color:inherit"><span class="opt-nom">Votre lieu</span><span class="opt-detail">maison, village, plage… d’après vos photos</span></button>
+        <button type="button" class="opt" data-mode="carte" aria-pressed="${carte}" style="text-align:left;font:inherit;color:inherit"><span class="opt-nom">La carte d’un lieu</span><span class="opt-detail">une rencontre, un voyage, avec une épingle cœur</span></button></div></div>
+      <div class="cl-champ"><label class="sm-depot" for="cl-dessin-photos"><input type="file" id="cl-dessin-photos" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple><span class="sm-depot-txt"><strong>${carte ? 'Une photo du lieu (facultatif)' : 'Ajouter vos photos'}</strong><span class="small muted">Jusqu’à 3 photos · nous dessinons à la main d’après elles</span></span></label>
+        <div class="sm-vignettes">${(el.photos || []).map((p, i) => `<figure><img src="${p.apercu}" alt="Photo ${i + 1}"><button type="button" data-retirer-photo="${i}" aria-label="Retirer cette photo">×</button></figure>`).join('')}</div>
+        <span class="err" id="cl-dessin-err" aria-live="polite"></span></div>
+      <div class="champ"><label for="cl-desc">${carte ? 'Le lieu exact (adresse, ville) et la zone à montrer' : 'Ce que vous aimeriez voir sur le dessin'}</label><textarea id="cl-desc" maxlength="300" rows="2" placeholder="${carte ? 'Ex. : la terrasse du Vieux-Port, Marseille · montrer toute la rade' : 'Ex. : la façade avec les volets bleus et le grand pin devant'}">${esc(el.desc || '')}</textarea></div>
+      <p class="small muted">L’aperçu est automatique : le dessin final est réalisé à la main par K-Reau et vous est envoyé par e-mail avant impression (sous 5 jours ouvrés). Avec un dessin, le carreau est à ${prixEur(CONFIG.prix.surMesure)} (${prixEur(CONFIG.prix.surMesure10)} en 10 × 10).</p>${curseurs(.3, .95)}`; }
   z.innerHTML = `<div class="cl-props-tete"><strong>${CL_LIB[el.type]}</strong><button type="button" class="lien small" id="cl-dupliquer" style="background:none;border:0;cursor:pointer">Dupliquer</button></div>${h}`;
 }
 function clAjouter(type){
@@ -4465,6 +4479,9 @@ function clAjouter(type){
   if(type === 'lieu') CRE.els.push({ ...base, y:.8, type, nom:'Notre lieu', lat:'', lon:'', police:'elegante', s:.07 });
   if(type === 'qr'){ CRE.els.push({ ...base, x:.8, y:.8, type, qr:'site', champs:{}, s:CRE.taille === '10' ? .32 : .24 }); clChargerQR().then(clDessiner); }
   if(type === 'image'){ $('#cl-fichier-nouveau').click(); clHist.pop(); return; }
+  if(type === 'dessin' || type === 'carte'){ const d = CRE.els.findIndex(e => e.type === 'dessin');
+    if(d >= 0){ CRE.els[d].mode = type === 'carte' ? 'carte' : CRE.els[d].mode; CRE.sel = d; clTout(); return; }
+    CRE.els.push({ ...base, y:.42, type:'dessin', mode: type === 'carte' ? 'carte' : 'lieu', photos:[], desc:'', s:.68 }); }
   CRE.sel = CRE.els.length - 1; clTout();
 }
 function clLireImage(f){
@@ -4478,14 +4495,17 @@ function clLireImage(f){
   });
 }
 function clTout(){ clProprietes(); clSauver(); }
-function clSauver(){ clListe(); clDessiner(); clMajBoutons(); store.set('kreau-creation', { taille:CRE.taille, support:CRE.support, els:CRE.els.map(e => { const { _b, ...r } = e; return r; }) }); }
+function clSauver(){ clListe(); clDessiner(); clMajBoutons(); if($('#cl-prix')) clMajPrix(); store.set('kreau-creation', { taille:CRE.taille, support:CRE.support, els:CRE.els.map(e => { const { _b, ...r } = e; return r; }) }); }
 function vueCreationLibre(){
-  setMeta('Création libre : personnalisez votre carreau en céramique | K-Reau',
-    `Composez vous-même votre carreau en céramique : textes, motifs, votre image ou votre logo, un lieu et ses coordonnées GPS, un QR code. Aperçu en direct, ${prixEur(CONFIG.prix.creation)} en 15 × 15 cm.`, { image:'/img/creation-libre/creation-libre.webp' });
-  const sauve = store.get('kreau-creation', null);
-  CRE = sauve && Array.isArray(sauve.els) ? { ...clNouveau(), ...sauve, sel:0 } : clNouveau(); clHist = []; clFutur = [];
+  setMeta('Carreau personnalisé sur mesure : créez le vôtre | K-Reau',
+    `Créez votre carreau en céramique 15 × 15 ou 10 × 10 cm : votre lieu dessiné à la main d’après photo, la carte d’une rencontre, vos textes, motifs, photo, logo ou QR code. Aperçu en direct, dès ${prixEur(CONFIG.prix.creation10)}.`, { image:'/img/sur-mesure/photo-vers-carreau.webp' });
+  const sauve = store.get('kreau-creation', null), ajout = new URLSearchParams(location.search).get('ajout');
+  if(sauve && Array.isArray(sauve.els)) CRE = { ...clNouveau(), ...sauve, sel:0 };
+  else if(ajout === 'dessin' || ajout === 'carte') CRE = { ...clNouveau(), els:[{ type:'texte', txt: ajout === 'carte' ? 'Léa & Hugo' : 'Notre maison', police:'calligraphie', couleur:'#1A1A1A', x:.5, y:.86, s:.09, rot:0 }] };
+  else CRE = clNouveau();
+  clHist = []; clFutur = [];
   app.innerHTML = `
-  <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Sur mesure','/sur-mesure'],['Création libre','']])}</div>
+  <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Sur mesure','']])}</div>
   <div class="wrap fiche cl">
     <div class="galerie">
       <div class="cl-plan">
@@ -4497,12 +4517,13 @@ function vueCreationLibre(){
         <button class="lien small" type="button" id="cl-recommencer" style="background:none;border:0;cursor:pointer;margin-left:auto">Recommencer</button>
       </div>
       <p class="small muted" style="margin:0">Touchez un élément pour le modifier, faites-le glisser pour le déplacer. Votre création est gardée sur cet appareil.</p>
-      <div class="cl-situation"><span class="eyebrow">En situation</span><canvas id="cl-situation" width="800" height="1000" role="img" aria-label="Votre carreau accroché au mur d’un salon"></canvas></div>
+      <div class="cl-situation"><span class="eyebrow">En situation, à l’échelle</span>${maquetteHTML({ nom:'votre carreau' })}</div>
     </div>
     <div class="fiche-infos">
-      <span class="eyebrow">Création libre</span>
-      <h1>Composez votre carreau</h1>
-      <p class="fiche-desc">Un prénom, une date, une phrase, un motif, votre image ou votre logo, les coordonnées d’un lieu qui compte, un QR code : composez librement votre carreau en céramique et voyez le résultat en direct.</p>
+      <span class="eyebrow">Carreau sur mesure</span>
+      <h1>Créez votre carreau</h1>
+      <p class="fiche-desc">Votre maison, votre village ou la carte d’une rencontre, dessinés à la main par K-Reau d’après vos photos. Et autour, vos prénoms, une date, une phrase, un motif, votre photo ou votre logo, un QR code : composez votre carreau en céramique et voyez le résultat en direct.</p>
+      <p class="small muted" style="margin:-6px 0 0">Composition libre : ${prixEur(CONFIG.prix.creation)} (${prixEur(CONFIG.prix.creation10)} en 10 × 10) · avec un lieu dessiné par K-Reau : ${prixEur(CONFIG.prix.surMesure)} (${prixEur(CONFIG.prix.surMesure10)} en 10 × 10).</p>
       <p class="prix" id="cl-prix"></p>
       <div class="options-fiche">${choixTailleHTML('taille-cl', CL_PRIX['15'], CL_PRIX['10'], 'Format')}
         <div class="opt-ligne"><span class="opt-titre">Support</span><div class="opt-choix" role="radiogroup" aria-label="Support">
@@ -4514,22 +4535,37 @@ function vueCreationLibre(){
         <div><span class="opt-titre">Votre carreau</span><ul class="cl-liste" id="cl-liste"></ul></div>
         <div><span class="opt-titre">Qu’ajoute-t-on ?</span>
           <div class="cl-ajouts">
+            <button type="button" class="cl-ajout" data-ajout="dessin"><span class="cl-ico" aria-hidden="true">✎</span><span><strong>Votre lieu dessiné</strong><span class="small muted">Maison, village, plage : dessiné à la main d’après photo</span></span></button>
+            <button type="button" class="cl-ajout" data-ajout="carte"><span class="cl-ico" aria-hidden="true">⌖</span><span><strong>La carte d’un lieu</strong><span class="small muted">Une rencontre, un voyage, avec une épingle cœur</span></span></button>
             <button type="button" class="cl-ajout" data-ajout="texte"><span class="cl-ico" aria-hidden="true">T</span><span><strong>Texte</strong><span class="small muted">Un prénom, une date, une phrase</span></span></button>
             <button type="button" class="cl-ajout" data-ajout="motif"><span class="cl-ico" aria-hidden="true">♡</span><span><strong>Motif</strong><span class="small muted">Branche d’olivier, cœur, soleil, vagues…</span></span></button>
-            <button type="button" class="cl-ajout" data-ajout="image"><span class="cl-ico" aria-hidden="true">▣</span><span><strong>Image</strong><span class="small muted">Votre photo, un dessin ou votre logo</span></span></button>
-            <button type="button" class="cl-ajout" data-ajout="lieu"><span class="cl-ico" aria-hidden="true">⌖</span><span><strong>Un lieu</strong><span class="small muted">Le nom et les coordonnées d’un endroit qui compte</span></span></button>
+            <button type="button" class="cl-ajout" data-ajout="image"><span class="cl-ico" aria-hidden="true">▣</span><span><strong>Photo ou logo</strong><span class="small muted">Imprimé tel quel, ou un dessin d’enfant</span></span></button>
+            <button type="button" class="cl-ajout" data-ajout="lieu"><span class="cl-ico" aria-hidden="true">⌖</span><span><strong>Coordonnées GPS</strong><span class="small muted">Le nom et les coordonnées d’un endroit qui compte</span></span></button>
             <button type="button" class="cl-ajout" data-ajout="qr"><span class="cl-ico" aria-hidden="true">▦</span><span><strong>QR code</strong><span class="small muted">Un site, le Wi-Fi, un contact…</span></span></button>
           </div>
           <input type="file" id="cl-fichier-nouveau" accept="image/jpeg,image/png,image/webp" hidden>
           <span class="err" id="cl-err" aria-live="polite"></span></div>
         <div id="cl-props" class="cl-props"></div>
       </div>
-      <label class="consent"><input type="checkbox" id="cl-ok"> <span>J’ai vérifié ma création (orthographe, dates, QR code). Un carreau personnalisé ne peut pas faire l’objet d’une rétractation.</span></label>
+      <label class="consent"><input type="checkbox" id="cl-ok"> <span>J’ai vérifié ma création (orthographe, dates, QR code). Un carreau personnalisé ne peut pas faire l’objet d’une rétractation ; un dessin K-Reau me sera soumis avant impression.</span></label>
       <button class="btn btn-p" type="button" id="cl-valider" style="justify-self:start">Valider ma création</button>
       <div class="retour" id="cl-retour" aria-live="polite"></div>
-      <p class="small muted">Votre fichier nous est transmis tel quel au moment de l’ajout au panier. Expédition sous 5 à 7 jours, livraison 7,90 €, offerte dès 50 € d’achat.</p>
+      <p class="small muted">Votre création nous est transmise au moment de l’ajout au panier. Expédition sous 5 à 7 jours (après validation du dessin s’il y en a un), livraison 7,90 €, offerte dès 50 € d’achat.</p>
     </div>
-  </div>`;
+  </div>
+  <section class="bloc" style="padding-top:8px"><div class="wrap" style="display:grid;gap:48px">
+    <div><div class="bloc-titre"><span class="eyebrow">Dessinés par K-Reau</span><h2>De votre photo à votre carreau</h2></div>
+      <div class="sm-grille">${SM_EXEMPLES.map(x => `<figure><img src="/img/sur-mesure/${x.f}-mini.webp" width="${x.w}" height="${x.h}" style="aspect-ratio:${x.w}/${x.h};object-fit:cover" loading="lazy" alt="${esc(x.alt)}"><figcaption>${esc(x.legende)}</figcaption></figure>`).join('')}</div></div>
+    <section class="sm-realisations" aria-labelledby="sm-real-titre">
+      <div class="bloc-titre"><span class="eyebrow">Nos projets</span><h2 id="sm-real-titre">Une cuisine qui raconte ses voyages</h2>
+        <p>Un client nous a confié un projet un peu particulier : faire de sa crédence de cuisine le carnet de ses voyages. À partir de ses photos, nous avons dessiné chaque destination à la main, avec son nom et son année en calligraphie.</p></div>
+      <div class="sm-grille">${SM_PROJETS.map(p => `<figure><img src="/img/sur-mesure/projets/${p.f}.webp" srcset="/img/sur-mesure/projets/${p.f}-mini.webp 600w, /img/sur-mesure/projets/${p.f}.webp 1200w" sizes="(max-width:700px) 50vw, 400px" width="1200" height="900" loading="lazy" alt="${esc(p.alt)}"><figcaption>${esc(p.t)}</figcaption></figure>`).join('')}</div>
+    </section>
+    ${LANG === 'fr' ? `<div class="prose"><h2>Idées de cadeaux personnalisés</h2>
+      <p>Le carreau sur mesure se prête à toutes les occasions : un <a class="lien" href="/idees-cadeaux/grands-parents">cadeau mamie et grands-parents</a> avec leur maison ou le dessin des petits-enfants, un <a class="lien" href="/idees-cadeaux/famille">cadeau famille personnalisé</a>, un <a class="lien" href="/idees-cadeaux/naissance">cadeau de naissance</a> ou de <a class="lien" href="/idees-cadeaux/bapteme">baptême</a> avec le prénom et la date, un <a class="lien" href="/idees-cadeaux/couple">cadeau couple</a> avec la carte de votre rencontre, une <a class="lien" href="/idees-cadeaux/plaque-de-maison">plaque de maison personnalisée</a> pour l’intérieur, ou un <a class="lien" href="/idees-cadeaux/souvenir-de-provence">souvenir de Provence personnalisé</a>.</p></div>` : ''}
+    <div class="sm-projet"><div><h2>Plusieurs carreaux ou un projet particulier ?</h2><p>Entreprise, mariage, hôtel, boutique : pour une commande en quantité ou plusieurs dessins sur mesure, parlez-nous de votre projet.</p></div>
+      <a class="btn btn-p" href="/projet-specifique">Demande de projet spécifique</a></div>
+  </div></section>`;
   // format et support
   const tl = app.querySelector(`input[name="taille-cl"][value="${CRE.taille}"]`); if(tl) tl.checked = true;
   const sp = app.querySelector(`input[name="support-cl"][value="${CRE.support || ''}"]`); if(sp) sp.checked = true;
@@ -4537,7 +4573,9 @@ function vueCreationLibre(){
   app.querySelectorAll('input[name="support-cl"]').forEach(x => x.addEventListener('change', () => { CRE.support = x.value; clMajPrix(); clTout(); }));
   clMajPrix();
   // fond de l'aperçu en situation
-  if(!ApercuSM.fond){ const im = new Image(); im.onload = () => { ApercuSM.fond = im; clSituation(); }; im.src = '/img/sur-mesure/apercu-salon.webp'; }
+  // élément demandé par le lien (?ajout=dessin, carte, qr…) : ajouté une seule fois
+  if(ajout === 'dessin' || ajout === 'carte'){ const d = CRE.els.findIndex(e => e.type === 'dessin'); if(d >= 0) CRE.sel = d; else setTimeout(() => clAjouter(ajout), 0); }
+  else if(['qr','texte','motif','lieu'].includes(ajout) && !sessionStorage.getItem('kreau-ajout-' + ajout)){ try{ sessionStorage.setItem('kreau-ajout-' + ajout, '1'); }catch(e){} setTimeout(() => clAjouter(ajout), 0); }
   if(document.fonts && document.fonts.load) Promise.all(['80px "Great Vibes"', '500 80px "Cormorant Garamond"', '600 80px "Cormorant Garamond"', '500 80px Manrope'].map(f => document.fonts.load(f))).then(clDessiner).catch(() => {});
   if(CRE.els.some(e => e.type === 'qr')) clChargerQR().then(clDessiner);
   clTout();
@@ -4568,6 +4606,7 @@ function vueCreationLibre(){
   z.addEventListener('input', e => { const t = e.target;
     if(t.id === 'cl-txt') modif(el => el.txt = t.value, 'direct');
     if(t.id === 'cl-nom') modif(el => el.nom = t.value, 'direct');
+    if(t.id === 'cl-desc') modif(el => el.desc = t.value, 'direct');
     if(t.id === 'cl-s') modif(el => el.s = +t.value, 'direct');
     if(t.id === 'cl-rot') modif(el => el.rot = +t.value, 'direct');
     if(t.dataset.champ) modif(el => { el.champs = { ...(el.champs || {}), [t.dataset.champ]: t.value }; }, 'direct');
@@ -4578,6 +4617,10 @@ function vueCreationLibre(){
   z.addEventListener('change', e => { const t = e.target;
     if(t.name === 'cl-police') modif(el => el.police = t.value, 'sauver');
     else if(t.id === 'cl-nb') modif(el => el.nb = t.checked, 'sauver');
+    else if(t.id === 'cl-dessin-photos'){ const fs = Array.from(t.files), el = CRE.els[CRE.sel], err = $('#cl-dessin-err'); t.value = '';
+      (async () => { const ph = [...(el.photos || [])];
+        for(const f of fs){ if(ph.length >= 3){ if(err) err.textContent = 'Trois photos maximum.'; break; } try{ ph.push(await reduirePhoto(f)); }catch{ if(err) err.textContent = `« ${f.name} » n’a pas pu être lue.`; } }
+        modif(e => e.photos = ph, 'tout'); })(); }
     else if(t.id === 'cl-fichier'){ const f = t.files[0]; if(f) clLireImage(f).then(src => modif(el => el.src = src, 'sauver')).catch(err => { $('#cl-err').textContent = err.message; }); }
     else { saisie = false; clSauver(); }
   });
@@ -4585,6 +4628,9 @@ function vueCreationLibre(){
     if(c) modif(el => el.couleur = c.dataset.couleur, 'tout');
     if(m) modif(el => { el.motif = m.dataset.motif; if(el.motif === 'cadre'){ el.s = .96; el.x = el.y = .5; el.rot = 0; } }, 'tout');
     if(q) modif(el => el.qr = q.dataset.qr, 'tout');
+    const md = e.target.closest('[data-mode]'), rp = e.target.closest('[data-retirer-photo]');
+    if(md) modif(el => el.mode = md.dataset.mode, 'tout');
+    if(rp) modif(el => el.photos.splice(+rp.dataset.retirerPhoto, 1), 'tout');
     if(e.target.id === 'cl-dupliquer'){ clMemoriser(); const el = clCopie(CRE.els[CRE.sel]); el.x = Math.min(1, el.x + .05); el.y = Math.min(1, el.y + .05); CRE.els.push(el); CRE.sel = CRE.els.length - 1; clTout(); }
   });
   // annuler, rétablir, recommencer
@@ -4596,17 +4642,24 @@ function vueCreationLibre(){
     const ret = $('#cl-retour'), btn = $('#cl-valider'), lib = btn.textContent; ret.innerHTML = '';
     if(!CRE.els.length){ ret.innerHTML = '<p class="msg ko">Ajoutez au moins un élément à votre carreau.</p>'; return; }
     const qrVide = CRE.els.find(e => e.type === 'qr' && !clQR(e)); if(qrVide){ ret.innerHTML = '<p class="msg ko">Complétez le contenu de votre QR code, ou supprimez-le.</p>'; return; }
+    const dessin = CRE.els.find(e => e.type === 'dessin');
+    if(dessin && dessin.mode !== 'carte' && !(dessin.photos || []).length){ ret.innerHTML = '<p class="msg ko">Ajoutez au moins une photo du lieu à dessiner.</p>'; return; }
+    if(dessin && dessin.mode === 'carte' && (dessin.desc || '').trim().length < 3){ ret.innerHTML = '<p class="msg ko">Indiquez le lieu exact de la carte à dessiner.</p>'; return; }
     if(!$('#cl-ok').checked){ ret.innerHTML = '<p class="msg ko">Cochez la case pour confirmer que vous avez vérifié votre création.</p>'; return; }
     btn.disabled = true; btn.textContent = 'Préparation du fichier…';
     try{
       const f = document.createElement('canvas'); f.width = f.height = 2000; clFace(f.getContext('2d'), 2000, true);
       let q = 0.95, data = f.toDataURL('image/jpeg', q); while(data.length * 0.75 > 2.8 * 1024 * 1024 && q > 0.6){ q -= 0.07; data = f.toDataURL('image/jpeg', q); }
       const ref = 'SM-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
-      const resume = CRE.els.map(e => e.type === 'texte' ? `Texte « ${e.txt} »` : e.type === 'lieu' ? `Lieu « ${e.nom} » ${clCoord(e)}` : e.type === 'qr' ? `QR ${(CL_QR[e.qr] || CL_QR.site).nom} : ${(CL_QR[e.qr] || CL_QR.site).code(e.champs || {})}` : e.type === 'motif' ? `Motif ${(CL_MOTIFS[e.motif] || {}).nom}` : 'Image').join(' · ').slice(0, 290);
+      const resume = CRE.els.map(e => e.type === 'texte' ? `Texte « ${e.txt} »` : e.type === 'lieu' ? `Lieu « ${e.nom} » ${clCoord(e)}` : e.type === 'qr' ? `QR ${(CL_QR[e.qr] || CL_QR.site).nom} : ${(CL_QR[e.qr] || CL_QR.site).code(e.champs || {})}` : e.type === 'motif' ? `Motif ${(CL_MOTIFS[e.motif] || {}).nom}` : e.type === 'dessin' ? `À DESSINER (${e.mode === 'carte' ? 'carte' : 'lieu'}) : ${e.desc || ''}` : 'Image').join(' · ').slice(0, 290);
       btn.textContent = 'Envoi de votre création…';
-      const r = await fetch('/api/photo', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ref, index:1, total:1, type:'image/jpeg', data, style:'libre', details: `Format ${CRE.taille} × ${CRE.taille} cm · ${resume}` }) });
-      const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.erreur || 'Erreur ' + r.status);
-      Panier.ajouter({ type:'sur-mesure', style:'libre', ...(CRE.taille === '10' ? { taille:'10' } : {}), texte:'', details: resume, photo: `Fichier de création libre · réf. ${ref}` });
+      const envois = [data, ...(dessin ? (dessin.photos || []).map(p => p.data) : [])];
+      for(let i = 0; i < envois.length; i++){
+        if(i) btn.textContent = `Envoi de la photo ${i} sur ${envois.length - 1}…`;
+        const r = await fetch('/api/photo', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ref, index:i + 1, total:envois.length, type:'image/jpeg', data:envois[i], style:'libre', details: `${i ? 'Photo pour le dessin' : 'Mise en page'} · Format ${CRE.taille} × ${CRE.taille} cm · ${resume}` }) });
+        const j = await r.json().catch(() => ({})); if(!r.ok) throw new Error(j.erreur || 'Erreur ' + r.status);
+      }
+      Panier.ajouter({ type:'sur-mesure', style:'libre', ...(dessin ? { dessin:true } : {}), ...(CRE.taille === '10' ? { taille:'10' } : {}), texte:'', details: resume, photo: `Fichier de création libre · réf. ${ref}` });
       if(CRE.support) Panier.ajouter({ type:CRE.support, q:1 });
       ret.innerHTML = '<p class="msg ok">Votre création est dans le panier.</p>'; $('#cl-ok').checked = false; Panier.ouvrir();
     }catch(err){ ret.innerHTML = `<p class="msg ko">Votre création n’a pas pu être envoyée (${esc(err.message)}). Réessayez dans un instant.</p>`; }
@@ -4770,7 +4823,7 @@ const Panier = {
   destination: store.get('kreau-destination', LANG === 'en' ? 'EU' : 'FR'),
   sauver(){ store.set('kreau-panier', this.lignes); store.set('kreau-message', this.message); this.badge(); },
   cle(l){ const t = l.taille === '10' ? '@10' : ''; return l.type==='chevalet' ? 'v:chevalet' : l.type==='attache' ? 'v:attache' : l.type==='carreau' ? 'c:'+l.slug+t : l.type==='coffret' ? 'k:'+l.slugs.join('+')+t : l.type==='carte' ? 'g:'+l.montant : 's:'+l.id; },
-  prix(l){ return l.type==='chevalet' ? CONFIG.prix.chevalet : l.type==='attache' ? CONFIG.prix.attache : l.type==='carreau' ? prixTaille(l.slug, l.taille) : l.type==='coffret' ? prixCoffret(l.slugs || [], l.taille) : l.type==='sur-mesure' ? (l.style === 'libre' ? (l.taille === '10' ? CONFIG.prix.creation10 : CONFIG.prix.creation) : prixSurMesure(l.taille)) : l.montant/100; },
+  prix(l){ return l.type==='chevalet' ? CONFIG.prix.chevalet : l.type==='attache' ? CONFIG.prix.attache : l.type==='carreau' ? prixTaille(l.slug, l.taille) : l.type==='coffret' ? prixCoffret(l.slugs || [], l.taille) : l.type==='sur-mesure' ? (l.style === 'libre' && !l.dessin ? (l.taille === '10' ? CONFIG.prix.creation10 : CONFIG.prix.creation) : prixSurMesure(l.taille)) : l.montant/100; },
   physique(){ return this.lignes.filter(l=>l.type!=='carte').reduce((t,l)=>t+this.prix(l)*l.q,0); },
   total(){ return this.lignes.reduce((t,l)=>t+this.prix(l)*l.q,0); },
   valide(l){ return l.type==='carreau' ? !!parSlug(l.slug) : l.type==='coffret' ? l.slugs.every(parSlug) : true; },
@@ -4794,7 +4847,7 @@ const Panier = {
     if(l.type==='attache') return `<strong>Attache murale adhésive</strong><span class="sous">À coller au dos du carreau, pour l’accrocher sans percer</span>`;
     if(l.type==='coffret') return `<strong>${esc(l.nom||'Coffret 3 carreaux')}</strong><span class="sous">${l.taille === '10' ? '10 × 10 cm · ' : ''}${l.slugs.map(x=>esc(parSlug(x).nom)).join(' · ')}</span>`;
     if(l.type==='chevalet') return `<strong>Chevalet trépied en bois brut</strong><span class="sous">L 8 × H 15 cm · pour poser votre carreau</span>`;
-    if(l.type==='sur-mesure') return `<strong>Carreau sur mesure</strong><span class="sous">${l.taille === '10' ? '10 × 10 cm · ' : ''}${l.style && l.style !== 'trait' ? esc(STYLES_SM[l.style] || ({ carte:'Carte du lieu de rencontre', libre:'Création libre' }[l.style] || '')) + ' · ' : ''}${l.texte && l.police && l.police !== 'calligraphie' ? 'Police ' + esc((POLICES_SM[l.police] || {}).nom || '') + ' · ' : ''}${l.texte ? `« ${esc(l.texte)} »` : 'Sans nom'}${l.lieu ? ' · ' + esc(l.lieu) : ''}${l.photo ? ' · ' + esc(l.photo) : ''}</span>`;
+    if(l.type==='sur-mesure') return `<strong>Carreau sur mesure</strong><span class="sous">${l.taille === '10' ? '10 × 10 cm · ' : ''}${l.style && l.style !== 'trait' ? esc(STYLES_SM[l.style] || ({ carte:'Carte du lieu de rencontre', libre: l.dessin ? 'Avec dessin K-Reau' : 'Création libre' }[l.style] || '')) + ' · ' : ''}${l.texte && l.police && l.police !== 'calligraphie' ? 'Police ' + esc((POLICES_SM[l.police] || {}).nom || '') + ' · ' : ''}${l.texte ? `« ${esc(l.texte)} »` : 'Sans nom'}${l.lieu ? ' · ' + esc(l.lieu) : ''}${l.photo ? ' · ' + esc(l.photo) : ''}</span>`;
     return `<strong>Carte cadeau ${prixEur(l.montant/100)}</strong><span class="sous">Code envoyé après le paiement</span>`;
   },
   suggestions(){
@@ -4998,10 +5051,8 @@ function route(){
   else if(h==='merci') vueMerci();
   else if(h==='avis') vueAvis();
   else if(h==='coffrets') vueCoffrets();
-  else if(h==='sur-mesure') vueSurMesure();
-  else if(h==='photo-sur-carreau') vuePhotoCarreau();
-  else if(h==='carte-lieu-de-rencontre') vueCarteRencontre();
-  else if(h==='creation-libre') vueCreationLibre();
+  else if(h==='sur-mesure') vueCreationLibre();
+  else if(['photo-sur-carreau','carte-lieu-de-rencontre','creation-libre'].includes(h)){ const aj = { 'photo-sur-carreau':'?ajout=image', 'carte-lieu-de-rencontre':'?ajout=carte' }[h] || ''; history.replaceState(null, '', '/sur-mesure' + aj); vueCreationLibre(); }
   else if(h==='agences-immobilieres') vueAgences();
   else if(h==='idees-cadeaux') vueIdeesCadeaux();
   else if(h.startsWith('occasion-')) vueOccasion(h.slice(9));
