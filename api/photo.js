@@ -35,12 +35,12 @@ module.exports = async function handler(req, res) {
 
   const n = Math.max(1, Math.min(5, parseInt(d.index, 10) || 1));
   const total = Math.max(n, Math.min(5, parseInt(d.total, 10) || 1));
-  const style = { trait: 'Dessin au trait', photo: 'Photo originale', aquarelle: 'Aquarelle', carte: 'Carte du lieu de rencontre' }[d.style] || 'Dessin au trait';
+  const style = { trait: 'Dessin au trait', photo: 'Photo originale', aquarelle: 'Aquarelle', carte: 'Carte du lieu de rencontre', libre: 'Création libre (fichier prêt à imprimer)' }[d.style] || 'Dessin au trait';
   const police = { calligraphie: 'Calligraphie', elegante: 'Élégante', capitales: 'Capitales', moderne: 'Moderne' }[d.police] || 'Calligraphie';
   const nomCalli = texte(d.texte, 40), lieu = texte(d.lieu, 120), details = texte(d.details, 300);
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px">
     <h2 style="color:#51573D">Photo carreau sur mesure · ${ref} (${n}/${total})</h2>
-    <p>Photo envoyée depuis la page Sur mesure, avant le paiement. La référence <b>${ref}</b> apparaîtra dans la commande si le client la valide.</p>
+    <p>${d.style === 'libre' ? 'Fichier composé par le client sur la page Création libre, prêt à imprimer, envoyé' : 'Photo envoyée depuis la page Sur mesure'} avant le paiement. La référence <b>${ref}</b> apparaîtra dans la commande si le client la valide.</p>
     <p><b>Nom sur le carreau :</b> ${nomCalli ? `${echap(nomCalli)} · police ${echap(police)}` : '<i>aucun (carreau sans nom)</i>'}</p>
     ${lieu ? `<p><b>Lieu :</b> ${echap(lieu)}</p>` : ''}
     <p><b>Style :</b> ${echap(style)}</p>
@@ -52,7 +52,7 @@ module.exports = async function handler(req, res) {
       headers: { Authorization: `Bearer ${cle}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: process.env.CONTACT_EXPEDITEUR || 'Site K-Reau <onboarding@resend.dev>',
-        to: [dest], subject: `K-Reau · Photo sur mesure ${ref} (${n}/${total})`, html,
+        to: [dest], subject: d.style === 'libre' ? `K-Reau · Création libre ${ref} (fichier à imprimer)` : `K-Reau · Photo sur mesure ${ref} (${n}/${total})`, html,
         attachments: [{ filename: `${ref}-${n}.${TYPES[type]}`, content: b64 }]
       })
     });

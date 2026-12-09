@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<script>if(/^\/en(\/|$)/.test(location.pathname)){document.documentElement.lang="en";var t=document.createElement("script");t.id="i18n-js";t.src="/assets/i18n-en.c03b035d05.js";document.head.appendChild(t);}</script>
+<script>if(/^\/en(\/|$)/.test(location.pathname)){document.documentElement.lang="en";var t=document.createElement("script");t.id="i18n-js";t.src="/assets/i18n-en.48ec4c84cb.js";document.head.appendChild(t);}</script>
 <meta name="p:domain_verify" content="4ce472af7cf6db5c3630e0afcc8f43d1">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://k-reau.fr/mentions-legales">
@@ -412,6 +412,39 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--mer);outline-off
 .choix[aria-pressed="true"]::after,.choix[aria-current="page"]::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--olivier);color:var(--blanc);display:grid;place-items:center;font-size:.8rem;font-weight:700}
 .choix:disabled{opacity:.45;cursor:not-allowed}
 .options-fiche{display:grid;gap:14px;margin:-4px 0 6px}
+.cl-plan{background:var(--sable-clair,#EFE7DC);padding:clamp(14px,3vw,28px);border-radius:var(--r)}
+#cl-canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);border-radius:6px;touch-action:none;cursor:grab}
+.cl .galerie{gap:14px}
+.cl-outils{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cl-outils .btn:disabled{opacity:.45;cursor:not-allowed}
+.cl-situation{display:grid;gap:8px;max-width:300px}
+.cl-situation canvas{width:100%;height:auto;border-radius:var(--r)}
+.cl-panneau{display:grid;gap:18px}
+.cl-liste{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.cl-liste li{display:flex;gap:6px;align-items:center}
+.cl-el{flex:1;display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--joint);background:var(--blanc);border-radius:var(--r);cursor:pointer;font:inherit;color:inherit;min-width:0}
+.cl-el span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-el.actif{border-color:var(--olivier);box-shadow:inset 0 0 0 1px var(--olivier)}
+.cl-suppr{width:38px;height:38px;flex:none;border:1px solid var(--joint);background:var(--blanc);border-radius:var(--r);cursor:pointer;font-size:1.2rem;color:inherit}
+.cl-ico{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sable-clair,#EFE7DC);color:var(--olivier);font-weight:700;flex:none}
+.cl-ajouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.cl-ajout{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border:1px solid var(--joint);background:var(--blanc);border-radius:var(--r);cursor:pointer;font:inherit;color:inherit}
+.cl-ajout>span:last-child{display:grid;gap:2px}
+.cl-ajout:hover,.cl-ajout:focus-visible{border-color:var(--olivier)}
+.cl-props{display:grid;gap:14px;border-top:1px solid var(--joint);padding-top:16px}
+.cl-props:empty{display:none}
+.cl-props-tete{display:flex;justify-content:space-between;align-items:center}
+.cl-champ{display:grid;gap:8px}
+.cl-champ input[type=range]{width:100%;accent-color:var(--olivier)}
+.cl-couleurs{display:flex;gap:10px;flex-wrap:wrap}
+.cl-couleur{width:34px;height:34px;border-radius:50%;border:3px solid var(--blanc);box-shadow:0 0 0 1px var(--joint);cursor:pointer}
+.cl-couleur[aria-pressed="true"]{box-shadow:0 0 0 2px var(--olivier)}
+.cl-motifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.cl-motif{display:grid;gap:4px;justify-items:center;padding:8px 4px;border:1px solid var(--joint);background:var(--blanc);border-radius:var(--r);cursor:pointer;font:inherit;font-size:.72rem;color:var(--encre,#1A1A1A)}
+.cl-motif svg{width:36px;height:36px}
+.cl-motif[aria-pressed="true"],.cl-qr-types .opt[aria-pressed="true"]{border-color:var(--olivier);box-shadow:inset 0 0 0 1px var(--olivier)}
+.cl-qr-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cl-qr-types .opt{text-align:center;font:inherit;font-size:.85rem;color:inherit}
 .opt-ligne{display:grid;gap:8px}
 .opt-titre{font-size:.82rem;font-weight:600;color:var(--doux,#5E5A52)}
 .opt-choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
@@ -835,6 +868,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
           <li><a href="/en/coffrets">Gift boxes &amp; trios</a></li>
           <li><a href="/en/sur-mesure">Custom tile</a></li>
           <li><a href="/en/photo-sur-carreau">Your photo on a tile</a></li>
+          <li><a href="/en/creation-libre">Free design</a></li>
           <li><a href="/en/carte-cadeau">Gift card</a></li>
           <li><a href="/en/projet-specifique">Bespoke project</a></li>
           <li><a href="/en/agences-immobilieres">Estate agents</a></li>
@@ -882,7 +916,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
 
 <div id="couche"></div>
 
-<script src="/assets/app.9ba2b2b973.js" defer=""></script>
+<script src="/assets/app.cd6c1c89df.js" defer=""></script>
 
 
 

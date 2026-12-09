@@ -17,7 +17,7 @@
       "destination": "/pages/en/collections/:c.html"
     },
     {
-      "source": "/en/:page(carreaux|coffrets|sur-mesure|photo-sur-carreau|carte-lieu-de-rencontre|agences-immobilieres|carte-cadeau|projet-specifique|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
+      "source": "/en/:page(carreaux|coffrets|sur-mesure|photo-sur-carreau|carte-lieu-de-rencontre|creation-libre|agences-immobilieres|carte-cadeau|projet-specifique|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
       "destination": "/pages/en/:page.html"
     },
     {
@@ -37,7 +37,7 @@
       "destination": "/pages/collections/:c.html"
     },
     {
-      "source": "/:page(carreaux|coffrets|sur-mesure|photo-sur-carreau|carte-lieu-de-rencontre|agences-immobilieres|carte-cadeau|projet-specifique|guides|idees-cadeaux|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
+      "source": "/:page(carreaux|coffrets|sur-mesure|photo-sur-carreau|carte-lieu-de-rencontre|creation-libre|agences-immobilieres|carte-cadeau|projet-specifique|guides|idees-cadeaux|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
       "destination": "/pages/:page.html"
     }
   ],

@@ -12,6 +12,8 @@ const PRIX = {
   reduction10: 400,       // format 10 × 10 cm : 4 € de moins par carreau (15,90 € ; 17,90 € en couleur)
   coffret10: 4290,        // coffret de 3 carreaux en 10 × 10 cm
   surMesure10: 3090,      // sur mesure en 10 × 10 cm
+  creation: 2490,         // création libre composée par le client (fichier prêt à imprimer)
+  creation10: 2090,       // création libre en 10 × 10 cm
   cartes: [2500, 5000, 7500, 10000]
 };
 const PRODUITS = Object.fromEntries(CATALOGUE.filter(p => p.publie !== false).map(p => [p.slug, p]));
