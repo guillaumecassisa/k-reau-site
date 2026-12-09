@@ -67,7 +67,7 @@ module.exports = async function handler(req, res) {
       physique += prixCoffret(l.slugs) * q(l); resume.push(`coffret(${l.slugs.join('+')})x${q(l)}`);
     } else if (type === 'sur-mesure') {   // le nom en calligraphie est facultatif
       surMesure++;
-      const style = { trait: 'Dessin au trait', photo: 'Photo originale', aquarelle: 'Aquarelle' }[l.style] || 'Dessin au trait';
+      const style = { trait: 'Dessin au trait', photo: 'Photo originale', aquarelle: 'Aquarelle', carte: 'Carte du lieu de rencontre' }[l.style] || 'Dessin au trait';
       const police = { calligraphie: 'Calligraphie', elegante: 'Élégante', capitales: 'Capitales', moderne: 'Moderne' }[l.police] || 'Calligraphie';
       const desc = `Style : ${style} · ${texte(l.texte, 40) ? `Texte : « ${texte(l.texte, 40)} » (police ${police})` : 'Sans nom'}${l.lieu ? ' · Lieu : ' + texte(l.lieu, 120) : ''}${l.details ? ' · ' + texte(l.details, 300) : ''}${l.photo ? ' · Photo : ' + texte(l.photo, 200) : ''}`;
       items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: PRIX.surMesure, product_data: { name: 'Carreau K-Reau sur mesure', description: desc.slice(0, 480) } } });

@@ -35,7 +35,7 @@ module.exports = async function handler(req, res) {
 
   const n = Math.max(1, Math.min(5, parseInt(d.index, 10) || 1));
   const total = Math.max(n, Math.min(5, parseInt(d.total, 10) || 1));
-  const style = { trait: 'Dessin au trait', photo: 'Photo originale', aquarelle: 'Aquarelle' }[d.style] || 'Dessin au trait';
+  const style = { trait: 'Dessin au trait', photo: 'Photo originale', aquarelle: 'Aquarelle', carte: 'Carte du lieu de rencontre' }[d.style] || 'Dessin au trait';
   const police = { calligraphie: 'Calligraphie', elegante: 'Élégante', capitales: 'Capitales', moderne: 'Moderne' }[d.police] || 'Calligraphie';
   const nomCalli = texte(d.texte, 40), lieu = texte(d.lieu, 120), details = texte(d.details, 300);
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px">

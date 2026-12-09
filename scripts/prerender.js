@@ -6,12 +6,14 @@ const { chromium } = require('playwright');
 const RACINE = path.resolve(__dirname, '..');
 const cat = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/catalogue_produits.json'), 'utf8')).filter(p => p.publie !== false);
 const collections = [...new Set(cat.map(p => p.collection_slug))].filter(c => c !== 'les-embiez' || cat.filter(p => p.collection_slug === c).length > 1);
-const pagesSimples = ['carreaux','coffrets','sur-mesure','photo-sur-carreau','carte-cadeau','projet-specifique','guides','notre-histoire','faq','contact','mentions-legales','cgv','livraison-retours','confidentialite','merci','panier','avis','revendeurs','carte-des-lieux','newsletter'];
+const pagesSimples = ['carreaux','coffrets','sur-mesure','photo-sur-carreau','carte-lieu-de-rencontre','agences-immobilieres','idees-cadeaux','carte-cadeau','projet-specifique','guides','notre-histoire','faq','contact','mentions-legales','cgv','livraison-retours','confidentialite','merci','panier','avis','revendeurs','carte-des-lieux','newsletter'];
 const appSrc = fs.readFileSync(path.join(RACINE, 'app.html'), 'utf8');
 // guides publiés seulement (champ « publication » ≤ aujourd'hui, heure de Paris)
 const aujourdhui = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 const guides = [...appSrc.slice(appSrc.indexOf('/*GUIDES-DEBUT*/'), appSrc.indexOf('/*GUIDES-FIN*/')).matchAll(/slug: '([a-z0-9-]+)',(?:\s*publication: '(\d{4}-\d{2}-\d{2})',)?/g)].filter(m => !m[2] || m[2] <= aujourdhui).map(m => m[1]);
 console.log(`guides publiés : ${guides.length}`);
+// pages « idées cadeaux » par occasion (en français seulement)
+const occasions = [...appSrc.slice(appSrc.indexOf('const OCCASIONS = ['), appSrc.indexOf('function vueIdeesCadeaux')).matchAll(/\{ slug:'([a-z0-9-]+)', nom:/g)].map(m => m[1]);
 // Fichiers externes versionnés (mis en cache un an par le navigateur) : le script principal et la traduction anglaise
 const crypto = require('crypto');
 const empreinte = t => crypto.createHash('sha256').update(t).digest('hex').slice(0, 10);
@@ -25,9 +27,9 @@ const i18nSrc = fs.readFileSync(path.join(RACINE, 'i18n-en.js'), 'utf8');
 const JS_I18N = `/assets/i18n-en.${empreinte(i18nSrc)}.js`;
 fs.writeFileSync(path.join(RACINE, JS_I18N), i18nSrc);
 require('child_process').execFileSync('python3', [path.join(__dirname, 'vignettes.py')], { stdio: 'inherit' });
-const routes = ['/', ...guides.map(g => '/guides/' + g), ...collections.map(c => '/collections/' + c), ...pagesSimples.map(p => '/' + p), ...cat.map(p => '/produits/' + p.slug), '/404'];
+const routes = ['/', ...guides.map(g => '/guides/' + g), ...collections.map(c => '/collections/' + c), ...pagesSimples.map(p => '/' + p), ...occasions.map(o => '/idees-cadeaux/' + o), ...cat.map(p => '/produits/' + p.slug), '/404'];
 // version anglaise (/en) : tout sauf les guides, qui restent en français
-const routesEN = ['/en', ...collections.map(c => '/en/collections/' + c), ...pagesSimples.filter(p => p !== 'guides').map(p => '/en/' + p), ...cat.map(p => '/en/produits/' + p.slug)];
+const routesEN = ['/en', ...collections.map(c => '/en/collections/' + c), ...pagesSimples.filter(p => p !== 'guides' && p !== 'idees-cadeaux').map(p => '/en/' + p), ...cat.map(p => '/en/produits/' + p.slug)];
 routes.splice(routes.length - 1, 0, ...routesEN);
 const types = { '.html':'text/html', '.js':'text/javascript', '.json':'application/json', '.webp':'image/webp', '.xml':'application/xml', '.txt':'text/plain' };
 

@@ -17,7 +17,7 @@
   const avecLangue = u => {
     if(!u || !u.startsWith('/') || u.startsWith('//')) return u;
     const ch = u.split(/[?#]/)[0];
-    if(/^\/(en(\/|$)|guides(\/|$)|img\/|api\/|data\/|_vercel)/.test(ch) || /\.[a-z0-9]+$/i.test(ch)) return u;
+    if(/^\/(en(\/|$)|guides(\/|$)|idees-cadeaux(\/|$)|img\/|api\/|data\/|_vercel)/.test(ch) || /\.[a-z0-9]+$/i.test(ch)) return u;
     return ch === '/' ? '/en' + u.slice(1) : '/en' + u;
   };
   const SAUTER = new Set(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA','CODE']);

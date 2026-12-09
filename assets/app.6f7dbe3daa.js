@@ -936,7 +936,7 @@ function inviterNewsletter(){
     if(fait) return;
     const ch = cleDepuisChemin(cheminFR());
     const couche = $('#couche');
-    if(invitationMontree || ['merci','avis','panier','sur-mesure','photo-sur-carreau','contact','newsletter'].includes(ch) || document.querySelector('.news-carte') || (couche && !couche.hidden && couche.innerHTML.trim()) || store.get('kreau-news', null)) return;
+    if(invitationMontree || ['merci','avis','panier','sur-mesure','photo-sur-carreau','carte-lieu-de-rencontre','contact','newsletter'].includes(ch) || document.querySelector('.news-carte') || (couche && !couche.hidden && couche.innerHTML.trim()) || store.get('kreau-news', null)) return;
     fait = true; clearInterval(minuteur); removeEventListener('scroll', auDefilement); document.removeEventListener('mouseout', aLaSortie);
     const d = document.createElement('aside'); d.className = 'news-carte'; d.setAttribute('aria-label', 'Inscription aux nouvelles de K-Reau');
     d.innerHTML = `<button class="fermer" type="button" aria-label="Fermer">×</button><h2>-10 % sur votre première commande</h2>
@@ -3659,27 +3659,93 @@ const SM_PROJETS = [
   { f:'argentine-2025', t:'Argentine 2025', alt:'Carreau K-Reau dessiné sur mesure : montagnes de Patagonie au bord d’un lac, posé dans une crédence de cuisine' },
   { f:'maldives-2026', t:'Maldives 2026', alt:'Carreau K-Reau dessiné sur mesure : bungalows sur pilotis et palmier aux Maldives, posé dans une crédence de cuisine' }
 ];
-// Fiche « Votre photo sur un carreau » : le sur-mesure en style photo, présenté comme une fiche produit
-function vuePhotoCarreau(){
-  const D = '/img/photo-sur-carreau/photo-sur-carreau', url = 'https://k-reau.fr/photo-sur-carreau';
-  const vues = [
-    { src:D+'.webp', alt:'Carreau en céramique 15 × 15 cm avec une photo de famille à la plage imprimée et le texte « Nos vacances » en calligraphie', label:'Le carreau', pos:'50% 50%' },
-    { src:D+'-salon.webp', alt:'Carreau photo personnalisé accroché au mur d’un salon, à côté d’une bougie et d’un olivier', label:'Le carreau au mur', pos:'48% 45%' },
-    { src:D+'-etagere.webp', alt:'Carreau photo personnalisé posé sur un chevalet dans une bibliothèque en bois', label:'Le carreau chez vous', pos:'52% 45%' },
-    { src:D+'-coffret.webp', alt:'Carreau photo personnalisé dans son coffret K-Reau en carton kraft', label:'Dans son coffret d’expédition', pos:'60% 72%' },
-    { src:D+'-dimensions.webp', alt:'Dimensions du carreau photo : 15 cm de largeur et 15 cm de hauteur', label:'Dimensions : 15 × 15 cm', pos:'50% 50%' }
-  ];
+// Produits personnalisés présentés comme des fiches produit (photo, carte du lieu de rencontre) : même circuit que le sur-mesure
+const PERSO = {
+  photo: {
+    url:'/photo-sur-carreau', D:'/img/photo-sur-carreau/photo-sur-carreau', style:'photo', sku:'photo-sur-carreau',
+    titreMeta:'Votre photo sur un carreau en céramique personnalisé | K-Reau',
+    descMeta: p => `Votre photo imprimée sur un carreau en céramique 15 × 15 cm, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. ${p}.`,
+    nom:'Votre photo sur un carreau', carteTitre:'Votre photo sur un carreau', carteLien:'Ajouter ma photo',
+    carteAlt:'Carreau en céramique avec une photo de famille à la plage imprimée et un texte en calligraphie',
+    desc:'Une photo de famille, de vacances, de votre maison ou de votre animal, imprimée sur un carreau en céramique blanche, avec un nom, une date ou quelques mots en calligraphie. Un cadeau photo personnalisé qui se pose sur un meuble ou s’accroche au mur.',
+    ldDesc:'Votre photo imprimée en UV sur un carreau en céramique blanche de 15 × 15 cm, avec le texte de votre choix en calligraphie. Visuel soumis avant impression.',
+    alts:['Carreau en céramique 15 × 15 cm avec une photo de famille à la plage imprimée et le texte « Nos vacances » en calligraphie','Carreau photo personnalisé accroché au mur d’un salon, à côté d’une bougie et d’un olivier','Carreau photo personnalisé posé sur un chevalet dans une bibliothèque en bois','Carreau photo personnalisé dans son coffret K-Reau en carton kraft','Dimensions du carreau photo : 15 cm de largeur et 15 cm de hauteur'],
+    finition:'Céramique blanche brillante, photo imprimée en UV',
+    perso:'Votre photo et un texte de 32 caractères maximum, quatre écritures au choix',
+    champs: () => `
+        <div class="sm-photos"><label for="sm-fichiers"><strong>Votre photo</strong></label>
+          <label class="sm-depot" for="sm-fichiers"><input type="file" id="sm-fichiers" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
+            <span class="sm-depot-txt"><strong>Ajouter votre photo</strong><span class="small muted">JPG ou PNG, nette et bien éclairée · jusqu’à 3 photos</span></span></label>
+          <div class="sm-vignettes" id="sm-vignettes"></div>
+          <span class="small muted">Votre photo nous est transmise en toute confidentialité et sert uniquement à réaliser votre carreau.</span>
+          <span class="err" id="sm-photos-err" aria-live="polite"></span></div>
+        <aside class="sm-apercu" aria-label="Aperçu en direct de votre carreau">
+          <span class="eyebrow">Aperçu en direct</span>
+          <div class="sm-apercu-cadre"><canvas id="sm-canvas" width="800" height="1000" role="img" aria-label="Votre carreau au mur, avec votre photo et votre texte"></canvas></div>
+          <p class="small muted" id="sm-apercu-note">${NOTES_SM.photo}</p>
+        </aside>
+        ${champTexteSM('Texte sous la photo', 'Ex. : Nos vacances 2026', 'Laissez vide pour un carreau sans texte.')}
+        <div class="champ"><label for="sm-details">Un mot pour nous <span class="muted" style="font-weight:400">(facultatif)</span></label><textarea id="sm-details" maxlength="300" placeholder="Ex. : recadrer sur les enfants, garder la mer en arrière-plan"></textarea><span class="err" aria-live="polite"></span></div>`,
+    comment:`<p class="muted">Ajoutez votre photo et, si vous le souhaitez, un texte : l’aperçu vous montre le carreau au mur. Après votre commande, nous préparons le visuel (cadrage, lumière, mise en page) et vous l’envoyons par e-mail. Vous pouvez demander une retouche ; le carreau n’est imprimé qu’après votre accord, puis expédié dans son coffret.</p>
+        <p class="muted">Vous préférez un dessin ? Avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, votre photo est dessinée au trait ou en aquarelle. Besoin d’idées ? Lisez notre guide <a class="lien" href="/guides/cadeau-photo-personnalise-ceramique">cadeau photo personnalisé</a>.</p>`
+  },
+  carte: {
+    url:'/carte-lieu-de-rencontre', D:'/img/carte-rencontre/carte-rencontre', style:'carte', sku:'carte-lieu-de-rencontre',
+    titreMeta:'Carte du lieu de rencontre personnalisée sur carreau | K-Reau',
+    descMeta: p => `Le lieu de votre rencontre sur une carte illustrée, avec une épingle cœur, vos prénoms et la date en calligraphie, sur un carreau en céramique 15 × 15 cm. Cadeau couple personnalisé, visuel validé avant impression. ${p}.`,
+    nom:'La carte de votre rencontre', carteTitre:'La carte de votre rencontre', carteLien:'Créer ma carte',
+    carteAlt:'Carreau en céramique avec la carte illustrée de la côte marseillaise, une épingle cœur, les prénoms « Léa & Hugo » et une date',
+    desc:'Le lieu où tout a commencé, dessiné sous forme de carte illustrée : la côte, la ville ou le quartier, une épingle cœur à l’endroit exact, vos prénoms et la date en calligraphie. Un cadeau de couple personnalisé pour un anniversaire, la Saint-Valentin ou un mariage.',
+    ldDesc:'Carte illustrée du lieu de votre rencontre avec une épingle cœur, vos prénoms et une date en calligraphie, imprimée en UV sur un carreau en céramique blanche de 15 × 15 cm. Visuel soumis avant impression.',
+    alts:['Carreau en céramique 15 × 15 cm avec la carte illustrée de la côte marseillaise, une épingle cœur au Vieux-Port, « Léa & Hugo » et « Marseille · 14 février 2021 »','Carreau carte du lieu de rencontre accroché au mur d’un salon','Carreau carte du lieu de rencontre posé sur un chevalet dans une bibliothèque en bois','Carreau carte du lieu de rencontre dans son coffret K-Reau en carton kraft','Dimensions du carreau carte : 15 cm de largeur et 15 cm de hauteur'],
+    finition:'Céramique blanche brillante, carte imprimée en UV',
+    perso:'Le lieu exact avec une épingle cœur, vos prénoms et une ligne de texte (ville, date)',
+    champs: () => `
+        <div class="champ"><label for="sm-lieu">Le lieu de votre rencontre</label><input type="text" id="sm-lieu" maxlength="120" required minlength="3" placeholder="Ex. : la terrasse du Vieux-Port, Marseille"><span class="small muted">Une adresse, un lieu précis ou une ville : l’épingle cœur sera posée à cet endroit.</span><span class="err" aria-live="polite"></span></div>
+        ${champTexteSM('Vos prénoms', 'Ex. : Léa & Hugo', 'Écrits en grand sous la carte.')}
+        <div class="champ"><label for="sm-details">Ligne sous les prénoms <span class="muted" style="font-weight:400">(facultatif)</span></label><textarea id="sm-details" maxlength="300" placeholder="Ex. : Marseille · 14 février 2021. Vous pouvez aussi nous dire quelle zone montrer : la ville, le quartier, la côte…"></textarea><span class="err" aria-live="polite"></span></div>
+        <div class="sm-photos"><label for="sm-fichiers"><strong>Une photo du lieu</strong> <span class="muted" style="font-weight:400">(facultatif)</span></label>
+          <label class="sm-depot" for="sm-fichiers"><input type="file" id="sm-fichiers" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
+            <span class="sm-depot-txt"><strong>Ajouter une photo</strong><span class="small muted">Pour nous aider à situer l’endroit · JPG, PNG</span></span></label>
+          <div class="sm-vignettes" id="sm-vignettes"></div>
+          <span class="err" id="sm-photos-err" aria-live="polite"></span></div>`,
+    comment:`<p class="muted">Indiquez le lieu de votre rencontre, vos prénoms et la date. Nous dessinons la carte dans le style K-Reau, à l’échelle qui raconte le mieux votre histoire (une côte, une ville, un quartier), avec une épingle cœur à l’endroit exact. Vous recevez le visuel par e-mail et pouvez demander une retouche ; le carreau n’est imprimé qu’après votre accord.</p>
+        <p class="muted">Pour d’autres idées, lisez nos guides <a class="lien" href="/guides/cadeau-couple-personnalise">cadeau couple personnalisé</a> et <a class="lien" href="/guides/cadeau-saint-valentin-original">cadeau de Saint-Valentin original</a>.</p>`
+  }
+};
+const LABELS_VUES = ['Le carreau','Le carreau au mur','Le carreau chez vous','Dans son coffret d’expédition','Dimensions : 15 × 15 cm'];
+const POS_VUES = ['50% 50%','48% 45%','52% 45%','60% 72%','50% 50%'];
+function champTexteSM(label, ex, aide){
+  return `<div class="champ"><label for="sm-texte">${label} <span class="muted" style="font-weight:400">(facultatif)</span></label><input type="text" id="sm-texte" maxlength="32" placeholder="${ex}"><span class="small muted">32 caractères maximum. ${aide}</span><span class="err" aria-live="polite"></span>
+          <div class="sm-polices" role="radiogroup" aria-label="Écriture du texte">${Object.entries(POLICES_SM).map(([k, p], i) => `<label class="sm-police"><input type="radio" name="sm-police" value="${k}" ${i ? '' : 'checked'}><span class="sm-police-ex" style="${p.css}" translate="no">La Bastide</span><span class="sm-police-nom">${p.nom}</span></label>`).join('')}</div></div>`;
+}
+// carte « produit personnalisé » pour les grilles (pages par occasion)
+function cartePerso(k){
+  if(k === 'sur-mesure') return carteSurMesure();
+  const c = PERSO[k];
+  return `<article class="carte carte-sm">
+    <a class="carte-img" href="${c.url}" tabindex="-1" aria-hidden="true"><img src="${c.D}-mini.webp" width="600" height="600" alt="${esc(c.carteAlt)}" loading="lazy" decoding="async"></a>
+    <span class="carte-coll">Personnalisé</span>
+    <h3><a href="${c.url}">${c.carteTitre}</a></h3>
+    <span class="carte-prix">${prixBarre(CONFIG.prix.surMesure)}</span>
+    <a class="btn btn-s" href="${c.url}">${c.carteLien}</a>
+  </article>`;
+}
+function vuePhotoCarreau(){ fichePerso(PERSO.photo); }
+function vueCarteRencontre(){ fichePerso(PERSO.carte); }
+function fichePerso(c){
+  const D = c.D, url = 'https://k-reau.fr' + c.url;
+  const vues = ['', '-salon', '-etagere', '-coffret', '-dimensions'].map((s, i) => ({ src: D + s + '.webp', alt: c.alts[i], label: LABELS_VUES[i], pos: POS_VUES[i] }));
   const prixSM = bfActif() ? prixBF(CONFIG.prix.surMesure) : CONFIG.prix.surMesure;
-  setMeta('Votre photo sur un carreau en céramique personnalisé | K-Reau',
-    `Votre photo imprimée sur un carreau en céramique 15 × 15 cm, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. ${prixEur(prixSM)}.`,
-    { image: D+'.webp', ld: { '@context':'https://schema.org', '@type':'Product', name:'Votre photo sur un carreau en céramique', sku:'photo-sur-carreau', url,
-      image: vues.map(v => 'https://k-reau.fr'+v.src), description:'Votre photo imprimée en UV sur un carreau en céramique blanche de 15 × 15 cm, avec le texte de votre choix en calligraphie. Visuel soumis avant impression.',
+  setMeta(c.titreMeta, c.descMeta(prixEur(prixSM)),
+    { image: D+'.webp', ld: { '@context':'https://schema.org', '@type':'Product', name:c.nom, sku:c.sku, url,
+      image: vues.map(v => 'https://k-reau.fr'+v.src), description:c.ldDesc,
       brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',
       width:{ '@type':'QuantitativeValue', value:15, unitCode:'CMT' }, height:{ '@type':'QuantitativeValue', value:15, unitCode:'CMT' },
       offers:{ '@type':'Offer', url, price: prixSM.toFixed(2), priceCurrency:'EUR', availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition', seller:{ '@type':'Organization', name:'K-Reau' },
         shippingDetails:{ '@type':'OfferShippingDetails', shippingRate:{ '@type':'MonetaryAmount', value:'7.90', currency:'EUR' }, shippingDestination:{ '@type':'DefinedRegion', addressCountry:'FR' } } } } });
   app.innerHTML = `
-  <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Sur mesure','/sur-mesure'],['Votre photo sur un carreau','']])}</div>
+  <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Sur mesure','/sur-mesure'],[c.nom,'']])}</div>
   <div class="wrap fiche">
     <div class="galerie">
       <div class="galerie-cadre">
@@ -3697,25 +3763,12 @@ function vuePhotoCarreau(){
     </div>
     <div class="fiche-infos">
       <span class="eyebrow">Carreau personnalisé</span>
-      <h1>Votre photo sur un carreau</h1>
+      <h1>${c.nom}</h1>
       <p class="small muted" style="margin-top:-8px">Carreau décoratif en céramique · 15 × 15 cm</p>
-      <p class="fiche-desc">Une photo de famille, de vacances, de votre maison ou de votre animal, imprimée sur un carreau en céramique blanche, avec un nom, une date ou quelques mots en calligraphie. Un cadeau photo personnalisé qui se pose sur un meuble ou s’accroche au mur.</p>
+      <p class="fiche-desc">${c.desc}</p>
       <p class="prix">${prixBarre(CONFIG.prix.surMesure)}</p>
       <form class="formulaire encart" id="form-sm" novalidate style="max-width:none">
-        <div class="sm-photos"><label for="sm-fichiers"><strong>Votre photo</strong></label>
-          <label class="sm-depot" for="sm-fichiers"><input type="file" id="sm-fichiers" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
-            <span class="sm-depot-txt"><strong>Ajouter votre photo</strong><span class="small muted">JPG ou PNG, nette et bien éclairée · jusqu’à 3 photos</span></span></label>
-          <div class="sm-vignettes" id="sm-vignettes"></div>
-          <span class="small muted">Votre photo nous est transmise en toute confidentialité et sert uniquement à réaliser votre carreau.</span>
-          <span class="err" id="sm-photos-err" aria-live="polite"></span></div>
-        <aside class="sm-apercu" aria-label="Aperçu en direct de votre carreau">
-          <span class="eyebrow">Aperçu en direct</span>
-          <div class="sm-apercu-cadre"><canvas id="sm-canvas" width="800" height="1000" role="img" aria-label="Votre carreau au mur, avec votre photo et votre texte"></canvas></div>
-          <p class="small muted" id="sm-apercu-note">${NOTES_SM.photo}</p>
-        </aside>
-        <div class="champ"><label for="sm-texte">Texte sous la photo <span class="muted" style="font-weight:400">(facultatif)</span></label><input type="text" id="sm-texte" maxlength="32" placeholder="Ex. : Nos vacances 2026"><span class="small muted">32 caractères maximum. Laissez vide pour un carreau sans texte.</span><span class="err" aria-live="polite"></span>
-          <div class="sm-polices" role="radiogroup" aria-label="Police du texte">${Object.entries(POLICES_SM).map(([k, p], i) => `<label class="sm-police"><input type="radio" name="sm-police" value="${k}" ${i ? '' : 'checked'}><span class="sm-police-ex" style="${p.css}" translate="no">La Bastide</span><span class="sm-police-nom">${p.nom}</span></label>`).join('')}</div></div>
-        <div class="champ"><label for="sm-details">Un mot pour nous <span class="muted" style="font-weight:400">(facultatif)</span></label><textarea id="sm-details" maxlength="300" placeholder="Ex. : recadrer sur les enfants, garder la mer en arrière-plan"></textarea><span class="err" aria-live="polite"></span></div>
+        ${c.champs()}
         <label class="consent"><input type="checkbox" id="sm-ok" required> <span>J’ai compris qu’un carreau personnalisé ne peut pas faire l’objet d’une rétractation, et que le visuel me sera soumis avant impression.</span></label>
         <button class="btn btn-p" type="submit" style="justify-self:start">Ajouter au panier · ${prixEur(prixSM)}</button>
         <div class="retour" aria-live="polite"></div>
@@ -3724,12 +3777,11 @@ function vuePhotoCarreau(){
       <table class="carac">
         <caption class="eyebrow" style="text-align:left;padding-bottom:10px">Caractéristiques</caption>
         <tbody>
-          ${[['Dimensions','15 × 15 cm'],['Matière','Céramique'],['Finition','Céramique blanche brillante, photo imprimée en UV'],['Personnalisation','Votre photo et un texte de 32 caractères maximum, quatre écritures au choix'],['Entretien','Nettoyer avec un chiffon doux légèrement humide. Éviter les produits abrasifs.'],['Utilisation','Décoration intérieure : à poser sur un meuble ou à accrocher au mur avec une fixation adaptée'],['Livraison','Dans son coffret kraft, prêt à offrir']].map(([k,v])=>`<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
+          ${[['Dimensions','15 × 15 cm'],['Matière','Céramique'],['Finition',c.finition],['Personnalisation',c.perso],['Entretien','Nettoyer avec un chiffon doux légèrement humide. Éviter les produits abrasifs.'],['Utilisation','Décoration intérieure : à poser sur un meuble ou à accrocher au mur avec une fixation adaptée'],['Livraison','Dans son coffret kraft, prêt à offrir']].map(([k,v])=>`<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
         </tbody>
       </table>
       <div class="prose" style="gap:10px"><h2 style="font-size:1.6rem;margin-top:8px">Comment ça marche</h2>
-        <p class="muted">Ajoutez votre photo et, si vous le souhaitez, un texte : l’aperçu vous montre le carreau au mur. Après votre commande, nous préparons le visuel (cadrage, lumière, mise en page) et vous l’envoyons par e-mail. Vous pouvez demander une retouche ; le carreau n’est imprimé qu’après votre accord, puis expédié dans son coffret.</p>
-        <p class="muted">Vous préférez un dessin ? Avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, votre photo est dessinée au trait ou en aquarelle. Besoin d’idées ? Lisez notre guide <a class="lien" href="/guides/cadeau-photo-personnalise-ceramique">cadeau photo personnalisé</a>.</p>
+        ${c.comment}
       </div>
     </div>
   </div>`;
@@ -3748,7 +3800,139 @@ function vuePhotoCarreau(){
   princ.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive:true });
   princ.addEventListener('touchend', e => { if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 45){ afficherVue(vueActive + (dx < 0 ? 1 : -1)); princ.dataset.glisse = '1'; setTimeout(()=>delete princ.dataset.glisse, 300); } });
   princ.addEventListener('click', () => { if(princ.dataset.glisse) return; ouvrirLightbox(vues[vueActive].src, vues[vueActive].alt); });
-  brancherSM('photo');
+  brancherSM(c.style);
+}
+
+/* ===== Idées cadeaux par occasion ===== */
+const OCCASIONS = [
+  { slug:'naissance', nom:'Naissance et bébé', h1:'Idées cadeau de naissance personnalisé',
+    metaT:'Idée cadeau naissance personnalisé : carreaux pour bébé | K-Reau',
+    metaD:'Sa ville de naissance, la maison où il va grandir ou son prénom et sa date en calligraphie : nos idées de cadeau de naissance personnalisé, sur des carreaux en céramique 15 × 15 cm.',
+    intro:'Un souvenir qui grandit avec l’enfant : le lieu où il est né, la maison familiale, ou son prénom et sa date de naissance en calligraphie, sur un carreau à garder dans sa chambre.',
+    perso:['sur-mesure','photo'], produits:['marseille-notre-dame-de-la-garde','marseille-bonne-mere-doree','aix-la-rotonde','cote-d-azur-nice','luberon-lourmarin','marseille-vieux-port','les-embiez','cote-bleue-martigues'], guide:'cadeau-naissance-original-personnalise' },
+  { slug:'bapteme', nom:'Baptême', h1:'Idées cadeau de baptême personnalisé',
+    metaT:'Idée cadeau de baptême personnalisé : parrain, marraine | K-Reau',
+    metaD:'L’église du baptême ou la maison familiale dessinée, avec le prénom et la date en calligraphie, ou la ville de naissance sur un carreau en céramique : nos idées de cadeau de baptême.',
+    intro:'L’église ou la chapelle du baptême, la maison familiale ou la ville de naissance, avec le prénom et la date en calligraphie : un cadeau de parrain ou de marraine qui se garde toute une vie.',
+    perso:['sur-mesure','photo'], produits:['marseille-notre-dame-de-la-garde','marseille-la-major','marseille-bonne-mere-doree','aix-la-rotonde','luberon-gordes','cote-bleue-plage-sainte-croix','cote-d-azur-nice','les-embiez'], guide:'cadeau-bapteme-personnalise' },
+  { slug:'couple', nom:'Couple et Saint-Valentin', h1:'Idées cadeau couple personnalisé',
+    metaT:'Idée cadeau couple personnalisé : le lieu de votre histoire | K-Reau',
+    metaD:'La carte de votre lieu de rencontre, votre maison ou le lieu de votre premier voyage, avec vos prénoms et une date : nos idées de cadeau couple personnalisé, pour un anniversaire ou la Saint-Valentin.',
+    intro:'Le lieu de votre rencontre, de votre demande ou de votre premier week-end en amoureux, avec vos prénoms et une date en calligraphie : un cadeau de couple qui raconte votre histoire.',
+    perso:['carte','photo','sur-mesure'], produits:['cote-d-azur-saint-tropez-port','marseille-cassis','porquerolles','luberon-gordes','marseille-vallon-des-auffes','cote-bleue-martigues','les-embiez','marseille-vieux-port'], guide:'cadeau-couple-personnalise' },
+  { slug:'mariage', nom:'Mariage', h1:'Idées cadeau de mariage personnalisé',
+    metaT:'Idée cadeau de mariage personnalisé et original | K-Reau',
+    metaD:'Le lieu de la cérémonie, la carte de la rencontre des mariés ou leur future maison, avec leurs prénoms et la date : nos idées de cadeau de mariage personnalisé, et des cadeaux d’invités.',
+    intro:'Le lieu de la cérémonie, la carte de leur rencontre ou leur première maison, avec leurs prénoms et la date du mariage : un cadeau que les mariés garderont longtemps sous les yeux.',
+    perso:['carte','sur-mesure','photo'], produits:['luberon-lourmarin','luberon-gordes','aix-la-rotonde','marseille-notre-dame-de-la-garde','les-embiez','porquerolles','cote-d-azur-saint-tropez-terrasses','cote-bleue-sausset-les-pins'], guide:'cadeau-mariage-couple-original' },
+  { slug:'grands-parents', nom:'Mamie et grands-parents', h1:'Idées cadeau mamie et grands-parents personnalisé',
+    metaT:'Idée cadeau mamie et grands-parents personnalisé | K-Reau',
+    metaD:'Leur maison, leur village, le dessin des petits-enfants ou une photo de famille sur un carreau en céramique : nos idées de cadeau mamie et grands-parents, pour la fête des grands-mères ou Noël.',
+    intro:'Leur maison, le village où ils ont grandi, le dessin des petits-enfants ou une photo de toute la famille : des cadeaux qui parlent de ceux qu’ils aiment, pour la fête des grands-mères, Noël ou un anniversaire.',
+    perso:['photo','sur-mesure'], produits:['marseille-vieux-port','marseille-bonne-mere-doree','luberon-gordes','luberon-lourmarin','cote-bleue-sausset-les-pins','les-embiez','luberon-mallemort','montagnes-sainte-victoire'], guide:'cadeau-mamie-grands-parents-personnalise' },
+  { slug:'famille', nom:'Famille', h1:'Idées cadeau famille personnalisé',
+    metaT:'Idée cadeau famille personnalisé : maison, photo, lieu | K-Reau',
+    metaD:'La maison de famille, une photo de vacances ou les lieux qui vous rassemblent, sur un carreau en céramique 15 × 15 cm : nos idées de cadeau famille personnalisé.',
+    intro:'La maison où l’on se retrouve, la photo de vacances de toute la tribu, la calanque des pique-niques : des cadeaux à offrir à toute une famille, ou à s’offrir.',
+    perso:['photo','sur-mesure'], produits:['cote-bleue-carry-le-rouet','marseille-calanque-sormiou','porquerolles','luberon-l-isle-sur-la-sorgue','cote-d-azur-port-grimaud','marseille-vieux-port','les-embiez','cote-bleue-port-niolon'], guide:'cadeau-famille-personnalise' },
+  { slug:'meilleure-amie', nom:'Meilleure amie et BFF', h1:'Idées cadeau meilleure amie et BFF',
+    metaT:'Idée cadeau meilleure amie personnalisé et BFF | K-Reau',
+    metaD:'Le lieu de vos meilleures vacances, votre photo préférée ou votre ville de cœur sur un carreau en céramique, en un ou deux exemplaires : nos idées de cadeau meilleure amie.',
+    intro:'Le port de vos étés d’ado, l’île de votre premier voyage, votre photo préférée : un cadeau qui lui rappelle vos souvenirs d’un seul coup d’œil. Et pourquoi pas le même carreau en double, un pour chacune ?',
+    perso:['photo','sur-mesure'], produits:['porquerolles','marseille-calanque-sormiou','marseille-cassis','cote-d-azur-saint-tropez-terrasses','cote-bleue-port-niolon','marseille-vieux-port','cote-d-azur-nice','les-embiez'], guide:'cadeau-meilleure-amie-bff' },
+  { slug:'cremaillere', nom:'Crémaillère et maison', h1:'Idées cadeau de crémaillère personnalisé',
+    metaT:'Idée cadeau crémaillère personnalisé : leur maison dessinée | K-Reau',
+    metaD:'Leur nouvelle maison dessinée d’après photo avec leur nom en calligraphie, ou leur village sur un carreau en céramique : nos idées de cadeau de crémaillère personnalisé.',
+    intro:'De nouveaux propriétaires seront touchés de recevoir leur maison dessinée, avec leur nom ou celui de la maison en calligraphie. Ou le carreau de leur nouveau village, pour bien commencer la décoration.',
+    perso:['sur-mesure','photo'], produits:['luberon-lourmarin','luberon-mallemort','luberon-cucuron','aix-la-rotonde','cote-bleue-sausset-les-pins','cote-bleue-carry-le-rouet','marseille-le-panier','cote-d-azur-port-grimaud'], guide:'idee-cadeau-cremaillere-originale' },
+  { slug:'plaque-de-maison', nom:'Plaque de maison', h1:'Plaque de maison personnalisée',
+    metaT:'Plaque de maison personnalisée : votre maison dessinée | K-Reau',
+    metaD:'Votre maison dessinée au trait d’après photo, avec son nom ou celui de la famille en calligraphie, sur un carreau en céramique 15 × 15 cm, pour l’intérieur : entrée, console, étagère.',
+    intro:'Mas, villa, cabanon ou maison de ville : votre maison dessinée à la main d’après photo, avec son nom en calligraphie, sur un carreau en céramique à poser dans l’entrée ou à offrir.',
+    perso:['sur-mesure'], produits:['luberon-lourmarin','luberon-gordes','luberon-mallemort','luberon-ansouis','luberon-cucuron','cote-bleue-sausset-les-pins','les-embiez','aix-la-rotonde'], guide:'plaque-maison-personnalisee' },
+  { slug:'anniversaire', nom:'Anniversaire', h1:'Idées cadeau d’anniversaire personnalisé',
+    metaT:'Idée cadeau d’anniversaire personnalisé et original | K-Reau',
+    metaD:'Le lieu qu’il ou elle aime, sa maison, une photo ou la carte d’un lieu qui compte, sur un carreau en céramique : nos idées de cadeau d’anniversaire personnalisé, dès 19,90 €.',
+    intro:'Pour un anniversaire, offrez un lieu plutôt qu’un objet : la ville où il est né, la plage de ses vacances, sa maison ou une photo qui compte, sur un carreau en céramique.',
+    perso:['photo','carte','sur-mesure'], produits:['marseille-vieux-port','cote-bleue-martigues','marseille-cassis','luberon-gordes','montagnes-sainte-victoire','porquerolles','cote-d-azur-nice','les-embiez'], guide:'cadeau-anniversaire-original-personnalise' },
+  { slug:'retraite', nom:'Départ à la retraite', h1:'Idées cadeau de départ à la retraite',
+    metaT:'Idée cadeau départ à la retraite original et personnalisé | K-Reau',
+    metaD:'La ville de l’entreprise, le lieu de ses futures vacances ou sa maison dessinée, sur un carreau en céramique : nos idées de cadeau de départ à la retraite, à offrir à plusieurs.',
+    intro:'Le lieu où il a travaillé toutes ces années, celui où elle part profiter de sa retraite, ou sa maison : un cadeau commun facile à organiser entre collègues.',
+    perso:['sur-mesure','photo'], produits:['marseille-vieux-port','marseille-tour-cma-cgm','aix-la-rotonde','montagnes-sainte-victoire','luberon-gordes','les-embiez','cote-bleue-carry-le-rouet','montagnes-mont-ventoux'], guide:'cadeau-depart-retraite-original' },
+  { slug:'souvenir-de-provence', nom:'Souvenir de Provence', h1:'Souvenir de Provence personnalisé',
+    metaT:'Souvenir de Provence personnalisé : carreaux des lieux du Sud | K-Reau',
+    metaD:'Marseille, le Luberon, la Côte Bleue, la Côte d’Azur, les montagnes : près de 70 lieux du Sud dessinés au trait sur des carreaux en céramique, ou votre propre lieu en sur mesure.',
+    intro:'Un souvenir de Provence fait en Provence : près de 70 lieux du Sud dessinés au trait sur des carreaux en céramique, ou votre propre lieu dessiné pour vous.',
+    perso:['sur-mesure','carte'], produits:['marseille-bonne-mere-doree','luberon-gordes','luberon-l-isle-sur-la-sorgue','montagnes-sainte-victoire','cote-bleue-port-niolon','les-embiez','cote-d-azur-saint-tropez-port','aix-la-rotonde'], guide:'que-ramener-de-provence' }
+];
+function vueIdeesCadeaux(){
+  setMeta('Idées cadeaux personnalisés par occasion | K-Reau', 'Naissance, baptême, couple, mariage, grands-parents, crémaillère, anniversaire : nos idées de cadeaux personnalisés par occasion, sur des carreaux en céramique illustrés des lieux du Sud.');
+  app.innerHTML = `
+  <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Idées cadeaux','']])}
+    <div class="bloc-titre"><span class="eyebrow">Idées cadeaux</span><h1>Un cadeau personnalisé pour chaque occasion</h1>
+    <p class="lead">Un lieu qui compte, une photo, une maison, la carte d’une rencontre : choisissez l’occasion, nous vous montrons les carreaux qui lui vont le mieux.</p></div></div></div>
+  <section class="bloc"><div class="wrap">
+    <div class="grille">${OCCASIONS.map(o => { const p = parSlug(o.produits[0]); return `<article class="carte">
+      <a class="carte-img" href="/idees-cadeaux/${o.slug}" tabindex="-1" aria-hidden="true"><img src="${esc(p ? p.miniature : '/img/sur-mesure/photo-vers-carreau-mini.webp')}" width="600" height="600" alt="" loading="lazy" decoding="async"></a>
+      <span class="carte-coll">Idée cadeau</span>
+      <h3><a href="/idees-cadeaux/${o.slug}">${esc(o.nom)}</a></h3>
+      <a class="btn btn-s" href="/idees-cadeaux/${o.slug}">Voir les idées</a></article>`; }).join('')}</div>
+  </div></section>`;
+}
+function vueOccasion(slug){
+  const o = OCCASIONS.find(x => x.slug === slug); if(!o) return vue404();
+  setMeta(o.metaT, o.metaD);
+  const prods = PRODUITS ? o.produits.map(parSlug).filter(Boolean) : [];
+  const autres = OCCASIONS.filter(x => x.slug !== slug);
+  app.innerHTML = `
+  <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Idées cadeaux','/idees-cadeaux'],[o.nom,'']])}
+    <div class="bloc-titre"><span class="eyebrow">Idée cadeau · ${esc(o.nom)}</span><h1>${esc(o.h1)}</h1><p class="lead">${esc(o.intro)}</p></div></div></div>
+  <section class="bloc" style="padding-top:28px"><div class="wrap" style="display:grid;gap:40px">
+    <div><div class="bloc-titre"><h2>À personnaliser</h2></div>
+      <div class="grille">${o.perso.map(cartePerso).join('')}</div></div>
+    <div><div class="bloc-titre"><h2>Nos carreaux pour cette occasion</h2></div>
+      <div class="grille">${PRODUITS ? prods.map(p => carte(p)).join('') : grilleHTML([])}</div></div>
+    <div class="prose"><h2>Besoin d’inspiration ?</h2>
+      <p>Retrouvez nos conseils dans le guide <a class="lien" href="/guides/${o.guide}">${esc(GUIDES_TOUS.find(g => g.slug === o.guide)?.titre || o.h1)}</a>. Pour offrir plusieurs lieux, composez un <a class="lien" href="/coffrets">coffret de 3 carreaux</a> à 54,90 € ; si vous hésitez, la <a class="lien" href="/carte-cadeau">carte cadeau</a> de 25 à 100 € laisse choisir.</p>
+      <h2>D’autres occasions</h2>
+      <p>${autres.map(x => `<a class="lien" href="/idees-cadeaux/${x.slug}">${esc(x.nom)}</a>`).join(' · ')}</p></div>
+  </div></section>`;
+}
+
+/* ===== Agences immobilières ===== */
+function vueAgences(){
+  setMeta('Cadeau remise des clés agence immobilière | K-Reau',
+    'Offrez à vos acquéreurs leur nouvelle maison dessinée à la main sur un carreau en céramique, avec leur nom, livré dans un coffret prêt à offrir : le cadeau de remise des clés des agences immobilières.');
+  app.innerHTML = `
+  <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Agences immobilières','']])}
+    <div class="sm-tete">
+      <div class="bloc-titre" style="margin:0"><span class="eyebrow">Agences immobilières</span><h1>Le cadeau de remise des clés qu’on garde</h1>
+        <p class="lead">Offrez à vos acquéreurs leur maison ou leur appartement dessiné à la main sur un carreau en céramique de 15 × 15 cm, avec leur nom en calligraphie, dans un coffret prêt à offrir. Un geste qui marque la fin du projet et dont on se souvient quand on recommande une agence.</p>
+        <div class="sm-boutons"><a class="btn btn-p" href="/projet-specifique">Demander un devis</a><a class="btn btn-s" href="/sur-mesure">Voir le carreau sur mesure</a></div></div>
+      <figure class="sm-exemple"><div class="galerie-cadre"><img src="/img/sur-mesure/photo-vers-carreau.webp" srcset="/img/sur-mesure/photo-vers-carreau-mini.webp 700w, /img/sur-mesure/photo-vers-carreau.webp 1254w" sizes="(max-width:860px) 100vw, 560px" width="1254" height="1254" style="aspect-ratio:1/1" fetchpriority="high" alt="À gauche, la photo d’une maison provençale ; à droite, la même maison dessinée au trait sur un carreau K-Reau"></div>
+        <figcaption class="small muted">La photo du bien, puis le carreau dessiné.</figcaption></figure>
+    </div></div></div>
+  <section class="bloc" style="padding-top:28px"><div class="wrap" style="display:grid;gap:48px">
+    <ol class="etapes">
+      <li><strong>Vous nous envoyez la photo</strong><span>Celle de l’annonce suffit, avec le nom des acquéreurs et la date de remise des clés.</span></li>
+      <li><strong>Nous dessinons le bien</strong><span>Au trait, dans le style K-Reau, avec le nom de votre choix en calligraphie.</span></li>
+      <li><strong>Vous validez</strong><span>Le dessin vous est envoyé par e-mail sous 5 jours ouvrés ; une retouche est possible.</span></li>
+      <li><strong>Nous l’expédions</strong><span>Sous 5 à 7 jours après validation, dans son coffret kraft, à l’agence ou chez les acquéreurs.</span></li>
+    </ol>
+    <div class="prose">
+      <h2>Pourquoi un carreau plutôt qu’une bouteille ?</h2>
+      <p>Les cadeaux de remise des clés se ressemblent souvent : une bouteille, des fleurs, un panier gourmand. Le carreau dessiné, lui, reste dans la maison pendant des années, posé dans l’entrée ou sur une étagère. C’est le bien que vous avez vendu, dessiné pour ceux qui vont y vivre.</p>
+      <h2>Pour vos vendeurs aussi</h2>
+      <p>Une maison de famille qui change de mains, c’est souvent un moment chargé d’émotion. Offrir aux vendeurs le dessin de la maison qu’ils quittent est un geste rare, qui donne envie de vous recommander.</p>
+      <h2>Plusieurs ventes par mois ?</h2>
+      <p>Nous mettons en place un fonctionnement simple : vous nous envoyez la photo et les informations à chaque vente, nous dessinons, vous validez, nous expédions. Les tarifs dépendent des quantités : décrivez votre besoin dans la <a class="lien" href="/projet-specifique">demande de projet spécifique</a> et nous vous répondons avec une proposition. À l’unité, le carreau sur mesure est à ${prixEur(CONFIG.prix.surMesure)}.</p>
+      <h2>Et pour vos clients en Provence</h2>
+      <p>Si le bien se trouve dans un lieu déjà dessiné, comme ${PL('luberon-lourmarin','Lourmarin')}, ${PL('luberon-gordes','Gordes')}, ${PL('aix-la-rotonde','Aix-en-Provence')} ou ${PL('marseille-vieux-port','Marseille')}, le carreau du village ou de la ville accompagne très bien celui de la maison. Découvrez aussi nos idées de <a class="lien" href="/idees-cadeaux/cremaillere">cadeau de crémaillère</a> et nos <a class="lien" href="/guides/idee-cadeau-entreprise-original">cadeaux d’entreprise</a>.</p>
+    </div>
+    <div class="sm-projet"><div><h2>Parlons de votre agence</h2><p>Nombre de ventes, livraison à l’agence ou chez les acquéreurs, mot de l’agence dans le coffret : dites-nous ce qu’il vous faut.</p></div>
+      <a class="btn btn-p" href="/projet-specifique">Demander un devis</a></div>
+  </div></section>`;
 }
 function vueSurMesure(){
   setMeta('Carreau personnalisé sur mesure : votre lieu dessiné | K-Reau', `Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique 15 × 15 cm, avec le nom de votre choix en calligraphie. ${prixEur(CONFIG.prix.surMesure)}.`);
@@ -3836,7 +4020,7 @@ function brancherSM(styleFixe){
     if(!valider(form)) return;
     if(!$('#sm-ok').checked){ form.querySelector('.retour').innerHTML = '<p class="msg ko">Cochez la case pour confirmer que vous avez pris connaissance des conditions du sur-mesure.</p>'; return; }
     const btn = form.querySelector('button[type=submit]'), lib = btn.textContent, ret = form.querySelector('.retour');
-    const infos = { texte:$('#sm-texte').value.trim(), details:$('#sm-details').value.trim(), style: styleSM, police: policeSM };
+    const infos = { texte:$('#sm-texte').value.trim(), details:$('#sm-details').value.trim(), style: styleSM, police: policeSM, ...($('#sm-lieu') ? { lieu: $('#sm-lieu').value.trim() } : {}) };
     let photo = '';
     if(photosSM.length){
       const ref = 'SM-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
@@ -3858,7 +4042,7 @@ function brancherSM(styleFixe){
     }
     Panier.ajouter({ type:'sur-mesure', ...infos, photo });
     form.reset(); photosSM = []; styleSM = styleFixe || 'trait'; policeSM = 'calligraphie'; afficherPhotosSM(); majPolicesSM();
-    ret.innerHTML = `<p class="msg ok">Votre carreau ${styleFixe === 'photo' ? 'photo' : 'sur mesure'} est dans le panier${photo ? ', avec vos photos' : ''}.</p>`;
+    ret.innerHTML = `<p class="msg ok">Votre carreau ${styleFixe === 'photo' ? 'photo' : styleFixe === 'carte' ? 'carte' : 'sur mesure'} est dans le panier${photo ? ', avec vos photos' : ''}.</p>`;
     Panier.ouvrir();
   });
   $('#sm-fichiers').addEventListener('change', async e => {
@@ -4199,7 +4383,7 @@ const Panier = {
     if(l.type==='carreau') return `<strong>${esc(parSlug(l.slug).nom)}</strong><span class="sous">Carreau 15 × 15 cm</span>`;
     if(l.type==='coffret') return `<strong>${esc(l.nom||'Coffret 3 carreaux')}</strong><span class="sous">${l.slugs.map(x=>esc(parSlug(x).nom)).join(' · ')}</span>`;
     if(l.type==='chevalet') return `<strong>Chevalet trépied en bois brut</strong><span class="sous">L 8 × H 15 cm · pour poser votre carreau</span>`;
-    if(l.type==='sur-mesure') return `<strong>Carreau sur mesure</strong><span class="sous">${l.style && l.style !== 'trait' ? esc(STYLES_SM[l.style] || '') + ' · ' : ''}${l.texte && l.police && l.police !== 'calligraphie' ? 'Police ' + esc((POLICES_SM[l.police] || {}).nom || '') + ' · ' : ''}${l.texte ? `« ${esc(l.texte)} »` : 'Sans nom'}${l.lieu ? ' · ' + esc(l.lieu) : ''}${l.photo ? ' · ' + esc(l.photo) : ''}</span>`;
+    if(l.type==='sur-mesure') return `<strong>Carreau sur mesure</strong><span class="sous">${l.style && l.style !== 'trait' ? esc(STYLES_SM[l.style] || (l.style === 'carte' ? 'Carte du lieu de rencontre' : '')) + ' · ' : ''}${l.texte && l.police && l.police !== 'calligraphie' ? 'Police ' + esc((POLICES_SM[l.police] || {}).nom || '') + ' · ' : ''}${l.texte ? `« ${esc(l.texte)} »` : 'Sans nom'}${l.lieu ? ' · ' + esc(l.lieu) : ''}${l.photo ? ' · ' + esc(l.photo) : ''}</span>`;
     return `<strong>Carte cadeau ${prixEur(l.montant/100)}</strong><span class="sous">Code envoyé après le paiement</span>`;
   },
   suggestions(){
@@ -4372,6 +4556,7 @@ function cleDepuisChemin(p){
   if((m = p.match(/^\/produits\/([a-z0-9-]+)$/))) return 'produit-'+m[1];
   if((m = p.match(/^\/collections\/([a-z0-9-]+)$/))) return 'collection-'+m[1];
   if((m = p.match(/^\/guides\/([a-z0-9-]+)$/))) return 'guide-'+m[1];
+  if((m = p.match(/^\/idees-cadeaux\/([a-z0-9-]+)$/))) return 'occasion-'+m[1];
   if((m = p.match(/^\/([a-z0-9-]+)$/))) return m[1];
   return '404';
 }
@@ -4404,6 +4589,10 @@ function route(){
   else if(h==='coffrets') vueCoffrets();
   else if(h==='sur-mesure') vueSurMesure();
   else if(h==='photo-sur-carreau') vuePhotoCarreau();
+  else if(h==='carte-lieu-de-rencontre') vueCarteRencontre();
+  else if(h==='agences-immobilieres') vueAgences();
+  else if(h==='idees-cadeaux') vueIdeesCadeaux();
+  else if(h.startsWith('occasion-')) vueOccasion(h.slice(9));
   else if(h==='carte-cadeau') vueCarteCadeau();
   else if(h==='projet-specifique') vueProjet();
   else if(h==='revendeurs') vueRevendeurs();
