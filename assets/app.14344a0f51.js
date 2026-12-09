@@ -247,13 +247,13 @@ function carte(p, eager=false){
 // Dernière carte de chaque collection : le carreau sur mesure, qui renvoie vers le module de création
 function carteSurMesure(){
   return `<article class="carte carte-sm">
-    <a class="carte-img" href="/sur-mesure?ajout=dessin" tabindex="-1" aria-hidden="true">${bfActif() ? '<span class="badge-bf">-25 %</span>' : ''}
+    <a class="carte-img" href="/sur-mesure#form-sm" tabindex="-1" aria-hidden="true">${bfActif() ? '<span class="badge-bf">-25 %</span>' : ''}
       <img src="/img/sur-mesure/photo-vers-carreau-mini.webp" width="600" height="600" alt="Une photo de maison transformée en carreau dessiné au trait" loading="lazy" decoding="async">
     </a>
     <span class="carte-coll">Sur mesure</span>
-    <h3><a href="/sur-mesure?ajout=dessin">Votre lieu, dessiné pour vous</a></h3>
+    <h3><a href="/sur-mesure#form-sm">Votre lieu, dessiné pour vous</a></h3>
     <span class="carte-prix">${prixBarre(CONFIG.prix.surMesure)}</span>
-    <a class="btn btn-s" href="/sur-mesure?ajout=dessin">Créer mon carreau</a>
+    <a class="btn btn-s" href="/sur-mesure#form-sm">Créer mon carreau</a>
   </article>`;
 }
 function grilleHTML(list){
@@ -1001,7 +1001,7 @@ function inviterNewsletter(){
     if(fait) return;
     const ch = cleDepuisChemin(cheminFR());
     const couche = $('#couche');
-    if(invitationMontree || ['merci','avis','panier','sur-mesure','photo-sur-carreau','carte-lieu-de-rencontre','creation-libre','contact','newsletter'].includes(ch) || document.querySelector('.news-carte') || (couche && !couche.hidden && couche.innerHTML.trim()) || store.get('kreau-news', null)) return;
+    if(invitationMontree || ['merci','avis','panier','sur-mesure','creations','photo-sur-carreau','carte-lieu-de-rencontre','creation-libre','contact','newsletter'].includes(ch) || document.querySelector('.news-carte') || (couche && !couche.hidden && couche.innerHTML.trim()) || store.get('kreau-news', null)) return;
     fait = true; clearInterval(minuteur); removeEventListener('scroll', auDefilement); document.removeEventListener('mouseout', aLaSortie);
     const d = document.createElement('aside'); d.className = 'news-carte'; d.setAttribute('aria-label', 'Inscription aux nouvelles de K-Reau');
     d.innerHTML = `<button class="fermer" type="button" aria-label="Fermer">×</button><h2>-10 % sur votre première commande</h2>
@@ -3190,7 +3190,7 @@ const GUIDES_TOUS = [
   intro: 'Les photos dorment par milliers dans nos téléphones. Les plus belles méritent mieux : un objet qu’on regarde tous les jours. Le carreau sur mesure K-Reau transforme une photo en cadeau personnalisé, dessinée à la main ou imprimée sur la céramique. Voici comment en tirer le meilleur.',
   corps: () => `
 <h2>Trois rendus au choix</h2>
-<p>Sur la fiche <a class="lien" href="/sur-mesure?ajout=image">votre photo sur un carreau</a>, vous ajoutez votre photo et voyez l’aperçu en direct. Dans le formulaire du <a class="lien" href="/sur-mesure">carreau sur mesure</a>, vous choisissez le style : un dessin au trait noir, dans le style de nos carreaux de lieux ; une illustration en aquarelle, plus douce et colorée ; ou la photo imprimée telle quelle sur la céramique. Dans tous les cas, le carreau mesure 15 × 15 cm et coûte 34,90 €.</p>
+<p>Sur la fiche <a class="lien" href="/creations?ajout=image">votre photo sur un carreau</a>, vous ajoutez votre photo et voyez l’aperçu en direct. Dans le formulaire du <a class="lien" href="/sur-mesure">carreau sur mesure</a>, vous choisissez le style : un dessin au trait noir, dans le style de nos carreaux de lieux ; une illustration en aquarelle, plus douce et colorée ; ou la photo imprimée telle quelle sur la céramique. Dans tous les cas, le carreau mesure 15 × 15 cm et coûte 34,90 €.</p>
 <h2>Imprimé, pas gravé</h2>
 <p>On parle souvent de photo « gravée » : nos carreaux sont en réalité imprimés en UV sur une céramique blanche brillante. L’impression permet des traits très fins, des couleurs, et un rendu net qui s’entretient d’un simple coup de chiffon doux. Le nom ou la date que vous ajoutez sont écrits en calligraphie sous l’image.</p>
 <h2>Quelles photos choisir ?</h2>
@@ -3737,7 +3737,7 @@ const SM_PROJETS = [
 // Produits personnalisés présentés comme des fiches produit (photo, carte du lieu de rencontre) : même circuit que le sur-mesure
 const PERSO = {
   photo: {
-    url:'/sur-mesure?ajout=image', D:'/img/photo-sur-carreau/photo-sur-carreau', style:'photo', sku:'photo-sur-carreau',
+    url:'/creations?ajout=image', D:'/img/photo-sur-carreau/photo-sur-carreau', style:'photo', sku:'photo-sur-carreau',
     titreMeta:'Votre photo sur un carreau en céramique personnalisé | K-Reau',
     descMeta: p => `Votre photo imprimée sur un carreau en céramique 15 × 15 cm, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. ${p}.`,
     nom:'Votre photo sur un carreau', carteTitre:'Votre photo sur un carreau', carteLien:'Ajouter ma photo',
@@ -3765,7 +3765,7 @@ const PERSO = {
         <p class="muted">Vous préférez un dessin ? Avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, votre photo est dessinée au trait ou en aquarelle. Besoin d’idées ? Lisez notre guide <a class="lien" href="/guides/cadeau-photo-personnalise-ceramique">cadeau photo personnalisé</a>.</p>`
   },
   carte: {
-    url:'/sur-mesure?ajout=carte', D:'/img/carte-rencontre/carte-rencontre', style:'carte', sku:'carte-lieu-de-rencontre',
+    url:'/creations?ajout=carte', D:'/img/carte-rencontre/carte-rencontre', style:'carte', sku:'carte-lieu-de-rencontre',
     titreMeta:'Carte du lieu de rencontre personnalisée sur carreau | K-Reau',
     descMeta: p => `Le lieu de votre rencontre sur une carte illustrée, avec une épingle cœur, vos prénoms et la date en calligraphie, sur un carreau en céramique 15 × 15 cm. Cadeau couple personnalisé, visuel validé avant impression. ${p}.`,
     nom:'La carte de votre rencontre', carteTitre:'La carte de votre rencontre', carteLien:'Créer ma carte',
@@ -3798,11 +3798,11 @@ function champTexteSM(label, ex, aide){
 function cartePerso(k){
   if(k === 'sur-mesure') return carteSurMesure();
   if(k === 'libre') return `<article class="carte carte-sm">
-    <a class="carte-img" href="/sur-mesure" tabindex="-1" aria-hidden="true"><img src="/img/creation-libre/creation-libre-mini.webp" width="600" height="600" alt="Carreau en céramique composé en création libre : prénoms, date et branches d’olivier" loading="lazy" decoding="async"></a>
+    <a class="carte-img" href="/creations" tabindex="-1" aria-hidden="true"><img src="/img/creation-libre/creation-libre-mini.webp" width="600" height="600" alt="Carreau en céramique composé en création libre : prénoms, date et branches d’olivier" loading="lazy" decoding="async"></a>
     <span class="carte-coll">Personnalisé</span>
-    <h3><a href="/sur-mesure">Création libre</a></h3>
+    <h3><a href="/creations">Création libre</a></h3>
     <span class="carte-prix">${prixBarre(CONFIG.prix.creation)}</span>
-    <a class="btn btn-s" href="/sur-mesure">Composer mon carreau</a>
+    <a class="btn btn-s" href="/creations">Composer mon carreau</a>
   </article>`;
   const c = PERSO[k];
   return `<article class="carte carte-sm">
@@ -4026,7 +4026,7 @@ function vueSurMesure(){
       <p class="lead">La maison de famille, le village de vacances, la plage de votre enfance : nous dessinons le lieu de votre choix au trait et l’imprimons sur un carreau en céramique de 15 × 15 cm, avec le nom de votre choix en calligraphie.</p>
       <p class="offre-prix" style="font-size:1.5rem">${prixBarre(CONFIG.prix.surMesure)}</p>
       <div class="sm-boutons"><a class="btn btn-p" href="#form-sm">Créer mon carreau</a><a class="btn btn-s" href="/projet-specifique">Projet en quantité ? Demande spécifique</a></div>
-      <p class="small muted" style="margin-top:14px">Vous voulez votre photo telle quelle ? <a class="lien" href="/sur-mesure?ajout=image">Votre photo sur un carreau</a> · Envie de tout composer vous-même ? <a class="lien" href="/sur-mesure">Création libre</a></p></div>
+      <p class="small muted" style="margin-top:14px">Vous voulez votre photo telle quelle ? <a class="lien" href="/creations?ajout=image">Votre photo sur un carreau</a> · Envie de tout composer vous-même ? <a class="lien" href="/creations">Nos créations</a></p></div>
       <figure class="sm-exemple" id="sm-galerie" tabindex="-1">
         <div class="galerie-cadre">
           <img id="sm-img" src="/img/sur-mesure/${SM_EXEMPLES[0].f}.webp" srcset="/img/sur-mesure/${SM_EXEMPLES[0].f}-mini.webp 700w, /img/sur-mesure/${SM_EXEMPLES[0].f}.webp ${SM_EXEMPLES[0].w}w" sizes="(max-width:860px) 100vw, 560px" width="${SM_EXEMPLES[0].w}" height="${SM_EXEMPLES[0].h}" style="aspect-ratio:${SM_EXEMPLES[0].w}/${SM_EXEMPLES[0].h}" fetchpriority="high" alt="${esc(SM_EXEMPLES[0].alt)}">
@@ -4497,7 +4497,7 @@ function clLireImage(f){
 function clTout(){ clProprietes(); clSauver(); }
 function clSauver(){ clListe(); clDessiner(); clMajBoutons(); if($('#cl-prix')) clMajPrix(); store.set('kreau-creation', { taille:CRE.taille, support:CRE.support, els:CRE.els.map(e => { const { _b, ...r } = e; return r; }) }); }
 function vueCreationLibre(){
-  setMeta('Carreau personnalisé sur mesure : créez le vôtre | K-Reau',
+  setMeta('Créations : composez votre carreau personnalisé | K-Reau',
     `Créez votre carreau en céramique 15 × 15 ou 10 × 10 cm : votre lieu dessiné à la main d’après photo, la carte d’une rencontre, vos textes, motifs, photo, logo ou QR code. Aperçu en direct, dès ${prixEur(CONFIG.prix.creation10)}.`, { image:'/img/sur-mesure/photo-vers-carreau.webp' });
   const sauve = store.get('kreau-creation', null), ajout = new URLSearchParams(location.search).get('ajout');
   if(sauve && Array.isArray(sauve.els)) CRE = { ...clNouveau(), ...sauve, sel:0 };
@@ -4505,7 +4505,7 @@ function vueCreationLibre(){
   else CRE = clNouveau();
   clHist = []; clFutur = [];
   app.innerHTML = `
-  <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Sur mesure','']])}</div>
+  <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Créations','']])}</div>
   <div class="wrap fiche cl">
     <div class="galerie">
       <div class="cl-plan">
@@ -4520,7 +4520,7 @@ function vueCreationLibre(){
       <div class="cl-situation"><span class="eyebrow">En situation, à l’échelle</span>${maquetteHTML({ nom:'votre carreau' })}</div>
     </div>
     <div class="fiche-infos">
-      <span class="eyebrow">Carreau sur mesure</span>
+      <span class="eyebrow">Créations</span>
       <h1>Créez votre carreau</h1>
       <p class="fiche-desc">Votre maison, votre village ou la carte d’une rencontre, dessinés à la main par K-Reau d’après vos photos. Et autour, vos prénoms, une date, une phrase, un motif, votre photo ou votre logo, un QR code : composez votre carreau en céramique et voyez le résultat en direct.</p>
       <p class="small muted" style="margin:-6px 0 0">Composition libre : ${prixEur(CONFIG.prix.creation)} (${prixEur(CONFIG.prix.creation10)} en 10 × 10) · avec un lieu dessiné par K-Reau : ${prixEur(CONFIG.prix.surMesure)} (${prixEur(CONFIG.prix.surMesure10)} en 10 × 10).</p>
@@ -5051,8 +5051,9 @@ function route(){
   else if(h==='merci') vueMerci();
   else if(h==='avis') vueAvis();
   else if(h==='coffrets') vueCoffrets();
-  else if(h==='sur-mesure') vueCreationLibre();
-  else if(['photo-sur-carreau','carte-lieu-de-rencontre','creation-libre'].includes(h)){ const aj = { 'photo-sur-carreau':'?ajout=image', 'carte-lieu-de-rencontre':'?ajout=carte' }[h] || ''; history.replaceState(null, '', '/sur-mesure' + aj); vueCreationLibre(); }
+  else if(h==='sur-mesure') vueSurMesure();
+  else if(h==='creations') vueCreationLibre();
+  else if(['photo-sur-carreau','carte-lieu-de-rencontre','creation-libre'].includes(h)){ const aj = { 'photo-sur-carreau':'?ajout=image', 'carte-lieu-de-rencontre':'?ajout=carte' }[h] || ''; history.replaceState(null, '', '/creations' + aj); vueCreationLibre(); }
   else if(h==='agences-immobilieres') vueAgences();
   else if(h==='idees-cadeaux') vueIdeesCadeaux();
   else if(h.startsWith('occasion-')) vueOccasion(h.slice(9));

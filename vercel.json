@@ -17,7 +17,7 @@
       "destination": "/pages/en/collections/:c.html"
     },
     {
-      "source": "/en/:page(carreaux|coffrets|sur-mesure|agences-immobilieres|carte-cadeau|projet-specifique|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
+      "source": "/en/:page(carreaux|coffrets|sur-mesure|creations|agences-immobilieres|carte-cadeau|projet-specifique|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
       "destination": "/pages/en/:page.html"
     },
     {
@@ -37,7 +37,7 @@
       "destination": "/pages/collections/:c.html"
     },
     {
-      "source": "/:page(carreaux|coffrets|sur-mesure|agences-immobilieres|carte-cadeau|projet-specifique|guides|idees-cadeaux|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
+      "source": "/:page(carreaux|coffrets|sur-mesure|creations|agences-immobilieres|carte-cadeau|projet-specifique|guides|idees-cadeaux|notre-histoire|faq|contact|mentions-legales|cgv|livraison-retours|confidentialite|merci|panier|avis|revendeurs|carte-des-lieux|newsletter)",
       "destination": "/pages/:page.html"
     }
   ],
@@ -79,32 +79,32 @@
     },
     {
       "source": "/photo-sur-carreau",
-      "destination": "/sur-mesure?ajout=image",
+      "destination": "/creations?ajout=image",
       "permanent": true
     },
     {
       "source": "/en/photo-sur-carreau",
-      "destination": "/en/sur-mesure?ajout=image",
+      "destination": "/en/creations?ajout=image",
       "permanent": true
     },
     {
       "source": "/carte-lieu-de-rencontre",
-      "destination": "/sur-mesure?ajout=carte",
+      "destination": "/creations?ajout=carte",
       "permanent": true
     },
     {
       "source": "/en/carte-lieu-de-rencontre",
-      "destination": "/en/sur-mesure?ajout=carte",
+      "destination": "/en/creations?ajout=carte",
       "permanent": true
     },
     {
       "source": "/creation-libre",
-      "destination": "/sur-mesure",
+      "destination": "/creations",
       "permanent": true
     },
     {
       "source": "/en/creation-libre",
-      "destination": "/en/sur-mesure",
+      "destination": "/en/creations",
       "permanent": true
     }
   ],
