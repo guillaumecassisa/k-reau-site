@@ -518,8 +518,7 @@ function vueCollection(k){
 
 function vueTous(){
   setMeta('Carreaux décoratifs en céramique de Provence et Marseille | K-Reau','Près de 70 carreaux illustrés : Marseille, Côte Bleue, Aix-en-Provence, Luberon, Côte d’Azur, montagnes, îles du Var. Céramique 10 × 10 ou 15 × 15 cm, dès 15,90 €.', { ld: PRODUITS ? [{ '@context':'https://schema.org', '@type':'CollectionPage', name:'Tous nos carreaux décoratifs', url:'https://k-reau.fr/carreaux',
-    mainEntity:{ '@type':'ItemList', numberOfItems:PRODUITS.length, itemListElement:PRODUITS.map((p,i)=>({ '@type':'ListItem', position:i+1, url:'https://k-reau.fr/produits/'+p.slug, name:'Carreau '+p.nom })) } },
-    { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Accueil', item:'https://k-reau.fr/' },{ '@type':'ListItem', position:2, name:'Nos carreaux', item:'https://k-reau.fr/carreaux' }] }] : null });
+    mainEntity:{ '@type':'ItemList', numberOfItems:PRODUITS.length, itemListElement:PRODUITS.map((p,i)=>({ '@type':'ListItem', position:i+1, url:'https://k-reau.fr/produits/'+p.slug, name:'Carreau '+p.nom })) } }] : null });
   const q = (new URLSearchParams(location.search).get('q') || '').trim();
   const res = q && PRODUITS ? chercher(q) : null;
   const offresQ = q ? chercherOffres(q) : [];
