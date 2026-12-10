@@ -311,5 +311,33 @@
         "detail": "Dans Search Console, inspecter /photo-sur-carreau et les 7 nouveaux guides, puis « Demander une indexation »."
       }
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "resume": "Semaine du 3 au 9 décembre : 635 visiteurs (−10 %), 1 337 pages vues (+4 %). Pinterest amène 83 % des visiteurs, Google 38 visiteurs (+31 %). Optimisation de /carreaux, principale page d’arrivée, et du prix d’appel 10 × 10 cm.",
+    "chiffres": {
+      "mots_cles": null,
+      "top3": null,
+      "top10": null,
+      "trafic_estime": null
+    },
+    "positions": [],
+    "actions": [
+      {
+        "titre": "Nos carreaux : title, description et données structurées",
+        "detail": "Nouveau title « Carreaux décoratifs en céramique de Provence et Marseille », description avec 10 × 10 / 15 × 15 cm dès 15,90 €, ItemList de tous les carreaux et BreadcrumbList.",
+        "url": "/carreaux"
+      },
+      {
+        "titre": "Nos carreaux : texte et maillage interne",
+        "detail": "Paragraphe en bas de liste avec liens vers coffrets, sur mesure, Créations, idées cadeaux par occasion et les guides Provence et Marseille.",
+        "url": "/carreaux"
+      },
+      {
+        "titre": "Prix d’appel « dès 15,90 € »",
+        "detail": "Accueil (meta et FAQ), collections et fiches produits mentionnent le format 10 × 10 cm dès 15,90 €.",
+        "url": "/"
+      }
+    ]
   }
 ]

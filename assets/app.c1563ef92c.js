@@ -316,7 +316,7 @@ function formInteret(contexte, titre='Être informé du lancement', bouton='Me p
 
 /* ===== Vues ===== */
 function vueAccueil(){
-  setMeta('Carreaux décoratifs de Provence et Marseille | Idée cadeau K-Reau','Carreaux en céramique illustrés : Vieux-Port, calanques, Côte Bleue, Luberon, Sainte-Victoire… Dessinés et imprimés à Mallemort, dès 19,90 €, livraison offerte dès 50 €.', { ld: [LD_SITE, faqLD()] });
+  setMeta('Carreaux décoratifs de Provence et Marseille | Idée cadeau K-Reau','Carreaux en céramique illustrés : Vieux-Port, calanques, Côte Bleue, Luberon, Sainte-Victoire… Dessinés et imprimés à Mallemort, en 10 × 10 ou 15 × 15 cm, dès 15,90 €.', { ld: [LD_SITE, faqLD()] });
   const homeList = () => CONFIG.homeSlugs.map(parSlug).filter(Boolean);
   const minis = ['marseille-vieux-port','cote-bleue-port-niolon','marseille-calanque-sormiou','cote-bleue-estaque'];
   app.innerHTML = `
@@ -452,7 +452,7 @@ function vueAccueil(){
       <h3>Une idée cadeau souvenir, élégante et originale</h3>
       <p>Chaque carreau associe un dessin au trait noir et le nom du lieu en calligraphie. C’est un cadeau original pour un Marseillais exilé, un amoureux de la Provence ou du patrimoine, une crémaillère, un départ ou un anniversaire : un souvenir élégant, loin des objets touristiques. À poser sur un meuble ou à accrocher au mur, il apporte une touche de décoration à la maison.</p>
       <p>Pour offrir, composez un <a class="lien" href="/coffrets">coffret de 3 carreaux</a>, faites dessiner <a class="lien" href="/sur-mesure">votre propre lieu sur mesure</a> ou choisissez une <a class="lien" href="/carte-cadeau">carte cadeau</a>.</p>
-      <p>Tous les modèles sont à partir de 19,90 €, expédiés en France sous 5 à 7 jours, avec la livraison offerte dès 50 € d’achat. Découvrez la <a class="lien" href="/collections/marseille">collection Marseille</a>, la <a class="lien" href="/collections/cote-bleue">collection Côte Bleue</a>, <a class="lien" href="/collections/aix-en-provence">Aix-en-Provence</a>, <a class="lien" href="/collections/luberon">le Luberon</a>, <a class="lien" href="/collections/cote-d-azur">la Côte d’Azur</a>, <a class="lien" href="/collections/montagnes-du-sud">les Montagnes du Sud</a>, <a class="lien" href="/collections/les-embiez">les îles du Var</a> et <a class="lien" href="/collections/chateaux">les Châteaux</a>, ou cherchez votre lieu sur <a class="lien" href="/carte-des-lieux">la carte</a>.</p>
+      <p>Tous les modèles sont à partir de 15,90 € en 10 × 10 cm (19,90 € en 15 × 15 cm), expédiés en France sous 5 à 7 jours, avec la livraison offerte dès 50 € d’achat. Découvrez la <a class="lien" href="/collections/marseille">collection Marseille</a>, la <a class="lien" href="/collections/cote-bleue">collection Côte Bleue</a>, <a class="lien" href="/collections/aix-en-provence">Aix-en-Provence</a>, <a class="lien" href="/collections/luberon">le Luberon</a>, <a class="lien" href="/collections/cote-d-azur">la Côte d’Azur</a>, <a class="lien" href="/collections/montagnes-du-sud">les Montagnes du Sud</a>, <a class="lien" href="/collections/les-embiez">les îles du Var</a> et <a class="lien" href="/collections/chateaux">les Châteaux</a>, ou cherchez votre lieu sur <a class="lien" href="/carte-des-lieux">la carte</a>.</p>
       <p>Besoin d’inspiration ? Lisez nos guides : <a class="lien" href="/guides/que-ramener-de-marseille">que ramener de Marseille</a>, <a class="lien" href="/guides/idees-cadeaux-provence">idées cadeaux Provence</a>, <a class="lien" href="/guides/cote-bleue-ports-et-calanques">les plus beaux ports de la Côte Bleue</a>.</p>
     </div>
   </section>
@@ -489,7 +489,7 @@ function faqHTML(){
     ['Puis-je faire dessiner mon propre lieu ?', `<p>Oui : avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, nous dessinons votre maison, votre village ou votre plage, avec le nom de votre choix. Le dessin vous est soumis avant impression.</p>`],
     ['Quel cadeau offrir à un amoureux de Marseille ?', `<p>Un carreau de son lieu préféré : le <a class="lien" href="/produits/marseille-vieux-port">Vieux-Port</a>, <a class="lien" href="/produits/marseille-notre-dame-de-la-garde">Notre-Dame de la Garde</a>, une calanque ou son quartier. Pour un cadeau plus généreux, composez un trio de carreaux : la livraison est alors offerte.</p>`],
     ['Quelle idée de cadeau personnalisé offrir sur le Sud ?', `<p>Le lieu qui compte pour la personne, dessiné à la main : son port, son village, sa calanque ou sa montagne. Plus de 70 lieux de Marseille, de Provence et de la Côte d’Azur sont disponibles à 19,90 €, et nous dessinons n’importe quel autre lieu sur mesure à partir de votre photo, pour 34,90 €.</p>`],
-    ['Combien coûte un carreau K-Reau ?', `<p>Tous les modèles sont à partir de 19,90 €. La livraison en France coûte 7,90 € et elle est offerte dès 50 € d’achat, soit à partir de 3 carreaux.</p>`],
+    ['Combien coûte un carreau K-Reau ?', `<p>Tous les modèles sont à partir de 15,90 € en 10 × 10 cm et 19,90 € en 15 × 15 cm. La livraison en France coûte 7,90 € et elle est offerte dès 50 € d’achat, soit à partir de 3 carreaux.</p>`],
     ['Comment contacter K-Reau ?', `<p>Par le ${contact}. Nous vous répondons par e-mail.</p>`]
   ];
   return `<div class="faq">${q.map(([t,r])=>`<details><summary>${t}</summary><div class="rep">${r}</div></details>`).join('')}</div>`;
@@ -512,12 +512,14 @@ function vueCollection(k){
       ${COLLS_PRINCIPALES.filter(x=>x!==k && collPubliee(x)).map(x=>`<a class="btn btn-s" href="/collections/${x}">Voir la collection ${esc(COLLECTIONS[x].nom.replace(/^La |^Les /,''))}</a>`).join('')}
       ${k!=='les-embiez' ? `<a class="btn btn-s" href="${embiezSeul() ? '/produits/les-embiez' : '/collections/les-embiez'}">${embiezSeul() ? 'Le modèle signature Les Embiez' : 'Voir la collection Les Embiez'}</a>` : ''}
     </div>
-    ${c.texte ? `<div class="prose" style="margin-top:56px;max-width:760px"><h2>${esc(c.offrir||'Un souvenir à offrir')}</h2><p>${esc(c.texte)}</p><p>Tous les modèles sont à partir de 19,90 € ; la livraison est offerte dès 50 € d’achat.</p>${(g => g && LANG !== 'en' ? `<p>À lire : <a class="lien" href="/guides/${g.slug}">${esc(g.titre)}</a></p>` : '')(GUIDES.find(x => x.slug === GUIDE_COLL[k]))}</div>` : ''}
+    ${c.texte ? `<div class="prose" style="margin-top:56px;max-width:760px"><h2>${esc(c.offrir||'Un souvenir à offrir')}</h2><p>${esc(c.texte)}</p><p>Tous les modèles sont à partir de 15,90 € en 10 × 10 cm (19,90 € en 15 × 15 cm) ; la livraison est offerte dès 50 € d’achat.</p>${(g => g && LANG !== 'en' ? `<p>À lire : <a class="lien" href="/guides/${g.slug}">${esc(g.titre)}</a></p>` : '')(GUIDES.find(x => x.slug === GUIDE_COLL[k]))}</div>` : ''}
   </div></section>`;
 }
 
 function vueTous(){
-  setMeta('Tous les carreaux décoratifs en céramique | K-Reau','Tous nos carreaux illustrés : Marseille, la Côte Bleue, Aix-en-Provence, le Luberon, les montagnes, les îles du Var et les Châteaux. Céramique 15 × 15 cm, 19,90 €.');
+  setMeta('Carreaux décoratifs en céramique de Provence et Marseille | K-Reau','Près de 70 carreaux illustrés : Marseille, Côte Bleue, Aix-en-Provence, Luberon, Côte d’Azur, montagnes, îles du Var. Céramique 10 × 10 ou 15 × 15 cm, dès 15,90 €.', { ld: PRODUITS ? [{ '@context':'https://schema.org', '@type':'CollectionPage', name:'Tous nos carreaux décoratifs', url:'https://k-reau.fr/carreaux',
+    mainEntity:{ '@type':'ItemList', numberOfItems:PRODUITS.length, itemListElement:PRODUITS.map((p,i)=>({ '@type':'ListItem', position:i+1, url:'https://k-reau.fr/produits/'+p.slug, name:'Carreau '+p.nom })) } },
+    { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'Accueil', item:'https://k-reau.fr/' },{ '@type':'ListItem', position:2, name:'Nos carreaux', item:'https://k-reau.fr/carreaux' }] }] : null });
   const q = (new URLSearchParams(location.search).get('q') || '').trim();
   const res = q && PRODUITS ? chercher(q) : null;
   const offresQ = q ? chercherOffres(q) : [];
@@ -534,7 +536,8 @@ function vueTous(){
         : `${filtresHTML('tout','g-tous')}
     <p class="small muted" id="g-tous-statut" role="status" aria-live="polite">${PRODUITS? PRODUITS.length+' carreaux affichés':''}</p>
     <h2 class="visuellement-cache">Tous les carreaux</h2>
-    <div class="grille" id="g-tous">${grilleHTML(PRODUITS||[])}</div>`}
+    <div class="grille" id="g-tous">${grilleHTML(PRODUITS||[])}</div>
+    ${LANG !== 'en' ? `<div class="prose" style="margin-top:56px;max-width:760px"><h2>Des carreaux décoratifs pour offrir un lieu du Sud</h2><p>Chaque carreau K-Reau représente un lieu précis, dessiné au trait et imprimé sur céramique à Mallemort : un port, un village, une calanque ou une montagne. Il existe en 10 × 10 cm dès 15,90 € et en 15 × 15 cm dès 19,90 €, à poser sur un chevalet ou à fixer au mur avec une attache adhésive, sans percer.</p><p>Pour offrir plusieurs lieux, le <a class="lien" href="/coffrets">coffret de trois carreaux</a> est à 54,90 €. Votre lieu n’est pas dans la liste ? Nous le dessinons pour vous avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, ou composez vous-même votre carreau avec une photo, un texte, une carte ou un QR code dans <a class="lien" href="/creations">Créations</a>.</p><p>Besoin d’inspiration ? Parcourez nos <a class="lien" href="/idees-cadeaux">idées cadeaux par occasion</a>, le guide <a class="lien" href="/guides/idees-cadeaux-provence">idées cadeaux Provence</a> ou <a class="lien" href="/guides/que-ramener-de-marseille">que ramener de Marseille</a>.</p></div>` : ''}`}
   </div></section>`;
   if(!q) brancherFiltres('g-tous', () => PRODUITS);
   const champ = $('#q'); if(champ && q && document.activeElement !== champ) champ.value = q;
@@ -687,7 +690,7 @@ function vueProduit(slug){
   const cadeauDe = k==='chateaux' ? 'patrimoine' : (k==='les-embiez'?'Var':region.replace('la ',''));
   const titreLong = `Carreau ${p.nom} | Déco céramique, cadeau ${cadeauDe} – K-Reau`;
   setMeta(titreLong.length <= 65 ? titreLong : `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau`.length <= 65 ? `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau` : `Carreau ${p.nom} – K-Reau`,
-    `${p.nom} dessiné au trait sur un carreau en céramique 15 × 15 cm. Idée cadeau souvenir ${deLieu(region)}, fait à Mallemort. ${prixEur(prixDe(p.slug))}.`,
+    `${p.nom} dessiné au trait sur un carreau en céramique 15 × 15 cm, aussi en 10 × 10 cm. Idée cadeau souvenir ${deLieu(region)}, fait à Mallemort. ${prixEur(prixDe(p.slug))}.`,
     { image: p.image_principale, ld: { '@context':'https://schema.org', '@type':'Product', name:`Carreau décoratif ${p.nom}`, sku:p.slug, url:urlP,
       image:[p.image_principale,p.image_en_main,p.image_salon,p.image_etagere,p.image_detail,p.image_coffret,p.image_dimensions].filter(Boolean).map(u=>'https://k-reau.fr'+u), description:`${p.description} ${p.a_propos||''}`.trim(),
       brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',
