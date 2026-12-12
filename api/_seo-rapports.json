@@ -339,5 +339,43 @@
         "url": "/"
       }
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "resume": "Passe SEO : titres et descriptions Google remis aux bonnes longueurs sur les pages clés, prix d’appel « dès 15,90 € » sur toutes les collections, doublon de titre supprimé.",
+    "chiffres": {
+      "mots_cles": null,
+      "top3": null,
+      "top10": null,
+      "trafic_estime": null
+    },
+    "positions": [],
+    "actions": [
+      {
+        "titre": "9 collections : titres et descriptions",
+        "detail": "Titres ramenés sous 65 caractères (ils étaient coupés par Google), descriptions sous 160 avec « dès 15,90 € » au lieu de 19,90 €.",
+        "url": "/collections/marseille"
+      },
+      {
+        "titre": "Fiches produits : descriptions raccourcies",
+        "detail": "25 descriptions dépassaient 160 caractères ; nouveau modèle plus court qui garde les deux formats et le prix.",
+        "url": "/produits/marseille-vieux-port"
+      },
+      {
+        "titre": "Pages Nos carreaux, Coffrets, Notre histoire, Carte des lieux, Projet spécifique, Guides",
+        "detail": "Titres raccourcis pour ne plus être tronqués.",
+        "url": "/carreaux"
+      },
+      {
+        "titre": "Titre en double supprimé",
+        "detail": "La page idée cadeau « Plaque de maison » et le guide du même nom avaient le même titre ; la page occasion a maintenant le sien.",
+        "url": "/idees-cadeaux/plaque-de-maison"
+      },
+      {
+        "titre": "Règle automatique",
+        "detail": "Tout titre de plus de 65 caractères perd la signature « | K-Reau », que Google affiche déjà à côté du nom du site.",
+        "url": "/guides"
+      }
+    ]
   }
 ]

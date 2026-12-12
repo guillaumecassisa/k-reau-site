@@ -29,8 +29,8 @@ const COLLECTIONS = {
   'marseille': { nom:'Marseille', titre:'Collection Marseille', cle:'Marseille', img:'/img/mises-en-scene/marseille-port.webp', w:545, h:462,
     court:'Le Vieux-Port, le Panier, les calanques, la Bonne Mère… Les lieux de la ville.',
     intro:'Du Vieux-Port aux calanques, du Panier à la Corniche, de la Bonne Mère à la Cité radieuse : les lieux de Marseille dessinés au trait, chacun avec son nom en calligraphie.',
-    seo:'Cadeau Marseille original : carreaux souvenirs de Marseille | K-Reau',
-    seoDesc:'Idée cadeau original de Marseille : le Vieux-Port, la Bonne Mère, le Panier, les calanques… dessinés au trait sur un carreau en céramique 15 × 15 cm. Souvenir de Marseille fait en Provence, 19,90 €.',
+    seo:'Cadeau Marseille original : carreaux souvenirs | K-Reau',
+    seoDesc:'Le Vieux-Port, la Bonne Mère, le Panier, les calanques… dessinés au trait sur carreau en céramique. Souvenir de Marseille fait en Provence, dès 15,90 €.',
     h1:'Carreaux de Marseille, l’idée cadeau originale',
     offrir:'Un souvenir de Marseille original à offrir',
     texte:'Des carreaux en céramique de 15 × 15 cm pour garder un morceau de Marseille chez soi ou l’offrir : la Bonne Mère, le Vieux-Port, le Mucem, La Major, le Vallon des Auffes, le Château d’If, les îles du Frioul, les calanques de Sormiou et de Morgiou, le Palais Longchamp, le Panier, la Canebière, la Corniche Kennedy, le Fort Saint-Jean, la Cité radieuse, les plages du Prado et le David, la tour CMA CGM, le Vélodrome, et jusqu’au port de Cassis et au Cap Canaille… et même la panisse. Une idée cadeau souvenir de Marseille pour les Marseillais d’ici et d’ailleurs.' },
@@ -38,63 +38,63 @@ const COLLECTIONS = {
     court:'De L’Estaque à Carro, des ports et des criques à garder près de soi.',
     intro:'Entre L’Estaque et Carro, la Côte Bleue aligne petits ports, calanques et pinèdes. Douze lieux pour ceux qui connaissent ses chemins de bord de mer.',
     seo:'Carreaux décoratifs Côte Bleue | Carry, Sausset, Niolon – K-Reau',
-    seoDesc:'12 carreaux en céramique illustrés de la Côte Bleue : L’Estaque, Niolon, Carry-le-Rouet, Sausset-les-Pins, Martigues, Carro… Cadeau souvenir à 19,90 €.',
+    seoDesc:'Carreaux en céramique illustrés de la Côte Bleue : L’Estaque, Niolon, Carry-le-Rouet, Sausset, Martigues, Carro… Cadeau souvenir dès 15,90 €.',
     h1:'Carreaux décoratifs de la Côte Bleue',
     offrir:'Un souvenir de la Côte Bleue à offrir',
     texte:'De L’Estaque à Carro, en passant par Niolon, Méjean, La Redonne, Ensuès-la-Redonne, Carry-le-Rouet, Sausset-les-Pins, le Cap Couronne et son phare, la plage de Sainte-Croix et le Miroir aux oiseaux de Martigues : les ports et calanques de la Côte Bleue dessinés sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour ceux qui y ont leurs souvenirs d’été.' },
   'montagnes-du-sud': { nom:'Les Montagnes du Sud', titre:'Collection Les Montagnes du Sud', cle:'Montagnes du Sud', filtre:'Montagnes', region:'Provence', img:'/img/09_Produits_Montagnes/montagnes-sainte-victoire.webp', w:1254, h:1254,
     court:'Sainte-Victoire, Ventoux, Garlaban… Les sommets de Provence en un trait.',
     intro:'De la Sainte-Victoire au Mont Ventoux, du Garlaban de Pagnol au Mont Faron : dix sommets de Provence et du Var dessinés au trait, chacun avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs montagnes de Provence | Sainte-Victoire, Ventoux – K-Reau',
-    seoDesc:'10 carreaux en céramique illustrés des montagnes du Sud : Sainte-Victoire, Sainte-Baume, Garlaban, Mont Ventoux, Mont Faron, Mont Puget… Idée cadeau Provence à 19,90 €.',
+    seo:'Carreaux décoratifs montagnes de Provence | K-Reau',
+    seoDesc:'10 carreaux en céramique illustrés : Sainte-Victoire, Sainte-Baume, Garlaban, Ventoux, Mont Faron, Mont Puget… Idée cadeau Provence dès 15,90 €.',
     h1:'Carreaux décoratifs des montagnes du Sud',
     offrir:'Un souvenir des montagnes de Provence à offrir',
     texte:'La Sainte-Victoire de Cézanne, la Sainte-Baume et sa forêt, le Garlaban de Marcel Pagnol, le Mont Ventoux, le Mont Puget au-dessus des Calanques, le Mont Faron, le Mont Caume et le Gros Cerveau au-dessus de Toulon et Sanary, le Mont Salva près de Six-Fours et le Rocher de Roquebrune : les sommets du Sud sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour les randonneurs et les amoureux de Provence.' },
   'luberon': { nom:'Le Luberon', titre:'Collection Luberon', cle:'Luberon', filtre:'Luberon', region:'Luberon', img:'/img/12_Produits_Luberon/luberon-gordes.webp', w:1254, h:1254,
     court:'Gordes, Lourmarin, Fontaine-de-Vaucluse… Les villages du Luberon en un trait.',
     intro:'Gordes, Lourmarin, Lacoste, Ansouis, Cucuron, Rustrel, L’Isle-sur-la-Sorgue, Fontaine-de-Vaucluse et Mallemort : les villages du Luberon et des bords de Sorgue dessinés au trait, chacun avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs Luberon | Gordes, Lourmarin, L’Isle-sur-la-Sorgue – K-Reau',
-    seoDesc:'9 carreaux en céramique illustrés du Luberon : Gordes, Lourmarin, Lacoste, Ansouis, Cucuron, Rustrel, L’Isle-sur-la-Sorgue, Fontaine-de-Vaucluse, Mallemort. Idée cadeau Provence à 19,90 €.',
+    seo:'Carreaux décoratifs Luberon | Gordes, Lourmarin – K-Reau',
+    seoDesc:'Carreaux en céramique illustrés du Luberon : Gordes, Lourmarin, Lacoste, Cucuron, L’Isle-sur-la-Sorgue, Fontaine-de-Vaucluse… Dès 15,90 €.',
     h1:'Carreaux décoratifs du Luberon',
     offrir:'Un souvenir du Luberon à offrir',
     texte:'Les villages perchés de Gordes, Lourmarin, Lacoste et Ansouis, le bassin de Cucuron, les ocres de Rustrel, les roues à aubes de L’Isle-sur-la-Sorgue, la source de Fontaine-de-Vaucluse et le pont suspendu de Mallemort : le Luberon dessiné sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour ceux qui y passent leurs vacances ou qui ont la chance d’y vivre.' },
   'alpes': { nom:'Les Alpes', titre:'Collection Alpes', cle:'Alpes', filtre:'Alpes', region:'Alpes', img:'/img/15_Produits_Alpes/alpes-superdevoluy.webp', w:1254, h:1254,
     court:'Stations, sommets et pistes : les Alpes du Sud en un trait.',
     intro:'Les stations de ski, les falaises et les sommets des Alpes du Sud, dessinés au trait, chaque lieu avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs Alpes | Stations de ski, Superdévoluy – K-Reau',
-    seoDesc:'Carreaux en céramique illustrés des Alpes : Superdévoluy et sa résidence courbe au pied des pistes, la falaise de Céüse. Dessin au trait, nom calligraphié, 15 × 15 cm, idée cadeau dès 19,90 €.',
+    seo:'Carreaux décoratifs Alpes | Superdévoluy, Céüse – K-Reau',
+    seoDesc:'Carreaux en céramique illustrés des Alpes : Superdévoluy au pied des pistes et la falaise de Céüse. Dessin au trait, idée cadeau dès 15,90 €.',
     h1:'Carreaux décoratifs des Alpes',
     offrir:'Un souvenir de la montagne à offrir',
     texte:'La neige, les sapins, les télésièges et les silhouettes des stations : cette collection dessine les Alpes, de Superdévoluy et son immeuble courbe au pied des pistes à la grande falaise de Céüse, au-dessus de Gap. Sur un carreau en céramique de 15 × 15 cm, c’est le cadeau idéal pour ceux qui y passent leurs vacances d’hiver ou qui y ont appris à skier.' },
   'cote-d-azur': { nom:'La Côte d’Azur', titre:'Collection Côte d’Azur', cle:'Côte d’Azur', filtre:'Côte d’Azur', region:'Côte d’Azur', img:'/img/14_Produits_Cote_Azur/cote-d-azur-saint-tropez-terrasses.webp', w:1254, h:1254,
     court:'Saint-Tropez, Port Grimaud, Nice… La Côte d’Azur en un trait.',
     intro:'Le port et les terrasses de Saint-Tropez, les canaux de Port Grimaud, le front de mer de Sainte-Maxime et la Promenade des Anglais à Nice : la Côte d’Azur dessinée au trait, chaque lieu avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs Côte d’Azur | Saint-Tropez, Port Grimaud, Nice – K-Reau',
-    seoDesc:'Carreaux en céramique illustrés de la Côte d’Azur : Saint-Tropez, Port Grimaud, Sainte-Maxime, Nice et sa chaise bleue. Dessin au trait, nom calligraphié, 15 × 15 cm, idée cadeau dès 19,90 €.',
+    seo:'Carreaux décoratifs Côte d’Azur | Saint-Tropez, Nice – K-Reau',
+    seoDesc:'Carreaux en céramique illustrés de la Côte d’Azur : Saint-Tropez, Port Grimaud, Sainte-Maxime, Nice et sa chaise bleue. Idée cadeau dès 15,90 €.',
     h1:'Carreaux décoratifs de la Côte d’Azur',
     offrir:'Un souvenir de la Côte d’Azur à offrir',
     texte:'Les terrasses rouges et les voiliers du port de Saint-Tropez, les canaux et les petits ponts de Port Grimaud, les pins parasols de Sainte-Maxime, la chaise bleue de la Promenade des Anglais et la place de village à l’ombre des platanes : la Côte d’Azur dessinée sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour ceux qui y passent leurs étés ou qui ont la chance d’y vivre.' },
   'aix-en-provence': { nom:'Aix-en-Provence', titre:'Collection Aix-en-Provence', cle:'Aix-en-Provence', filtre:'Aix', region:'Aix-en-Provence', img:'/img/13_Produits_Aix/aix-la-rotonde.webp', w:1254, h:1254,
     court:'La Rotonde, la Sainte-Victoire… Le pays d’Aix en un trait.',
     intro:'La fontaine de la Rotonde au bout du cours Mirabeau et la Sainte-Victoire de Cézanne : Aix-en-Provence et son pays dessinés au trait, chacun avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs Aix-en-Provence | La Rotonde, Sainte-Victoire – K-Reau',
-    seoDesc:'Carreaux en céramique illustrés d’Aix-en-Provence : la fontaine de la Rotonde et la Sainte-Victoire. Dessin au trait et nom calligraphié, 15 × 15 cm, idée cadeau à 19,90 €.',
+    seo:'Carreaux décoratifs Aix-en-Provence | La Rotonde – K-Reau',
+    seoDesc:'Carreaux en céramique illustrés d’Aix-en-Provence : la fontaine de la Rotonde et la Sainte-Victoire. Dessin au trait, idée cadeau dès 15,90 €.',
     h1:'Carreaux décoratifs d’Aix-en-Provence',
     offrir:'Un souvenir d’Aix-en-Provence à offrir',
     texte:'La fontaine de la Rotonde, ses statues, ses lions et ses jets d’eau sous les platanes, et la Sainte-Victoire qui veille sur le pays d’Aix : Aix-en-Provence dessinée sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour les Aixois, les étudiants qui y ont passé leurs plus belles années et tous ceux qui ont flâné sur le cours Mirabeau.' },
   'chateaux': { nom:'Les Châteaux', titre:'Collection Les Châteaux', cle:'Châteaux', img:'/img/10_Produits_Chateaux/chateaux-chambord.webp', w:1254, h:1254, filtre:'Châteaux', region:'France',
     court:'Versailles, Chambord, Chenonceau… Les grands châteaux de France en un trait.',
     intro:'De Versailles à Chambord, de Chenonceau à Saumur : dix châteaux emblématiques de France dessinés au trait, chacun avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs châteaux de France | Versailles, Chambord, Loire – K-Reau',
-    seoDesc:'10 carreaux en céramique illustrés des châteaux de France : Versailles, Chambord, Chenonceau, Amboise, Blois, Villandry, Ussé, Saumur… Idée cadeau à 19,90 €.',
+    seo:'Carreaux châteaux de France | Versailles, Chambord – K-Reau',
+    seoDesc:'10 carreaux en céramique illustrés des châteaux de France : Versailles, Chambord, Chenonceau, Amboise, Blois, Villandry… Idée cadeau dès 15,90 €.',
     h1:'Carreaux décoratifs des châteaux de France',
     offrir:'Un souvenir des châteaux de France à offrir',
     texte:'Versailles et Fontainebleau, puis les châteaux de la Loire – Chambord, Chenonceau, Amboise, Blois, Azay-le-Rideau, Villandry, Ussé et Saumur : les grands châteaux de France dessinés au trait sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour les amoureux d’histoire et de patrimoine.' },
   'les-embiez': { nom:'Les Embiez', titre:'Les Embiez et les îles', cle:'Signature', region:'Var', img:'/img/mises-en-scene/les-embiez-rochers.webp', w:512, h:508,
     court:'Les Embiez, notre modèle signature, Porquerolles et le port de Sanary : les îles du Var et leur côte.',
     intro:'Les Embiez, notre modèle signature, avec sa tour et ses rochers, Porquerolles, son petit port et son fort, et Sanary, ses pointus et ses palmiers juste en face : les îles du Var et leur côte dessinées au trait, chacune avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs Les Embiez et Porquerolles | Îles du Var – K-Reau',
-    seoDesc:'Carreaux en céramique illustrés des îles du Var : Les Embiez, notre modèle signature, Porquerolles et le port de Sanary. Dessin au trait et nom calligraphié, 15 × 15 cm, 19,90 €.',
+    seo:'Carreaux décoratifs Les Embiez, Porquerolles | K-Reau',
+    seoDesc:'Carreaux en céramique illustrés des îles du Var : Les Embiez, notre modèle signature, Porquerolles et le port de Sanary. Dès 15,90 €.',
     h1:'Carreaux décoratifs des Embiez et des îles du Var',
     offrir:'Un souvenir des îles à offrir',
     texte:'Les Embiez au large de Six-Fours, Porquerolles au large de Hyères, et Sanary juste en face des Embiez : des îles où l’on arrive en bateau et dont on repart toujours à regret, et un port où l’on revient chaque été. Des carreaux en céramique de 15 × 15 cm pour garder chez soi un peu de cette lumière, ou l’offrir à ceux qui y passent leurs étés.' }
@@ -175,6 +175,7 @@ setTimeout(() => suivre('visite'), 0);
 })();
 
 function setMeta(title, desc, opts = {}){
+  if(LANG !== 'en' && title.length > 65) title = title.replace(/\s[|–-]\s?K-Reau(,[^|–]*)?$/, '');
   document.title = title;
   document.getElementById('ld-page')?.remove();
   if(opts.ld){ const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'ld-page'; sc.textContent = JSON.stringify(opts.ld); document.head.appendChild(sc); }
@@ -517,7 +518,7 @@ function vueCollection(k){
 }
 
 function vueTous(){
-  setMeta('Carreaux décoratifs en céramique de Provence et Marseille | K-Reau','Près de 70 carreaux illustrés : Marseille, Côte Bleue, Aix-en-Provence, Luberon, Côte d’Azur, montagnes, îles du Var. Céramique 10 × 10 ou 15 × 15 cm, dès 15,90 €.', { ld: PRODUITS ? [{ '@context':'https://schema.org', '@type':'CollectionPage', name:'Tous nos carreaux décoratifs', url:'https://k-reau.fr/carreaux',
+  setMeta('Carreaux décoratifs en céramique, Provence et Marseille | K-Reau','Près de 70 carreaux illustrés : Marseille, Côte Bleue, Aix, Luberon, Côte d’Azur, montagnes, îles du Var. Céramique 10 × 10 ou 15 × 15 cm, dès 15,90 €.', { ld: PRODUITS ? [{ '@context':'https://schema.org', '@type':'CollectionPage', name:'Tous nos carreaux décoratifs', url:'https://k-reau.fr/carreaux',
     mainEntity:{ '@type':'ItemList', numberOfItems:PRODUITS.length, itemListElement:PRODUITS.map((p,i)=>({ '@type':'ListItem', position:i+1, url:'https://k-reau.fr/produits/'+p.slug, name:'Carreau '+p.nom })) } }] : null });
   const q = (new URLSearchParams(location.search).get('q') || '').trim();
   const res = q && PRODUITS ? chercher(q) : null;
@@ -689,7 +690,7 @@ function vueProduit(slug){
   const cadeauDe = k==='chateaux' ? 'patrimoine' : (k==='les-embiez'?'Var':region.replace('la ',''));
   const titreLong = `Carreau ${p.nom} | Déco céramique, cadeau ${cadeauDe} – K-Reau`;
   setMeta(titreLong.length <= 65 ? titreLong : `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau`.length <= 65 ? `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau` : `Carreau ${p.nom} – K-Reau`,
-    `${p.nom} dessiné au trait sur un carreau en céramique 15 × 15 cm, aussi en 10 × 10 cm. Idée cadeau souvenir ${deLieu(region)}, fait à Mallemort. ${prixEur(prixDe(p.slug))}.`,
+    `${p.nom} dessiné au trait sur carreau en céramique, en 15 × 15 ou 10 × 10 cm. Cadeau souvenir ${deLieu(region)} fait à Mallemort, ${prixEur(prixDe(p.slug))}.`,
     { image: p.image_principale, ld: { '@context':'https://schema.org', '@type':'Product', name:`Carreau décoratif ${p.nom}`, sku:p.slug, url:urlP,
       image:[p.image_principale,p.image_en_main,p.image_salon,p.image_etagere,p.image_detail,p.image_coffret,p.image_dimensions].filter(Boolean).map(u=>'https://k-reau.fr'+u), description:`${p.description} ${p.a_propos||''}`.trim(),
       brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',
@@ -1025,7 +1026,7 @@ function inviterNewsletter(){
 }
 
 function vueHistoire(){
-  setMeta('Notre histoire : carreaux décoratifs illustrés de Provence | K-Reau, carreaux d’ici',
+  setMeta('Notre histoire : carreaux illustrés de Provence | K-Reau',
     'L’histoire de K-Reau, marque provençale née à Mallemort : des lieux de Marseille, de la Côte Bleue et de Provence dessinés au trait sur des carreaux décoratifs en céramique, avec leur nom en calligraphie.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">
@@ -1622,7 +1623,7 @@ const GUIDES_TOUS = [
 {
   slug: 'cadeau-client-fin-annee',
   titre: 'Cadeau client de fin d’année : idées originales et règles à connaître',
-  metaT: 'Cadeau client de fin d’année : idées originales et règles fiscales | K-Reau',
+  metaT: 'Cadeau client de fin d’année : idées et règles fiscales | K-Reau',
   metaD: 'Quel cadeau offrir à ses clients pour la fin d’année ? Idées originales, budget, délais et règles fiscales des cadeaux d’affaires (TVA, frais généraux) pour 2026.',
   date: '2026-10-31',
   image: '/img/02_Accueil_et_Lifestyle/quatre-collections.webp',
@@ -2856,7 +2857,7 @@ const GUIDES_TOUS = [
   publication: '2026-12-03',
   date: '2026-12-03',
   titre: 'Comment garder un souvenir de vacances : 7 idées pour ne pas oublier',
-  metaT: "Comment garder un souvenir de vacances : 7 idées déco et créatives | K-Reau",
+  metaT: "Garder un souvenir de vacances : 7 idées déco | K-Reau",
   metaD: 'Album photo, carnet de voyage, carte annotée, lieu dessiné sur céramique, mur de souvenirs : 7 idées pour garder vivants vos plus beaux souvenirs de vacances.',
   image: '/img/etagere/cote-d-azur-saint-tropez-port-etagere.webp',
   intro: 'Les vacances passent vite, et les photos dorment souvent dans le téléphone. Pour que les souvenirs restent vivants, mieux vaut les faire exister dans la maison. Voici sept idées simples pour garder vos vacances avec vous.',
@@ -3219,7 +3220,7 @@ const GUIDES = GUIDES_TOUS.filter(g => !g.publication || g.publication <= new Da
 
 const guideImg = g => g.image.replace(/\.webp$/, '-mini.webp');
 function vueGuides(){
-  setMeta('Guides K-Reau : idées cadeaux, souvenirs de Marseille et de Provence', 'Nos guides pour choisir un souvenir de Marseille, une idée cadeau provençale, découvrir la Côte Bleue, le Luberon, Aix-en-Provence ou les îles du Var.');
+  setMeta('Guides K-Reau : idées cadeaux, souvenirs de Provence', 'Nos guides pour choisir un souvenir de Marseille, une idée cadeau provençale, découvrir la Côte Bleue, le Luberon, Aix-en-Provence ou les îles du Var.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Guides','']])}
     <div class="bloc-titre"><span class="eyebrow">Guides</span><h1>Idées, conseils et beaux lieux</h1>
@@ -3261,7 +3262,7 @@ function vueGuide(slug){
 }
 
 function vueProjet(){
-  setMeta('Demande de projet spécifique : carreaux en quantité, cadeaux d’entreprise | K-Reau',
+  setMeta('Carreaux en quantité et cadeaux d’entreprise | K-Reau',
     'Cadeaux d’entreprise, mariage, hôtel, boutique ou collectivité : parlez-nous de votre projet de carreaux décoratifs K-Reau, en quantité ou sur mesure. Réponse personnalisée par e-mail.');
   const opt = l => l.map(v=>`<option>${v}</option>`).join('');
   app.innerHTML = `
@@ -3343,7 +3344,7 @@ function svgCarte(vue, fond, liste){
   </svg>`;
 }
 function vueCarte(){
-  setMeta('Carte des lieux : tous nos carreaux de Provence sur une carte | K-Reau',
+  setMeta('Carte des lieux : nos carreaux de Provence sur une carte | K-Reau',
     'Retrouvez sur une carte les lieux dessinés sur nos carreaux en céramique : Marseille, la Côte Bleue, Aix, le Luberon, les montagnes et les îles du Var. Trouvez le vôtre, à partir de 19,90 €.');
   const liste = PRODUITS || [];
   const nbProv = liste.filter(p => p.geo && p.collection_slug !== 'chateaux').length;
@@ -3667,7 +3668,7 @@ function offresHTML(){
 }
 
 function vueCoffrets(){
-  setMeta('Coffret 3 carreaux décoratifs | Idée cadeau Marseille, Provence – K-Reau', `Trio de carreaux décoratifs en céramique : Marseille, Côte Bleue, Montagnes du Sud ou votre sélection. ${prixEur(CONFIG.prix.coffret)} au lieu de ${prixEur(3*CONFIG.prix.carreau)}, livraison offerte.`);
+  setMeta('Coffret 3 carreaux décoratifs | Cadeau Provence – K-Reau', `Trio de carreaux décoratifs en céramique : Marseille, Côte Bleue, Montagnes du Sud ou votre sélection. ${prixEur(CONFIG.prix.coffret)} au lieu de ${prixEur(3*CONFIG.prix.carreau)}, livraison offerte.`);
   const avec = new URLSearchParams(location.search).get('avec');
   let choix = avec && parSlug(avec) ? [avec] : [];
   const trioCarte = t => `<article class="offre"><div class="offre-visuel"><div class="mosaique-trio">${t.slugs.map(x=>`<img src="${esc(parSlug(x)?.miniature||'')}" alt="${esc(parSlug(x)?.nom||'')}" loading="lazy">`).join('')}</div></div>
@@ -3931,7 +3932,7 @@ const OCCASIONS = [
     intro:'De nouveaux propriétaires seront touchés de recevoir leur maison dessinée, avec leur nom ou celui de la maison en calligraphie. Ou le carreau de leur nouveau village, pour bien commencer la décoration.',
     perso:['sur-mesure','photo'], produits:['luberon-lourmarin','luberon-mallemort','luberon-cucuron','aix-la-rotonde','cote-bleue-sausset-les-pins','cote-bleue-carry-le-rouet','marseille-le-panier','cote-d-azur-port-grimaud'], guide:'idee-cadeau-cremaillere-originale' },
   { slug:'plaque-de-maison', nom:'Plaque de maison', h1:'Plaque de maison personnalisée',
-    metaT:'Plaque de maison personnalisée : votre maison dessinée | K-Reau',
+    metaT:'Plaque maison personnalisée en céramique, idée cadeau | K-Reau',
     metaD:'Votre maison dessinée au trait d’après photo, avec son nom ou celui de la famille en calligraphie, sur un carreau en céramique 15 × 15 cm, pour l’intérieur : entrée, console, étagère.',
     intro:'Mas, villa, cabanon ou maison de ville : votre maison dessinée à la main d’après photo, avec son nom en calligraphie, sur un carreau en céramique à poser dans l’entrée ou à offrir.',
     perso:['sur-mesure'], produits:['luberon-lourmarin','luberon-gordes','luberon-mallemort','luberon-ansouis','luberon-cucuron','cote-bleue-sausset-les-pins','les-embiez','aix-la-rotonde'], guide:'plaque-maison-personnalisee' },
