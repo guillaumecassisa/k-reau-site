@@ -42,7 +42,7 @@ async function commandes(jours) {
     const pi = s.payment_intent && typeof s.payment_intent === 'object' ? s.payment_intent : null;
     const bt = pi && pi.latest_charge && typeof pi.latest_charge === 'object' ? pi.latest_charge.balance_transaction : null;
     const n = t => c.articles.filter(a => a.type === t).reduce((x, a) => x + a.q, 0);
-    return { ...c, pays: (liv.address || {}).country || '', livraison: (s.shipping_cost && s.shipping_cost.amount_total) || 0,
+    return { ...c, mainPropre: (s.metadata || {}).livraison === 'main propre', pays: (liv.address || {}).country || '', livraison: (s.shipping_cost && s.shipping_cost.amount_total) || 0,
       frais: bt && typeof bt === 'object' ? bt.fee || 0 : 0,
       nb: { carreaux: n('carreau') + 3 * n('coffret') + n('sur-mesure'), coffrets: n('coffret'), surMesure: n('sur-mesure'), chevalets: n('accessoire'), cartes: n('carte') },
       colis: c.adresse.length > 0 && c.articles.some(a => a.type !== 'carte') };

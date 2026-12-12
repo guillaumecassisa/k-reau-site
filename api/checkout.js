@@ -155,7 +155,11 @@ module.exports = async function handler(req, res) {
     payment_intent_data: { description: `K-Reau · ${resume.join(', ')}`.slice(0, 990), metadata: { message_cadeau: message } }
   };
   // Livraison uniquement s'il y a un objet à expédier ; offerte dès le seuil (cartes cadeaux exclues du calcul)
-  if (physique > 0) {
+  const mainPropre = physique > 0 && corps.destination === 'MAIN';
+  if (mainPropre) {   // remise en main propre, convenue au préalable avec K-Reau : ni adresse ni frais de port
+    params.phone_number_collection = { enabled: 'true' };
+    params.metadata.livraison = 'main propre';
+  } else if (physique > 0) {
     params.phone_number_collection = { enabled: 'true' };
     const dest = ['EU', 'CA'].includes(corps.destination) ? corps.destination : 'FR'; // pas de livraison aux États-Unis
     params.shipping_address_collection = { allowed_countries: dest === 'EU' ? PAYS_EUROPE : dest === 'CA' ? ['CA'] : ['FR'] };
@@ -199,7 +203,10 @@ module.exports = async function handler(req, res) {
       o.shipping_rate_data.display_name = en ? 'Free shipping (gift order)' : 'Livraison offerte';
     });
   }
-  if (message) params.custom_text = { submit: { message: en ? `Your gift message will be printed on the card in the box: “${message.slice(0, 200)}”` : `Votre message cadeau sera imprimé sur la carte du coffret : « ${message.slice(0, 200)} »` } };
+  { const txt = [];
+    if (mainPropre) txt.push(en ? 'Hand delivery: no shipping costs. We will contact you to arrange the handover.' : 'Remise en main propre : aucun frais de port. Nous vous contactons pour convenir de la remise.');
+    if (message) txt.push(en ? `Your gift message will be printed on the card in the box: “${message.slice(0, 200)}”` : `Votre message cadeau sera imprimé sur la carte du coffret : « ${message.slice(0, 200)} »`);
+    if (txt.length) params.custom_text = { submit: { message: txt.join(' ').slice(0, 1200) } }; }
 
   try {
     let s;

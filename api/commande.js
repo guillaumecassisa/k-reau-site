@@ -61,6 +61,7 @@ function htmlCommande(s, { cartes = [], montants = null, erreurCartes = false, r
         ${md.message_cadeau ? `<p><b>Message cadeau à imprimer :</b><br>« ${t(md.message_cadeau, 300)} »</p>` : ''}
         ${md.sur_mesure && md.sur_mesure !== '0' ? `<p><b>Carreau sur mesure :</b><br>${md.sur_mesure_details ? t(md.sur_mesure_details, 500) : 'détails dans Stripe (ligne de commande)'}<br>Photos éventuelles : e-mail « Photo sur mesure » avec la même référence SM-. Envoyer le dessin au client pour validation.</p>` : ''}
         ${montants.length ? `<p><b>Cartes cadeaux :</b> ${recap ? 'voir l’e-mail d’origine de la commande' : cartes.map(c => `${c.code} (${euros(c.montant)})`).join(', ') || (recap ? '' : 'création à faire à la main dans Stripe')}${erreurCartes ? ' — ⚠ création automatique impossible, à créer dans Stripe' : ''}</p>` : ''}
+        ${md.livraison === 'main propre' ? `<p><b>Livraison :</b> REMISE EN MAIN PROPRE (sans frais de port) — contacter le client pour convenir de la remise${s.customer_details && s.customer_details.phone ? ' · tél. ' + t(s.customer_details.phone, 30) : ''}</p>` : ''}
         ${adr ? `<p><b>Livraison :</b> ${t(s.shipping_details.name, 120)}, ${t(adr.line1, 160)} ${t(adr.line2, 120)}, ${t(adr.postal_code, 12)} ${t(adr.city, 80)} ${adr.country && adr.country !== 'FR' ? '(' + t(adr.country, 4) + ')' : ''}</p>` : ''}
       </div>`;
 }
@@ -138,6 +139,7 @@ function mailClient(s, md, cartes, cartesEnAttente) {
     `<tr><td style="padding:10px 0;border-bottom:1px solid #E6DED3">${l.quantity} × ${e(l.description)}${l.compo ? `<br><span style="color:#5E5A52;font-size:13px">${l.compo.map(e).join(' · ')}</span>` : ''}</td><td style="padding:10px 0;border-bottom:1px solid #E6DED3;text-align:right;white-space:nowrap">${euros(l.amount_total)}</td></tr>`).join('');
   const port = s.total_details && s.total_details.amount_shipping;
   const adr = s.shipping_details && s.shipping_details.address;
+  const main = md.livraison === 'main propre';
   const physique = !!adr;
   const btn = (href, t) => `<a href="${href}" style="display:inline-block;background:#51573D;color:#fff;text-decoration:none;padding:12px 22px;font-weight:600">${t}</a>`;
   return `<!doctype html><html lang="fr"><body style="margin:0;background:#F5F1EA;font-family:Arial,Helvetica,sans-serif;color:#22211E">
@@ -146,7 +148,7 @@ function mailClient(s, md, cartes, cartesEnAttente) {
 <tr><td align="center" style="padding:28px 28px 8px"><img src="https://k-reau.fr/img/01_Identite/logo-kreau-email.png" width="120" alt="K-Reau, carreaux d’ici" style="display:block;border:0"></td></tr>
 <tr><td style="padding:8px 32px 0;font-size:15px;line-height:1.6">
 <h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:12px 0 14px">Merci${prenom ? ' ' + prenom : ''} !</h1>
-<p style="margin:0 0 14px">Votre commande est bien enregistrée et votre paiement confirmé. ${physique ? 'Nous préparons vos carreaux avec soin : ils seront expédiés <strong>sous 5 à 7 jours</strong> dans leur coffret kraft.' : ''}</p>
+<p style="margin:0 0 14px">Votre commande est bien enregistrée et votre paiement confirmé. ${main ? 'Nous préparons vos carreaux avec soin et vous contactons très vite pour convenir de la <strong>remise en main propre</strong>.' : physique ? 'Nous préparons vos carreaux avec soin : ils seront expédiés <strong>sous 5 à 7 jours</strong> dans leur coffret kraft.' : ''}</p>
 ${md.sur_mesure && md.sur_mesure !== '0' ? '<p style="margin:0 0 14px"><strong>Carreau sur mesure :</strong> nous vous envoyons le dessin par e-mail sous 5 jours ouvrés pour validation, avant toute impression. Vous pouvez répondre à cet e-mail pour nous transmettre vos photos.</p>' : ''}
 </td></tr>
 ${cartes.length || cartesEnAttente ? `<tr><td style="padding:6px 32px 0"><div style="background:#EFE7DC;padding:16px 18px;font-size:15px;line-height:1.6">
@@ -155,6 +157,7 @@ ${cartes.map(c => `<span style="font-family:Courier New,monospace;font-size:18px
 ${cartesEnAttente ? 'Votre code vous sera envoyé par e-mail très rapidement.' : ''}
 <br><span style="font-size:13px;color:#5E5A52">Valable 12 mois sur k-reau.fr, à saisir sur la page de paiement.</span></div></td></tr>` : ''}
 <tr><td style="padding:18px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">${lignes}
+${main ? `<tr><td style="padding:10px 0;color:#5E5A52">Remise en main propre</td><td style="padding:10px 0;text-align:right;color:#5E5A52">Sans frais</td></tr>` : ''}
 ${port !== undefined && physique ? `<tr><td style="padding:10px 0;color:#5E5A52">Livraison</td><td style="padding:10px 0;text-align:right;color:#5E5A52">${port ? euros(port) : 'Offerte'}</td></tr>` : ''}
 <tr><td style="padding:10px 0;font-weight:700">Total payé</td><td style="padding:10px 0;text-align:right;font-weight:700">${euros(s.amount_total)}</td></tr></table></td></tr>
 ${md.message_cadeau ? `<tr><td style="padding:10px 32px 0;font-size:14px;line-height:1.6"><strong>Message cadeau imprimé :</strong><br><em>« ${e(md.message_cadeau)} »</em></td></tr>` : ''}

@@ -3596,6 +3596,7 @@ const PAGES = {
   'livraison-retours': () => pageLegale('Livraison et retours','Livraison et retours | K-Reau', `
     <h2>Livraison</h2>
     <ul><li>Zones : France métropolitaine, pays européens et Canada (pas de livraison aux États-Unis)</li><li>Expédition : sous 5 à 7 jours</li><li>France : 7,90 € par commande, offerte dès 50 € d’achat</li><li>Autres pays d’Europe : 16,50 € par commande, délai d’acheminement de quelques jours supplémentaires</li><li>Canada : 36,99 € par commande</li><li>Hors Union européenne (Suisse, Royaume-Uni, Norvège, Canada…) : d’éventuels droits et taxes d’importation sont à la charge du destinataire</li></ul>
+    <p><strong>Remise en main propre</strong> : possible sans frais de port, uniquement après accord préalable avec K-Reau. <a class="lien" href="/contact">Écrivez-nous</a> avant de commander, puis choisissez « Remise en main propre » dans le panier : nous vous recontactons pour convenir du lieu et de l’heure.</p>
     <p>Vérifiez votre colis à réception. Si un carreau est arrivé cassé, écrivez-nous par le <a class="lien" href="/contact">formulaire de contact</a> ou à contact@k-reau.fr avec une photo : nous vous remboursons ou vous renvoyons un carreau, sans frais.</p>
     <h2>Retours</h2>
     <p>Vous disposez de 14 jours après réception pour changer d’avis. Prévenez-nous par le <a class="lien" href="/contact">formulaire de contact</a>, puis renvoyez le ou les carreaux dans leur état d’origine, bien protégés, dans les 14 jours suivants.</p>
@@ -4869,10 +4870,10 @@ const Panier = {
     }
     this.lignes = this.lignes.filter(l=>this.valide(l));
     const c = $('#couche'), seuil = CONFIG.livraisonGratuiteDes, phys = this.physique(), tot = this.total();
-    const eu = this.destination === 'EU' || this.destination === 'CA', ca = this.destination === 'CA';
-    const reste = eu ? 0 : Math.max(0, seuil - phys);
+    const eu = this.destination === 'EU' || this.destination === 'CA', ca = this.destination === 'CA', main = this.destination === 'MAIN';
+    const reste = eu || main ? 0 : Math.max(0, seuil - phys);
     const bf = bfActif() ? this.lignes.filter(l=>l.type!=='carte').reduce((t,l)=>t+Math.round(Math.round(this.prix(l)*100) * BF.pct / 100)*l.q,0) / 100 : 0; // même arrondi que le serveur
-    const port = phys === 0 ? 0 : ca ? CONFIG.livraisonCanada : eu ? CONFIG.livraisonEurope : (phys < seuil ? 7.90 : 0); // mêmes règles que api/checkout.js
+    const port = phys === 0 || main ? 0 : ca ? CONFIG.livraisonCanada : eu ? CONFIG.livraisonEurope : (phys < seuil ? 7.90 : 0); // mêmes règles que api/checkout.js
     c.innerHTML = `<div class="tiroir"><div class="panier-panneau" role="dialog" aria-modal="true" aria-label="Panier">
       <div style="display:flex;justify-content:space-between;align-items:center"><h2>Panier</h2><button class="icone-btn" type="button" data-fermer aria-label="Fermer le panier">${ICONES.croix}</button></div>
       <div class="panier-lignes">
@@ -4881,10 +4882,12 @@ const Panier = {
           <div class="ligne-prix">${bfActif() && l.type!=='carte' ? `<s class="muted" style="font-size:.82em">${prixEur(this.prix(l)*l.q)}</s> ${prixEur((Math.round(this.prix(l)*100) - Math.round(Math.round(this.prix(l)*100) * BF.pct / 100)) * l.q / 100)}` : prixEur(this.prix(l)*l.q)}<button class="lien" type="button" style="background:none;border:0;cursor:pointer" data-suppr="${i}">Retirer</button></div></div>`).join('')
         : `<p class="muted">Votre panier est vide.</p><a class="btn btn-s" href="/carreaux" data-fermer>Découvrir les carreaux</a>`}
         ${phys > 0 ? `<div class="destination" role="radiogroup" aria-label="Pays de livraison"><span class="small"><strong>Livraison</strong></span>
-          <label><input type="radio" name="dest" value="FR" ${eu?'':'checked'}> France · ${phys < seuil ? prixEur(7.90) : 'offerte'}</label>
+          <label><input type="radio" name="dest" value="FR" ${eu||main?'':'checked'}> France · ${phys < seuil ? prixEur(7.90) : 'offerte'}</label>
           <label><input type="radio" name="dest" value="EU" ${eu&&!ca?'checked':''}> Autre pays d’Europe · ${prixEur(CONFIG.livraisonEurope)}</label>
-          <label><input type="radio" name="dest" value="CA" ${ca?'checked':''}> Canada · ${prixEur(CONFIG.livraisonCanada)}</label></div>` : ''}
-        ${phys > 0 && !eu ? `<div style="display:grid;gap:6px"><p class="small" style="margin:0">${reste > 0 && reste <= CONFIG.prix.carreau ? `${this.nbCarreaux() === 2 ? 'Votre troisième carreau' : 'Un carreau de plus'} ne vous coûte que <strong>${prixEur(CONFIG.prix.carreau - 7.90)}</strong> : la livraison devient offerte` : reste > 0 ? `Plus que <strong>${prixEur(reste)}</strong> pour la livraison offerte` : '<strong>Livraison offerte</strong>'}</p><div class="jauge" aria-hidden="true"><span style="width:${Math.min(100, phys/seuil*100)}%"></span></div></div>` : ''}
+          <label><input type="radio" name="dest" value="CA" ${ca?'checked':''}> Canada · ${prixEur(CONFIG.livraisonCanada)}</label>
+          <label><input type="radio" name="dest" value="MAIN" ${main?'checked':''}> Remise en main propre · sans frais</label>
+          ${main ? `<p class="small muted" style="margin:2px 0 0">Uniquement après accord avec K-Reau : <a class="lien" href="/contact" data-fermer>écrivez-nous</a> avant de commander. Nous vous recontactons ensuite pour convenir du lieu et de l’heure de la remise.</p>` : ''}</div>` : ''}
+        ${phys > 0 && !eu && !main ? `<div style="display:grid;gap:6px"><p class="small" style="margin:0">${reste > 0 && reste <= CONFIG.prix.carreau ? `${this.nbCarreaux() === 2 ? 'Votre troisième carreau' : 'Un carreau de plus'} ne vous coûte que <strong>${prixEur(CONFIG.prix.carreau - 7.90)}</strong> : la livraison devient offerte` : reste > 0 ? `Plus que <strong>${prixEur(reste)}</strong> pour la livraison offerte` : '<strong>Livraison offerte</strong>'}</p><div class="jauge" aria-hidden="true"><span style="width:${Math.min(100, phys/seuil*100)}%"></span></div></div>` : ''}
         ${phys > 0 && reste > 0 ? `<div class="completez"><strong class="small">Complétez avec…</strong><div class="completez-liste">${this.suggestions().map(p=>`<button type="button" data-plus="${esc(p.slug)}"><img src="${esc(p.miniature)}" alt="" loading="lazy"><span>${esc(p.nom)}</span><em>+ Ajouter</em></button>`).join('')}${this.nbCarreaux() ? `<button type="button" data-chevalet class="completez-chevalet"><div class="chevalet-mini">${ILLU_CHEVALET}</div><span>Chevalet en bois brut · ${prixEur(CONFIG.prix.chevalet)}</span><em>+ Ajouter</em></button>` : ''}</div>
           ${reste > CONFIG.prix.carreau ? `<a class="lien small" href="/coffrets" data-fermer>Ou passez au coffret de 3 carreaux à ${prixEur(CONFIG.prix.coffret)}, livraison offerte</a>` : ''}</div>` : ''}
         ${phys > 0 ? `<details class="replie" ${this.message ? 'open' : ''}><summary>Ajouter un message cadeau</summary><div class="champ message-cadeau"><label for="msg-cadeau">Message cadeau <span class="muted" style="font-weight:400">(facultatif, imprimé sur la carte du coffret)</span></label>
@@ -4893,9 +4896,9 @@ const Panier = {
       ${this.lignes.length ? `<div class="panier-recap">
         ${phys > 0 ? `<p class="panier-sous"><span>Sous-total</span><span>${prixEur(tot)}</span></p>
         ${bf > 0 ? `<p class="panier-sous" style="color:#111"><span><strong>${BF.nom} -25 %</strong></span><span>-${prixEur(bf)}</span></p>` : ''}
-        <p class="panier-sous"><span>${ca ? 'Livraison Canada' : eu ? 'Livraison Europe' : 'Livraison France'}</span><span>${port > 0 ? prixEur(port) : 'Offerte'}</span></p>` : ''}
+        <p class="panier-sous"><span>${main ? 'Remise en main propre' : ca ? 'Livraison Canada' : eu ? 'Livraison Europe' : 'Livraison France'}</span><span>${main ? 'Sans frais' : port > 0 ? prixEur(port) : 'Offerte'}</span></p>` : ''}
         <p class="panier-total"><span>Total</span><strong>${prixEur(tot - bf + port)}</strong></p></div>
-      ${phys === 0 || ca || eu ? `<p class="small muted" style="margin-top:-10px">${phys === 0 ? 'Aucune livraison : carte cadeau envoyée par code.' : ca ? 'D’éventuels droits et taxes d’importation sont à la charge du destinataire. Pas de livraison aux États-Unis.' : 'Hors Union européenne (Suisse, Royaume-Uni…), d’éventuels droits de douane sont à la charge du destinataire.'}</p>` : ''}
+      ${phys > 0 && main ? '' : phys === 0 || ca || eu ? `<p class="small muted" style="margin-top:-10px">${phys === 0 ? 'Aucune livraison : carte cadeau envoyée par code.' : ca ? 'D’éventuels droits et taxes d’importation sont à la charge du destinataire. Pas de livraison aux États-Unis.' : 'Hors Union européenne (Suisse, Royaume-Uni…), d’éventuels droits de douane sont à la charge du destinataire.'}</p>` : ''}
       <details class="replie" ${this.code ? 'open' : ''}><summary>J’ai un code promo ou une carte cadeau</summary><div class="code-promo">
         <label for="code-promo"><strong>Code promo ou carte cadeau</strong></label>
         <input id="code-promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Code promo ou carte cadeau" value="${esc(this.code || '')}">
@@ -4956,7 +4959,7 @@ const Panier = {
     suivre('paiement');
     const b = $('#payer'), ret = $('#payer-retour'), libelle = b.textContent; b.disabled = true; b.textContent = 'Redirection vers le paiement…'; ret.innerHTML='';
     try{
-      const r = await fetch(CONFIG.checkoutApi, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ code: this.code || '', newsletter: !!this.newsletter, lignes: this.lignes, message: this.physique() > 0 ? this.message : '', destination: ['EU','CA'].includes(this.destination) ? this.destination : 'FR', lang: LANG }) });
+      const r = await fetch(CONFIG.checkoutApi, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ code: this.code || '', newsletter: !!this.newsletter, lignes: this.lignes, message: this.physique() > 0 ? this.message : '', destination: ['EU','CA','MAIN'].includes(this.destination) ? this.destination : 'FR', lang: LANG }) });
       const j = await r.json().catch(()=>({}));
       if(!r.ok || !j.url){ const e = new Error(j.erreur || 'Erreur'); e.court = r.status === 400 && /code/i.test(j.erreur || ''); throw e; }
       location.href = j.url;

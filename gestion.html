@@ -207,7 +207,7 @@ function carte(c) {
       <div class="meta"><span class="pastille" style="--c:${couleur(s.statut)}">${nomStatut(s.statut)}</span> &nbsp;${euros(c.total)}${c.code ? ' · code ' + esc(c.code) : ''}</div></div>
     <div class="cmd-corps">
       <div class="bloc"><h3>Client</h3><p>${esc(c.nom || '—')}</p><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>${c.tel ? `<p><a href="tel:${esc(c.tel)}">${esc(c.tel)}</a></p>` : ''}
-        <h3 style="margin-top:14px">Adresse d’envoi</h3>${c.adresse.length ? c.adresse.map(l => `<p>${esc(l)}</p>`).join('') : '<p class="meta">Pas d’envoi postal</p>'}</div>
+        <h3 style="margin-top:14px">Adresse d’envoi</h3>${c.mainPropre ? '<p><strong>Remise en main propre</strong> : contacter le client pour convenir de la remise.</p>' : c.adresse.length ? c.adresse.map(l => `<p>${esc(l)}</p>`).join('') : '<p class="meta">Pas d’envoi postal</p>'}</div>
       <div class="bloc"><h3>Articles</h3><ul class="articles">${art}</ul>
         ${c.message ? `<div class="encadre"><b>Message cadeau :</b> « ${esc(c.message)} »</div>` : ''}
         ${c.surMesure && !c.articles.some(a => a.type === 'sur-mesure' && a.detail) ? `<div class="encadre"><b>Sur mesure :</b> ${esc(c.surMesure)}</div>` : ''}
