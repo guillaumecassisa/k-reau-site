@@ -140,5 +140,14 @@
   "theme": "story",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-7278284636067247373",
   "statut": "programmé"
+ },
+ {
+  "date": "2026-12-14T11:00",
+  "slugs": [
+   "luberon-lourmarin"
+  ],
+  "theme": "story",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-5284177085132487292",
+  "statut": "programmé"
  }
 ]
