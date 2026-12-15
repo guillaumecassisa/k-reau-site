@@ -380,14 +380,75 @@
   },
   {
     "date": "2026-12-15",
-    "resume": "Passe SEO : toutes les descriptions Google trop longues (71 pages) ramenées sous 160 caractères ; contact et livraison ont maintenant une vraie description.",
+    "resume": "65 mots-clés positionnés (34 au dernier relevé du 8 décembre), toujours 1 en top 3 et 2 en top 10. Les descriptions Google trop longues ont été corrigées sur 71 pages, puis trois pages proches du top 10 ont été retravaillées : spécialités provençales, cadeaux de baptême et villages du Luberon.",
     "chiffres": {
-      "mots_cles": null,
-      "top3": null,
-      "top10": null,
-      "trafic_estime": null
+      "mots_cles": 65,
+      "top3": 1,
+      "top10": 2,
+      "trafic_estime": 3
     },
-    "positions": [],
+    "positions": [
+      {
+        "mot_cle": "cadeau provençal",
+        "position": 3,
+        "evolution": 0,
+        "url": "/guides/idee-cadeau-noel-original-provence"
+      },
+      {
+        "mot_cle": "spécialité provençale à offrir",
+        "position": 10,
+        "evolution": 0,
+        "url": "/guides/idees-cadeaux-provence"
+      },
+      {
+        "mot_cle": "le cour mirabeau aix en provence",
+        "position": 22,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "gordes plus beau village",
+        "position": 23,
+        "evolution": 0,
+        "url": "/guides/plus-beaux-villages-du-luberon"
+      },
+      {
+        "mot_cle": "cadeaux baptême",
+        "position": 30,
+        "evolution": 0,
+        "url": "/idees-cadeaux/bapteme"
+      },
+      {
+        "mot_cle": "plus beau village du luberon",
+        "position": 31,
+        "evolution": 0,
+        "url": "/guides/plus-beaux-villages-du-luberon"
+      },
+      {
+        "mot_cle": "côte bleu",
+        "position": 39,
+        "evolution": 0,
+        "url": "/guides/cote-bleue-ports-et-calanques"
+      },
+      {
+        "mot_cle": "idée cadeau en famille",
+        "position": 41,
+        "evolution": 0,
+        "url": "/guides/cadeau-famille-personnalise"
+      },
+      {
+        "mot_cle": "port grimaud que faire",
+        "position": 44,
+        "evolution": 0,
+        "url": "/guides/port-grimaud-venise-provencale"
+      },
+      {
+        "mot_cle": "cadeau pour randonneur",
+        "position": 51,
+        "evolution": 0,
+        "url": "/guides/cadeau-randonneur-montagne-provence"
+      }
+    ],
     "actions": [
       {
         "titre": "56 guides : meta descriptions raccourcies",
@@ -408,6 +469,42 @@
         "titre": "Contact et Livraison et retours",
         "detail": "Elles n’avaient qu’une description générique de quelques mots ; elles en ont maintenant une vraie.",
         "url": "/livraison-retours"
+      },
+      {
+        "titre": "Spécialités provençales à offrir : titre et description",
+        "detail": "Le guide est 10e sur « spécialité provençale à offrir » (170 recherches/mois) : le titre et la description Google reprennent maintenant cette expression, sans perdre « cadeau provençal » (3e).",
+        "url": "/guides/idees-cadeaux-provence"
+      },
+      {
+        "titre": "Cadeaux de baptême : titre et description distincts",
+        "detail": "La page occasion (30e sur « cadeaux baptême », 390 recherches/mois) avait presque le même titre que le guide baptême ; elle vise maintenant « cadeaux de baptême originaux et personnalisés ».",
+        "url": "/idees-cadeaux/bapteme"
+      },
+      {
+        "titre": "Lien du guide baptême vers la page occasion",
+        "detail": "Le guide renvoie désormais vers la page « cadeaux de baptême », pour que Google sache laquelle des deux pages mettre en avant.",
+        "url": "/guides/cadeau-bapteme-personnalise"
+      },
+      {
+        "titre": "Villages du Luberon : section Gordes enrichie",
+        "detail": "Faits vérifiés (site régional du tourisme, Wikipédia) : château reconstruit en partie en 1525, classement Travel + Leisure 2023, village des Bories, abbaye de Sénanque fondée en 1148 ; nouvelle description Google. Vise « gordes plus beau village » (23e) et « plus beau village du luberon » (31e).",
+        "url": "/guides/plus-beaux-villages-du-luberon"
+      }
+    ],
+    "a_faire": [
+      {
+        "titre": "Search Console : demander l’indexation de 3 pages",
+        "detail": "Dans Google Search Console, outil « Inspection de l’URL », collez chaque adresse puis cliquez sur « Demander l’indexation ».",
+        "texte": "https://k-reau.fr/guides/idees-cadeaux-provence\nhttps://k-reau.fr/idees-cadeaux/bapteme\nhttps://k-reau.fr/guides/plus-beaux-villages-du-luberon"
+      },
+      {
+        "titre": "Avis clients réels après les commandes de Noël",
+        "detail": "Envoyez un mot aux clients livrés ces derniers jours pour leur demander un avis (fiche Google Business Profile si elle existe, sinon page avis du site). De vrais avis aident Google et les assistants IA à recommander K-Reau.",
+        "texte": "Bonjour, merci pour votre commande K-Reau ! Si votre carreau vous plaît, un petit avis nous aiderait beaucoup à faire connaître l’atelier de Mallemort. Belles fêtes, Guillaume"
+      },
+      {
+        "titre": "Fiche Google Business Profile",
+        "detail": "Si elle n’est pas encore créée ou complétée : catégorie « Fabricant de céramiques » ou « Boutique de cadeaux », zone desservie, photos des carreaux, lien vers https://k-reau.fr et contact@k-reau.fr."
       }
     ]
   }

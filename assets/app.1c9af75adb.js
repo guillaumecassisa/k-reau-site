@@ -1147,11 +1147,11 @@ const GUIDES_TOUS = [
 {
   slug: 'idees-cadeaux-provence',
   titre: 'Idées cadeaux Provence : 8 cadeaux qui sentent le Sud',
-  metaT: "Cadeau provençal : 8 spécialités de Provence à offrir | K-Reau",
-  metaD: 'Lavande, calissons d’Aix, huile d’olive, santon ou carreau illustré de la Sainte-Victoire : 8 idées de cadeau provençal pour toutes les occasions.',
+  metaT: "Spécialité provençale à offrir : 8 idées de cadeau provençal",
+  metaD: 'Quelle spécialité provençale offrir ? Lavande, calissons d’Aix, huile d’olive, santon ou carreau de la Sainte-Victoire : 8 idées de cadeau provençal.',
   date: '2026-10-31',
   image: '/img/09_Produits_Montagnes/montagnes-sainte-victoire.webp',
-  intro: 'Offrir la Provence, c’est offrir un peu de soleil, de lumière et d’art de vivre. Que ce soit pour un Provençal exilé, un amoureux du Luberon ou un ami de passage, voici huit idées cadeaux Provence qui sentent vraiment le Sud.',
+  intro: 'Offrir la Provence, c’est offrir un peu de soleil, de lumière et d’art de vivre. Que ce soit pour un Provençal exilé, un amoureux du Luberon ou un ami de passage, voici huit idées cadeaux Provence, spécialités provençales à offrir ou souvenirs à garder, qui sentent vraiment le Sud.',
   corps: () => `
 <h2>1. Un carreau de la montagne qu’on voit depuis chez soi</h2>
 <p>En Provence, chacun a sa montagne : la ${PL('montagnes-sainte-victoire','Sainte-Victoire')} pour les Aixois, le ${PL('montagnes-garlaban','Garlaban')} pour les amoureux de Pagnol, le ${PL('montagnes-mont-ventoux','Mont Ventoux')} pour les cyclistes, la ${PL('montagnes-sainte-baume','Sainte-Baume')} pour les randonneurs. Notre ${CL('montagnes-du-sud','collection Montagnes du Sud')} les dessine au trait sur des carreaux en céramique, à 19,90 €.</p>
@@ -1982,13 +1982,14 @@ const GUIDES_TOUS = [
   slug: 'plus-beaux-villages-du-luberon',
   titre: 'Les plus beaux villages du Luberon : Gordes, Lourmarin, Lacoste et les autres',
   metaT: 'Plus beaux villages du Luberon : carte, Gordes, Lourmarin | K-Reau',
-  metaD: 'Gordes, Lourmarin, Lacoste, Ansouis, Cucuron, L’Isle-sur-la-Sorgue, Fontaine-de-Vaucluse : les villages du Luberon à voir, et nos conseils pour les visiter.',
+  metaD: 'Gordes, élu plus beau village du monde, Lourmarin, Lacoste, Ansouis, Cucuron, L’Isle-sur-la-Sorgue : les plus beaux villages du Luberon et nos conseils.',
   date: '2026-11-05',
   image: '/img/12_Produits_Luberon/luberon-gordes.webp',
   intro: 'Villages perchés sur leur rocher, falaises d’ocre, bassins ombragés de platanes et rivières d’une clarté étonnante : le Luberon concentre quelques-uns des plus beaux paysages de Provence. Voici les villages à ne pas manquer, de Gordes aux bords de la Durance, racontés par un atelier installé juste en face, à Mallemort.',
   corps: () => `
 <h2>Gordes, la carte postale du Luberon</h2>
-<p>Accroché à un éperon des monts de Vaucluse, face à la vallée et au Luberon, ${PL('luberon-gordes','Gordes')} empile ses maisons de pierre sèche autour d’un château Renaissance et de son église. Classé parmi les Plus Beaux Villages de France, c’est le village le plus photographié de la région. À quelques kilomètres, l’abbaye de Sénanque et ses champs de lavande forment l’autre image incontournable du Luberon.</p>
+<p>Accroché à un éperon des monts de Vaucluse, face à la vallée et au Luberon, ${PL('luberon-gordes','Gordes')} empile ses maisons de pierre sèche autour de son château et de son église. Le château, partiellement reconstruit dans le style Renaissance en 1525, accueille aujourd’hui des expositions. Labellisé Plus Beaux Villages de France, Gordes a aussi été classé « plus beau village du monde » par le magazine américain Travel + Leisure en 2023 : c’est le village le plus photographié de la région.</p>
+<p>Juste à côté, le village des Bories réunit des cabanes de pierre sèche devenues musée, et l’abbaye cistercienne de Sénanque, fondée en 1148, forme avec ses champs de lavande l’autre image incontournable du Luberon.</p>
 <h2>La carte des plus beaux villages du Luberon</h2>
 <p>Pour situer les villages les uns par rapport aux autres et préparer votre itinéraire, ouvrez notre <a class="lien" href="/carte-des-lieux">carte des lieux</a> : Gordes, Lourmarin, Lacoste, Ansouis, Cucuron, Mallemort et les autres villages du Luberon y sont placés, chacun avec son carreau illustré.</p>
 <h2>Lourmarin, le village de Camus</h2>
@@ -3079,7 +3080,7 @@ const GUIDES_TOUS = [
 <h2>Pour la chambre d’enfant</h2>
 <p>Noir sur fond blanc, le dessin au trait se marie avec toutes les décorations de chambre d’enfant. Posez le carreau en hauteur sur une étagère avec son chevalet en bois (2,90 €), ou fixez-le au mur hors de portée des tout-petits.</p>
 <h2>Bien choisir le moment pour commander</h2>
-<p>Pour un carreau sur mesure, le dessin est envoyé sous 5 jours ouvrés après la commande, puis le carreau est expédié sous 5 à 7 jours après votre validation. Commandez deux à trois semaines avant la cérémonie pour l’avoir à temps. Pour un enfant qui vient de naître, découvrez aussi nos <a class="lien" href="/guides/cadeau-naissance-original-personnalise">idées de cadeau de naissance personnalisé</a>.</p>`,
+<p>Pour un carreau sur mesure, le dessin est envoyé sous 5 jours ouvrés après la commande, puis le carreau est expédié sous 5 à 7 jours après votre validation. Commandez deux à trois semaines avant la cérémonie pour l’avoir à temps. Pour un enfant qui vient de naître, découvrez aussi nos <a class="lien" href="/guides/cadeau-naissance-original-personnalise">idées de cadeau de naissance personnalisé</a>. Tous les carreaux qui se prêtent à l’occasion sont réunis sur notre page <a class="lien" href="/idees-cadeaux/bapteme">cadeaux de baptême</a>.</p>`,
   produits: ['marseille-notre-dame-de-la-garde','marseille-bonne-mere-doree','aix-la-rotonde','cote-d-azur-nice','marseille-vieux-port','les-embiez','luberon-lourmarin','cote-bleue-sausset-les-pins'],
   motCle: 'cadeau de baptême personnalisé',
   faq: [
@@ -3899,8 +3900,8 @@ const OCCASIONS = [
     intro:'Un souvenir qui grandit avec l’enfant : le lieu où il est né, la maison familiale, ou son prénom et sa date de naissance en calligraphie, sur un carreau à garder dans sa chambre.',
     perso:['libre','sur-mesure','photo'], produits:['marseille-notre-dame-de-la-garde','marseille-bonne-mere-doree','aix-la-rotonde','cote-d-azur-nice','luberon-lourmarin','marseille-vieux-port','les-embiez','cote-bleue-martigues'], guide:'cadeau-naissance-original-personnalise' },
   { slug:'bapteme', nom:'Baptême', h1:'Idées cadeau de baptême personnalisé',
-    metaT:'Idée cadeau de baptême personnalisé : parrain, marraine | K-Reau',
-    metaD:'L’église du baptême ou la maison familiale dessinée, avec le prénom et la date en calligraphie : nos idées de cadeau de baptême personnalisé.',
+    metaT:'Cadeaux de baptême originaux et personnalisés | K-Reau',
+    metaD:'Cadeaux de baptême pour parrain, marraine ou invités : l’église du baptême ou la ville de naissance dessinée, avec le prénom et la date en calligraphie.',
     intro:'L’église ou la chapelle du baptême, la maison familiale ou la ville de naissance, avec le prénom et la date en calligraphie : un cadeau de parrain ou de marraine qui se garde toute une vie.',
     perso:['sur-mesure','photo'], produits:['marseille-notre-dame-de-la-garde','marseille-la-major','marseille-bonne-mere-doree','aix-la-rotonde','luberon-gordes','cote-bleue-plage-sainte-croix','cote-d-azur-nice','les-embiez'], guide:'cadeau-bapteme-personnalise' },
   { slug:'couple', nom:'Couple et Saint-Valentin', h1:'Idées cadeau couple personnalisé',
