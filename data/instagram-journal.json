@@ -149,5 +149,14 @@
   "theme": "story",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-5284177085132487292",
   "statut": "programmé"
+ },
+ {
+  "date": "2026-12-15T18:00",
+  "slugs": [
+   "cote-bleue-martigues-couleur"
+  ],
+  "theme": "story",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=8422009434151076916",
+  "statut": "programmé"
  }
 ]
