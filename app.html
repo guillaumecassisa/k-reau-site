@@ -1853,7 +1853,7 @@ function inviterNewsletter(){
 
 function vueHistoire(){
   setMeta('Notre histoire : carreaux illustrés de Provence | K-Reau',
-    'L’histoire de K-Reau, marque provençale née à Mallemort : des lieux de Marseille, de la Côte Bleue et de Provence dessinés au trait sur des carreaux décoratifs en céramique, avec leur nom en calligraphie.');
+    'K-Reau, marque provençale née à Mallemort : des lieux de Marseille, de la Côte Bleue et de Provence dessinés au trait sur des carreaux en céramique.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">
     ${ariane([['Accueil','/'],['Notre histoire','']])}
@@ -1910,7 +1910,7 @@ function vueFAQ(){
 }
 
 function vueContact(){
-  setMeta('Contact | K-Reau','Une question sur un carreau K-Reau, une idée de lieu ? Écrivez-nous.');
+  setMeta('Contact | K-Reau','Une question sur un carreau, une commande, un lieu à dessiner sur mesure ou un projet pro ? Écrivez à K-Reau, réponse rapide par e-mail.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Contact','']])}
     <div class="bloc-titre"><span class="eyebrow">Contact</span><h1>Écrivez-nous</h1><p class="lead">Une question sur un modèle, un lieu à nous suggérer, une demande particulière : nous vous répondons par e-mail. Pour une commande en quantité, utilisez la <a class="lien" href="/projet-specifique">demande de projet spécifique</a>.</p></div></div></div>
@@ -1937,7 +1937,7 @@ const GUIDES_TOUS = [
   slug: 'que-ramener-de-marseille',
   titre: 'Que ramener de Marseille ? 10 idées de souvenirs authentiques',
   metaT: "Que ramener de Marseille ? 10 souvenirs et cadeaux de Marseille | K-Reau",
-  metaD: 'Savon de Marseille, navettes, santons, pastis, carreau illustré du Vieux-Port… 10 idées de souvenir de Marseille et de cadeau marseillais authentiques, loin des objets touristiques.',
+  metaD: 'Savon de Marseille, navettes, santons, carreau illustré du Vieux-Port : 10 idées de souvenirs marseillais authentiques, loin des objets touristiques.',
   date: '2026-10-31',
   image: '/img/03_Produits_Marseille/marseille-vieux-port.webp',
   intro: 'Le Vieux-Port, la Bonne Mère, les calanques… Marseille laisse des souvenirs forts. Encore faut-il trouver le bon objet pour les garder, ou pour les offrir. Vous vous demandez que ramener de Marseille ? Voici dix idées qui ont vraiment le goût de la ville, loin des magnets fabriqués à l’autre bout du monde.',
@@ -1974,7 +1974,7 @@ const GUIDES_TOUS = [
   slug: 'idees-cadeaux-provence',
   titre: 'Idées cadeaux Provence : 8 cadeaux qui sentent le Sud',
   metaT: "Cadeau provençal : 8 spécialités de Provence à offrir | K-Reau",
-  metaD: 'Quelle spécialité provençale offrir ? Lavande, calissons d’Aix, huile d’olive de moulin, santon ou carreau illustré de la Sainte-Victoire : 8 idées de cadeau provençal pour Noël, un anniversaire ou une crémaillère.',
+  metaD: 'Lavande, calissons d’Aix, huile d’olive, santon ou carreau illustré de la Sainte-Victoire : 8 idées de cadeau provençal pour toutes les occasions.',
   date: '2026-10-31',
   image: '/img/09_Produits_Montagnes/montagnes-sainte-victoire.webp',
   intro: 'Offrir la Provence, c’est offrir un peu de soleil, de lumière et d’art de vivre. Que ce soit pour un Provençal exilé, un amoureux du Luberon ou un ami de passage, voici huit idées cadeaux Provence qui sentent vraiment le Sud.',
@@ -2043,7 +2043,7 @@ const GUIDES_TOUS = [
   slug: 'idee-cadeau-cremaillere-originale',
   titre: 'Idée cadeau crémaillère originale : offrir un lieu qui compte',
   metaT: "Idée cadeau crémaillère originale et personnalisée | K-Reau",
-  metaD: 'Un cadeau de crémaillère qui a du sens : le quartier, la ville ou la maison des nouveaux propriétaires dessiné sur un carreau en céramique. Idées et conseils pour bien choisir.',
+  metaD: 'Un cadeau de crémaillère qui a du sens : le quartier ou la maison des nouveaux propriétaires dessiné sur un carreau en céramique.',
   date: '2026-10-31',
   image: '/img/sur-mesure/photo-vers-carreau.webp',
   intro: 'Une plante, une bouteille, des bougies… Les cadeaux de crémaillère se ressemblent souvent. Pour une idée cadeau crémaillère originale, offrez quelque chose qui parle du nouveau lieu de vie de vos amis : leur quartier, leur ville, ou même leur maison.',
@@ -2074,7 +2074,7 @@ const GUIDES_TOUS = [
   slug: 'chateaux-de-la-loire-incontournables',
   titre: 'Châteaux de la Loire : les incontournables à visiter (et à garder en souvenir)',
   metaT: "Châteaux de la Loire à visiter : les incontournables | K-Reau",
-  metaD: 'Chambord, Chenonceau, Amboise, Blois, Azay-le-Rideau, Villandry, Ussé, Saumur… Les châteaux de la Loire incontournables et une idée de souvenir pour les amoureux du patrimoine.',
+  metaD: 'Chambord, Chenonceau, Amboise, Blois, Villandry, Saumur… Les châteaux de la Loire incontournables et une idée de souvenir pour les amateurs.',
   date: '2026-10-31',
   image: '/img/10_Produits_Chateaux/chateaux-chambord.webp',
   intro: 'Le Val de Loire, inscrit au patrimoine mondial de l’UNESCO, rassemble certains des plus beaux châteaux de France. Voici les châteaux de la Loire à visiter absolument, pour préparer un séjour ou se souvenir d’un voyage.',
@@ -2107,7 +2107,7 @@ const GUIDES_TOUS = [
   slug: 'idee-cadeau-noel-original-provence',
   titre: 'Idée cadeau de Noël original : 10 cadeaux provençaux à glisser sous le sapin',
   metaT: "Idée cadeau de Noël original : 10 cadeaux provençaux | K-Reau",
-  metaD: 'Santons, treize desserts, carreau illustré de Marseille ou de la Sainte-Victoire, cadeau personnalisé… 10 idées de cadeaux de Noël originaux qui sentent la Provence.',
+  metaD: 'Santons, treize desserts, carreau illustré de Marseille ou de la Sainte-Victoire : 10 idées de cadeaux de Noël originaux qui sentent la Provence.',
   date: '2026-10-31',
   image: '/img/02_Accueil_et_Lifestyle/quatre-collections.webp',
   intro: 'Chaque année, la même question revient : que glisser sous le sapin qui fasse vraiment plaisir ? En Provence, Noël a ses traditions, ses saveurs et ses lieux. Voici dix idées de cadeau de Noël original, à la fois provençales et durables, pour sortir des sentiers battus.',
@@ -2173,7 +2173,7 @@ const GUIDES_TOUS = [
   slug: 'calanques-de-marseille-sormiou-morgiou',
   titre: 'Calanques de Marseille : Sormiou, Morgiou et les plus belles criques',
   metaT: "Calanque de Sormiou et Morgiou : accès et conseils | K-Reau",
-  metaD: 'Calanque de Sormiou, la plus grande de Marseille, Morgiou et son port, Sugiton, En-Vau : comment y accéder en saison, à pied ou en voiture, et nos conseils pour visiter les calanques de Marseille.',
+  metaD: 'Sormiou, Morgiou, Sugiton, En-Vau : comment accéder aux calanques de Marseille en saison, à pied ou en voiture, et nos conseils de visite.',
   date: '2026-10-31',
   image: '/img/03_Produits_Marseille/marseille-calanque-sormiou.webp',
   intro: 'Falaises de calcaire blanc, eau turquoise, pins accrochés à la roche : les calanques sont le trésor naturel de Marseille. Entre la ville et Cassis, elles forment un paysage unique en Europe. Voici les plus belles calanques de Marseille, et quelques conseils pour les découvrir.',
@@ -2200,7 +2200,7 @@ const GUIDES_TOUS = [
   slug: 'montagnes-de-provence-randonnees',
   titre: 'Montagnes de Provence : Sainte-Victoire, Garlaban, Ventoux et autres sommets mythiques',
   metaT: "Montagnes de Provence : Sainte-Victoire, Garlaban, Ventoux | K-Reau",
-  metaD: 'Sainte-Victoire, Garlaban, Sainte-Baume, Mont Ventoux, Mont Faron, Rocher de Roquebrune : les montagnes emblématiques de Provence, leur histoire et leurs randonnées.',
+  metaD: 'Sainte-Victoire, Garlaban, Sainte-Baume, Ventoux, Mont Faron : les montagnes emblématiques de Provence, leur histoire et leurs randonnées.',
   date: '2026-10-31',
   image: '/img/09_Produits_Montagnes/montagnes-sainte-victoire.webp',
   intro: 'En Provence, chaque ville a sa montagne, et chaque habitant la regarde un peu comme une vieille amie. Des crêtes calcaires de la Sainte-Victoire au sommet pelé du Ventoux, voici les montagnes de Provence qui façonnent ses paysages et son identité.',
@@ -2262,7 +2262,7 @@ const GUIDES_TOUS = [
   slug: 'deco-bord-de-mer',
   titre: 'Déco bord de mer : 8 idées pour une maison à l’esprit méditerranéen',
   metaT: "Déco bord de mer : 8 idées pour un intérieur méditerranéen | K-Reau",
-  metaD: 'Matières naturelles, blanc et bleu, céramique, souvenirs de ports et de calanques… Nos idées pour créer une décoration bord de mer élégante, même loin de la côte.',
+  metaD: 'Matières naturelles, blanc et bleu, céramique, souvenirs de ports et de calanques : nos idées pour une déco bord de mer élégante, même loin de la côte.',
   date: '2026-10-31',
   image: '/img/04_Produits_Cote_Bleue/cote-bleue-sausset-les-pins.webp',
   intro: 'La déco bord de mer ne se résume pas aux ancres et aux filets de pêche. Version méditerranéenne, elle mise sur la lumière, les matières naturelles et quelques objets qui racontent la côte. Voici huit idées pour créer cette ambiance chez vous, que vous viviez face à la mer ou à des centaines de kilomètres.',
@@ -2293,7 +2293,7 @@ const GUIDES_TOUS = [
   slug: 'decorer-etagere-mur-de-cadres',
   titre: 'Comment décorer une étagère ou créer un mur de cadres avec des carreaux décoratifs',
   metaT: "Décorer une étagère ou un mur de cadres : nos conseils | K-Reau",
-  metaD: 'Nos conseils de déco pour composer une étagère harmonieuse ou un mur galerie avec des carreaux décoratifs en céramique : règles de composition, hauteurs, fixations et idées.',
+  metaD: 'Composer une étagère harmonieuse ou un mur galerie avec des carreaux décoratifs : règles de composition, hauteurs, fixations et idées.',
   date: '2026-10-31',
   image: '/img/mises-en-scene/etagere-mise-en-scene.webp',
   intro: 'Une étagère bien composée ou un mur de cadres réussi peuvent transformer une pièce. Les carreaux décoratifs, par leur format carré et leur matière, se prêtent particulièrement bien à l’exercice. Voici nos conseils pour décorer une étagère ou composer un mur de cadres avec des carreaux décoratifs.',
@@ -2322,7 +2322,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-personnalise-maison-de-famille',
   titre: 'Cadeau personnalisé : faire dessiner sa maison de famille sur un carreau',
   metaT: "Cadeau personnalisé : votre maison dessinée sur un carreau | K-Reau",
-  metaD: 'Maison de famille, mas, bastide, maison d’enfance : offrez un cadeau personnalisé unique en faisant dessiner un lieu cher sur un carreau en céramique. Mode d’emploi et conseils photo.',
+  metaD: 'Mas, bastide ou maison d’enfance dessinée sur un carreau en céramique : un cadeau personnalisé unique. Mode d’emploi et conseils photo.',
   date: '2026-10-31',
   image: '/img/sur-mesure/photo-vers-carreau.webp',
   intro: 'Il y a des maisons qui comptent plus que les autres : celle des grands-parents, le mas des vacances, la première maison achetée à deux. Les faire dessiner sur un carreau en céramique, c’est offrir un cadeau personnalisé chargé d’émotion. Voici comment ça marche.',
@@ -2351,7 +2351,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-invites-mariage-provence',
   titre: 'Cadeau d’invités pour un mariage en Provence : des idées originales',
   metaT: "Cadeau invités mariage en Provence : idées originales | K-Reau",
-  metaD: 'Le lieu de la cérémonie dessiné sur un carreau, des souvenirs provençaux, un plan de table illustré : nos idées de cadeaux d’invités originaux pour un mariage en Provence.',
+  metaD: 'Le lieu de la cérémonie dessiné sur un carreau, des souvenirs provençaux : nos idées de cadeaux d’invités originaux pour un mariage en Provence.',
   date: '2026-10-31',
   image: '/img/09_Produits_Montagnes/montagnes-sainte-baume.webp',
   intro: 'Bastide au milieu des vignes, mas dans les Alpilles, domaine face à la Sainte-Victoire ou plage de la Côte Bleue : la Provence est une destination de mariage rêvée. Voici nos idées de cadeau d’invités de mariage qui prolongent la magie du lieu.',
@@ -2382,7 +2382,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-depart-retraite-original',
   titre: 'Cadeau de départ à la retraite original : offrir un lieu à vivre',
   metaT: "Cadeau départ à la retraite original et personnalisé | K-Reau",
-  metaD: 'Un collègue part à la retraite ? Offrez-lui le lieu de ses projets : sa ville, sa maison, sa montagne ou sa plage dessinée sur un carreau. Idées et conseils pour un cadeau collectif.',
+  metaD: 'Un collègue part à la retraite ? Offrez-lui sa ville, sa maison ou sa plage dessinée sur un carreau. Idées et conseils pour un cadeau collectif.',
   date: '2026-10-31',
   image: '/img/04_Produits_Cote_Bleue/cote-bleue-carry-le-rouet.webp',
   intro: 'Un départ à la retraite marque la fin d’une vie professionnelle et le début de nouveaux projets. Le cadeau idéal accompagne cette transition : il rappelle les bons moments passés ensemble et ouvre sur ce qui vient. Pour un cadeau de départ à la retraite original, et si vous offriez un lieu ?',
@@ -2413,7 +2413,7 @@ const GUIDES_TOUS = [
   slug: 'idee-cadeau-entreprise-original',
   titre: 'Idée cadeau d’entreprise original : offrir un objet qui a du sens',
   metaT: 'Idée cadeau d’entreprise original et personnalisé | K-Reau',
-  metaD: 'Cadeaux clients, salariés ou partenaires : nos idées de cadeau d’entreprise original, local et durable. Carreaux illustrés de votre ville ou de votre siège, coffrets et conseils.',
+  metaD: 'Cadeaux clients, salariés ou partenaires : idées de cadeau d’entreprise original, local et durable, avec carreaux illustrés de votre ville.',
   date: '2026-10-31',
   image: '/img/coffret/coffret-trio.webp',
   motCle: 'idée cadeau entreprise original',
@@ -2450,7 +2450,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-client-fin-annee',
   titre: 'Cadeau client de fin d’année : idées originales et règles à connaître',
   metaT: 'Cadeau client de fin d’année : idées et règles fiscales | K-Reau',
-  metaD: 'Quel cadeau offrir à ses clients pour la fin d’année ? Idées originales, budget, délais et règles fiscales des cadeaux d’affaires (TVA, frais généraux) pour 2026.',
+  metaD: 'Quel cadeau offrir à ses clients en fin d’année ? Idées originales, budget, délais et règles fiscales des cadeaux d’affaires (TVA, frais généraux).',
   date: '2026-10-31',
   image: '/img/02_Accueil_et_Lifestyle/quatre-collections.webp',
   motCle: 'cadeau client fin d’année',
@@ -2489,7 +2489,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-comite-entreprise-cse',
   titre: 'Cadeaux CSE : idées originales et règles URSSAF pour le comité d’entreprise',
   metaT: 'Cadeau CSE et comité d’entreprise : idées et règles URSSAF 2026 | K-Reau',
-  metaD: 'Quels cadeaux le CSE peut-il offrir aux salariés sans cotisations ? Seuil URSSAF 2026 de 200 €, événements concernés, idées de cadeaux originaux et locaux pour le comité d’entreprise.',
+  metaD: 'Cadeaux du CSE sans cotisations : seuil URSSAF 2026 de 200 €, événements concernés et idées de cadeaux originaux et locaux pour les salariés.',
   date: '2026-10-31',
   image: '/img/coffret/coffret-trio.webp',
   motCle: 'cadeau CSE',
@@ -2526,7 +2526,7 @@ const GUIDES_TOUS = [
   slug: 'coffret-cadeau-original',
   titre: 'Coffret cadeau original : composer un coffret qui raconte une histoire',
   metaT: 'Coffret cadeau original et personnalisé à composer | K-Reau',
-  metaD: 'Comment composer un coffret cadeau original ? Nos idées de thèmes (Marseille, Provence, bord de mer, châteaux), conseils de présentation et coffret de 3 carreaux à 54,90 €.',
+  metaD: 'Composer un coffret cadeau original : idées de thèmes (Marseille, Provence, bord de mer), conseils de présentation et coffret de 3 carreaux.',
   date: '2026-10-31',
   image: '/img/coffret/coffret-trio.webp',
   motCle: 'coffret cadeau original',
@@ -2566,7 +2566,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-salaries-noel',
   titre: 'Cadeau de Noël pour les salariés : idées originales et conseils',
   metaT: 'Cadeau de Noël salariés : idées originales et conseils | K-Reau',
-  metaD: 'Quel cadeau de Noël offrir à ses salariés ? Idées originales et personnalisées, budget, règles URSSAF 2026 et conseils pour organiser des cadeaux d’équipe réussis.',
+  metaD: 'Quel cadeau de Noël offrir à ses salariés ? Idées originales et personnalisées, budget, règles URSSAF 2026 et conseils d’organisation.',
   date: '2026-10-31',
   image: '/img/02_Accueil_et_Lifestyle/quatre-collections.webp',
   motCle: 'cadeau de Noël salariés',
@@ -2644,7 +2644,7 @@ const GUIDES_TOUS = [
   slug: 'idee-cadeau-moins-de-30-euros',
   titre: 'Idée cadeau à moins de 30 euros : 12 cadeaux originaux qui font plaisir',
   metaT: 'Idée cadeau à moins de 30 € : 12 cadeaux originaux | K-Reau',
-  metaD: 'Petit budget, grand effet : 12 idées de cadeaux originaux à moins de 30 € pour un anniversaire, un Secret Santa, un collègue ou un remerciement. Objets déco, souvenirs et cadeaux personnalisés.',
+  metaD: '12 idées de cadeaux originaux à moins de 30 € pour un anniversaire, un Secret Santa, un collègue ou un remerciement : déco, souvenirs, personnalisé.',
   date: '2026-10-31',
   image: '/img/03_Produits_Marseille/marseille-le-panier.webp',
   motCle: 'idée cadeau moins de 30 euros',
@@ -2687,7 +2687,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-remerciement-original',
   titre: 'Cadeau de remerciement original : dire merci avec un objet qui dure',
   metaT: 'Cadeau de remerciement original : idées pour dire merci | K-Reau',
-  metaD: 'Remercier un hôte, une maîtresse, un collègue, un médecin ou un voisin : nos idées de cadeau de remerciement original, personnel et durable, avec des conseils pour le mot qui l’accompagne.',
+  metaD: 'Remercier un hôte, une maîtresse, un collègue ou un voisin : idées de cadeau de remerciement original et durable, et conseils pour le petit mot.',
   date: '2026-10-31',
   image: '/img/09_Produits_Montagnes/montagnes-sainte-baume.webp',
   motCle: 'cadeau de remerciement original',
@@ -2726,7 +2726,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-anniversaire-original-personnalise',
   titre: 'Cadeau d’anniversaire original et personnalisé : offrir un souvenir',
   metaT: 'Cadeau d’anniversaire original et personnalisé | K-Reau',
-  metaD: 'Idées de cadeau d’anniversaire original et personnalisé pour elle, pour lui, pour ses parents ou un ami : lieu de naissance, lieu de rencontre, maison de famille dessinée sur un carreau.',
+  metaD: 'Idées de cadeau d’anniversaire original et personnalisé : lieu de naissance, lieu de rencontre ou maison de famille dessinés sur un carreau.',
   date: '2026-10-31',
   image: '/img/sur-mesure/photo-vers-carreau.webp',
   motCle: 'cadeau anniversaire original',
@@ -2768,7 +2768,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-bienvenue-nouveaux-collaborateurs',
   titre: 'Cadeau de bienvenue pour les nouveaux collaborateurs : réussir l’accueil',
   metaT: 'Cadeau de bienvenue nouveaux collaborateurs : idées d’onboarding | K-Reau',
-  metaD: 'Welcome pack, cadeau de bienvenue, kit d’arrivée : nos idées pour accueillir un nouveau collaborateur avec un cadeau original, local et durable dès son premier jour.',
+  metaD: 'Welcome pack, kit d’arrivée : nos idées pour accueillir un nouveau collaborateur avec un cadeau original, local et durable dès son premier jour.',
   date: '2026-10-31',
   image: '/img/03_Produits_Marseille/marseille-tour-cma-cgm.webp',
   motCle: 'cadeau de bienvenue nouveau collaborateur',
@@ -2845,7 +2845,7 @@ const GUIDES_TOUS = [
   slug: 'que-voir-a-aix-en-provence',
   titre: 'Que voir à Aix-en-Provence : la Rotonde, le cours Mirabeau et la Sainte-Victoire',
   metaT: 'Cours Mirabeau, Rotonde : que voir à Aix-en-Provence | K-Reau',
-  metaD: 'Le cours Mirabeau et ses platanes, la fontaine de la Rotonde (1860), la fontaine Moussue, le vieil Aix, l’atelier de Cézanne et la Sainte-Victoire : que voir à Aix-en-Provence.',
+  metaD: 'Cours Mirabeau, fontaine de la Rotonde, fontaine Moussue, vieil Aix, atelier de Cézanne et Sainte-Victoire : que voir à Aix-en-Provence.',
   date: '2026-11-05',
   image: '/img/13_Produits_Aix/aix-la-rotonde.webp',
   intro: 'Ville d’eau, de fontaines et de lumière, Aix-en-Provence se découvre à pied, des platanes du cours Mirabeau aux places du vieil Aix. Voici ce qu’il ne faut pas manquer, de la fontaine de la Rotonde à la montagne Sainte-Victoire que Cézanne a tant peinte.',
@@ -2907,7 +2907,7 @@ const GUIDES_TOUS = [
   slug: 'quoi-offrir-pour-noel',
   titre: 'Quoi offrir pour Noël ? La méthode pour trouver le bon cadeau',
   metaT: 'Quoi offrir pour Noël ? Idées et méthode pour bien choisir | K-Reau',
-  metaD: 'Vous ne savez pas quoi offrir pour Noël ? Notre méthode en 5 questions et des idées de cadeaux par personne et par budget, du souvenir illustré au cadeau sur mesure.',
+  metaD: 'Vous ne savez pas quoi offrir pour Noël ? Notre méthode en 5 questions et des idées de cadeaux par personne et par budget.',
   date: '2026-11-09',
   image: '/img/coffret/coffret-trio.webp',
   intro: 'Chaque année, la liste s’allonge et l’inspiration s’épuise. Plutôt qu’une énième liste d’objets, voici une méthode simple pour savoir quoi offrir pour Noël, puis des idées concrètes classées par personne et par budget.',
@@ -2944,7 +2944,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-noel-parents-grands-parents',
   titre: 'Cadeau de Noël pour ses parents ou ses grands-parents : des idées qui touchent',
   metaT: 'Cadeau de Noël parents et grands-parents : idées qui touchent | K-Reau',
-  metaD: 'Maison de famille dessinée, dessin des petits-enfants sur céramique, village d’enfance, souvenir de voyage : nos idées de cadeaux de Noël pour ses parents et grands-parents.',
+  metaD: 'Maison de famille dessinée, village d’enfance, dessin des petits-enfants sur céramique : nos idées de cadeaux de Noël pour parents et grands-parents.',
   date: '2026-11-09',
   image: '/img/sur-mesure/dessin-enfant-vers-carreau.webp',
   intro: '« Je n’ai besoin de rien. » C’est la réponse que donnent la plupart des parents et des grands-parents quand on leur demande ce qui leur ferait plaisir pour Noël. Ils ont raison : ce qui les touche, ce n’est pas un objet de plus, c’est un objet qui parle de la famille. Voici nos idées.',
@@ -2979,7 +2979,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-noel-derniere-minute',
   titre: 'Cadeau de Noël de dernière minute : nos solutions sans stress',
   metaT: 'Cadeau de Noël de dernière minute : idées et solutions | K-Reau',
-  metaD: 'Plus que quelques jours avant le réveillon ? Carte cadeau envoyée immédiatement, carreau livré à temps, cadeau à imprimer : nos solutions pour un cadeau de Noël de dernière minute réussi.',
+  metaD: 'Noël approche ? Carte cadeau envoyée immédiatement, carreau livré à temps, cadeau à imprimer : nos solutions pour un cadeau de dernière minute.',
   date: '2026-11-09',
   image: '/img/en-main/marseille-vieux-port-en-main.webp',
   intro: 'Le 20 décembre approche et il manque encore un cadeau, voire plusieurs ? Pas de panique. Un cadeau de dernière minute peut être aussi réussi qu’un cadeau préparé des semaines à l’avance, à condition de choisir la bonne solution selon le temps qu’il vous reste.',
@@ -3011,7 +3011,7 @@ const GUIDES_TOUS = [
   slug: 'idee-cadeau-noel-homme-femme',
   titre: 'Idée cadeau de Noël pour lui ou pour elle : offrir un lieu qui compte',
   metaT: 'Idée cadeau de Noël homme ou femme : des idées originales | K-Reau',
-  metaD: 'Pour votre conjoint, votre père, votre sœur ou un ami : des idées de cadeaux de Noël originaux pour homme et pour femme, selon ses passions et les lieux qu’il ou elle aime.',
+  metaD: 'Pour votre conjoint, votre père, votre sœur ou un ami : des idées de cadeaux de Noël originaux pour homme et femme, selon les lieux qu’ils aiment.',
   date: '2026-11-09',
   image: '/img/09_Produits_Montagnes/montagnes-mont-ventoux.webp',
   intro: 'Les rayons « idées cadeaux pour homme » et « pour femme » se ressemblent tous : barbecue d’un côté, bougie parfumée de l’autre. Et si l’on partait plutôt de la personne, de ses passions et des lieux qu’elle aime ? Voici des idées de cadeaux de Noël pour lui ou pour elle, à adapter selon le profil.',
@@ -3044,7 +3044,7 @@ const GUIDES_TOUS = [
   slug: 'idee-cadeau-secret-santa-noel',
   titre: 'Idée cadeau Secret Santa : 10 cadeaux à moins de 20 € qui font plaisir',
   metaT: 'Idée cadeau Secret Santa à moins de 20 € : 10 idées | K-Reau',
-  metaD: 'Père Noël secret au bureau, en famille ou entre amis ? 10 idées de cadeaux Secret Santa à moins de 20 €, originales et utiles, et nos conseils pour bien organiser le tirage.',
+  metaD: '10 idées de cadeaux Secret Santa à moins de 20 €, originales et utiles, au bureau, en famille ou entre amis, et nos conseils pour le tirage.',
   date: '2026-11-09',
   image: '/img/03_Produits_Marseille/marseille-canebiere.webp',
   intro: 'Le Secret Santa, ou Père Noël secret, est devenu un rendez-vous de fin d’année au bureau, en famille ou entre amis : chacun tire un nom au sort et offre un cadeau à petit budget. Tout l’enjeu est là : faire plaisir avec 15 ou 20 €, parfois à quelqu’un qu’on connaît peu. Voici dix idées qui fonctionnent.',
@@ -3085,7 +3085,7 @@ const GUIDES_TOUS = [
   slug: 'que-voir-a-saint-tropez',
   titre: 'Que voir à Saint-Tropez : le port, la place des Lices et la citadelle',
   metaT: 'Que voir à Saint-Tropez : port, place des Lices, citadelle | K-Reau',
-  metaD: 'Le port et ses terrasses, la place des Lices et son marché, la citadelle, le musée de l’Annonciade et la tarte tropézienne : les incontournables de Saint-Tropez.',
+  metaD: 'Le port, la place des Lices et son marché, la citadelle, le musée de l’Annonciade et la tarte tropézienne : les incontournables de Saint-Tropez.',
   date: '2026-11-10',
   image: '/img/14_Produits_Cote_Azur/cote-d-azur-saint-tropez-port.webp',
   intro: 'Ancien village de pêcheurs devenu l’un des ports les plus célèbres de Méditerranée, Saint-Tropez se découvre à pied, du quai aux ruelles de la Ponche. Voici ce qu’il ne faut pas manquer, de préférence tôt le matin ou hors saison, quand le village retrouve son calme.',
@@ -3116,7 +3116,7 @@ const GUIDES_TOUS = [
   slug: 'port-grimaud-venise-provencale',
   titre: 'Port Grimaud, la Venise provençale : visiter la cité lacustre',
   metaT: 'Que faire à Port Grimaud ? Visiter la Venise provençale | K-Reau',
-  metaD: 'Que faire à Port Grimaud : balade le long des canaux et des petits ponts, coche d’eau, maisons colorées… Comment visiter la cité lacustre du golfe de Saint-Tropez imaginée par François Spoerry.',
+  metaD: 'Canaux, petits ponts, coche d’eau et maisons colorées : que faire à Port Grimaud, la cité lacustre du golfe de Saint-Tropez.',
   date: '2026-11-10',
   image: '/img/14_Produits_Cote_Azur/cote-d-azur-port-grimaud.webp',
   intro: 'Au fond du golfe de Saint-Tropez, Port Grimaud ne ressemble à aucun autre port : ici, chaque maison a son bateau amarré devant la porte, et l’on passe d’un quartier à l’autre par les canaux. Voici comment découvrir la Venise provençale, à pied ou au fil de l’eau.',
@@ -3239,7 +3239,7 @@ const GUIDES_TOUS = [
   slug: 'credence-cuisine-personnalisee-carreaux-voyage',
   titre: 'Une crédence de cuisine personnalisée avec les carreaux de ses voyages',
   metaT: "Crédence de cuisine personnalisée : vos voyages sur carreaux | K-Reau",
-  metaD: 'Laponie, Tanzanie, Mexique, Argentine, Maldives : l’histoire d’un client qui a fait de sa crédence de cuisine le carnet de ses voyages, avec des carreaux dessinés sur mesure. Idées et conseils.',
+  metaD: 'Laponie, Tanzanie, Mexique, Maldives : l’histoire d’une crédence de cuisine devenue carnet de voyages, en carreaux dessinés sur mesure.',
   date: '2026-11-13',
   image: '/img/sur-mesure/projets/tanzanie-2023.webp',
   intro: 'Certains rapportent des magnets, d’autres des photos qui dorment dans un téléphone. Un de nos clients a eu une autre idée : faire de sa crédence de cuisine le carnet de ses voyages. Voici l’histoire de ce projet sur mesure, et comment en faire autant chez vous.',
@@ -3278,7 +3278,7 @@ const GUIDES_TOUS = [
   slug: 'black-friday-cadeaux-de-noel',
   titre: 'Black Friday : prendre de l’avance sur ses cadeaux de Noël',
   metaT: 'Black Friday : faire ses cadeaux de Noël en avance et moins cher | K-Reau',
-  metaD: 'Profitez du Black Friday pour boucler vos cadeaux de Noël sans stress : liste, budget, idées de cadeaux personnels et -25 % sur nos carreaux et coffrets jusqu’au 27 novembre.',
+  metaD: 'Profiter du Black Friday pour boucler ses cadeaux de Noël sans stress : liste, budget et idées de cadeaux personnels qui font vraiment plaisir.',
   date: '2026-11-17',
   image: '/img/02_Accueil_et_Lifestyle/quatre-collections.webp',
   intro: 'Le Black Friday tombe à un mois de Noël. C’est le bon moment pour faire la plus grande partie de ses cadeaux : les prix baissent, les délais de livraison sont encore larges et l’on évite la course des derniers jours. À condition d’arriver avec une liste plutôt que de se laisser porter par les promotions.',
@@ -3310,7 +3310,7 @@ const GUIDES_TOUS = [
   slug: 'black-friday-acheter-moins-mais-mieux',
   titre: 'Black Friday : acheter moins, mais mieux',
   metaT: 'Black Friday responsable : acheter moins mais mieux | K-Reau',
-  metaD: 'Comment profiter du Black Friday sans céder aux achats impulsifs : nos conseils pour acheter utile, local et durable, et choisir des objets qu’on garde longtemps.',
+  metaD: 'Profiter du Black Friday sans achats impulsifs : nos conseils pour acheter utile, local et durable, et choisir des objets qu’on garde longtemps.',
   date: '2026-11-17',
   image: '/img/02_Accueil_et_Lifestyle/sur-mesure-dessin-en-cours.webp',
   intro: 'Le Black Friday a mauvaise réputation : achats impulsifs, colis renvoyés, objets oubliés au fond d’un placard. Pourtant, il peut aussi servir à acheter ce dont on a vraiment envie, à un meilleur prix. Tout dépend de la manière dont on l’aborde. Voici nos conseils pour un Black Friday plus réfléchi.',
@@ -3374,7 +3374,7 @@ const GUIDES_TOUS = [
   slug: 'cadeau-personnalise-sud-de-la-france',
   titre: 'Idée cadeau personnalisé sur le Sud : offrir un lieu de Provence ou de la Côte d’Azur',
   metaT: "Cadeau personnalisé Sud, souvenir de Provence | K-Reau",
-  metaD: 'Cadeau personnalisé sur le Sud de la France : le lieu qu’on aime (Marseille, Provence, Côte d’Azur, Luberon) dessiné à la main sur un carreau en céramique 15 × 15 cm, dès 19,90 €, ou votre propre lieu en sur mesure à 34,90 €.',
+  metaD: 'Marseille, Provence, Côte d’Azur, Luberon dessinés à la main sur céramique dès 15,90 €, ou votre propre lieu en sur mesure : le cadeau du Sud.',
   date: '2026-11-24',
   image: '/img/sur-mesure/photo-vers-carreau.webp',
   intro: 'Vous cherchez une idée de cadeau personnalisé autour du Sud de la France, pour un Marseillais, un amoureux de la Provence ou quelqu’un qui a laissé son cœur sur la Côte d’Azur ? La réponse la plus personnelle tient en une phrase : offrir le lieu qui compte pour lui, dessiné à la main. Voici comment choisir, avec nos idées par personne et par région.',
@@ -3412,7 +3412,7 @@ const GUIDES_TOUS = [
   date: '2026-11-25',
   titre: 'Que ramener de Provence ? 12 souvenirs authentiques à rapporter',
   metaT: "Que ramener de Provence ? 12 souvenirs authentiques | K-Reau",
-  metaD: 'Calissons, huile d’olive, lavande, santons, savon, céramique illustrée d’un village du Luberon… Notre sélection de souvenirs authentiques à rapporter de Provence, loin des objets importés.',
+  metaD: 'Calissons, huile d’olive, lavande, santons, céramique illustrée d’un village du Luberon : les souvenirs authentiques à rapporter de Provence.',
   image: '/img/etagere/luberon-gordes-etagere.webp',
   intro: 'Après des vacances en Provence, on aimerait rapporter un peu du Sud dans ses bagages. Encore faut-il éviter les souvenirs fabriqués à l’autre bout du monde. Voici douze idées authentiques, gourmandes, parfumées ou décoratives, pour garder la Provence avec soi ou l’offrir.',
   corps: () => `
@@ -3455,7 +3455,7 @@ const GUIDES_TOUS = [
   date: '2026-11-26',
   titre: 'Cadeau pour quelqu’un qui quitte Marseille ou la Provence : nos idées',
   metaT: "Cadeau de départ pour quelqu’un qui quitte Marseille ou le Sud | K-Reau",
-  metaD: 'Un collègue, un ami ou un enfant quitte Marseille ou la Provence ? Nos idées de cadeau de départ pour qu’il garde un bout du Sud avec lui : lieux dessinés, coffret, album, spécialités.',
+  metaD: 'Un proche quitte Marseille ou la Provence ? Nos idées de cadeau de départ pour qu’il emporte un bout du Sud : lieux dessinés, coffret, spécialités.',
   image: '/img/en-main/marseille-vieux-port-en-main.webp',
   intro: 'Un collègue mute à Paris, une amie part vivre à l’étranger, un enfant s’installe pour ses études loin du Sud. Le cadeau de départ idéal lui rappelle ce qu’il laisse derrière lui, sans tristesse. Voici nos idées pour lui offrir un bout de Marseille ou de Provence à emporter.',
   corps: () => `
@@ -3488,7 +3488,7 @@ const GUIDES_TOUS = [
   date: '2026-11-27',
   titre: 'Cadeau pour un randonneur : idées pour les amoureux des sommets de Provence',
   metaT: "Cadeau pour randonneur : idées pour les amoureux de la montagne | K-Reau",
-  metaD: 'Sainte-Victoire, Ventoux, Sainte-Baume, Garlaban : nos idées de cadeau pour un randonneur ou un passionné de montagne en Provence, du sommet dessiné sur céramique à l’équipement utile.',
+  metaD: 'Sainte-Victoire, Ventoux, Sainte-Baume, Garlaban : nos idées de cadeau pour un randonneur, du sommet dessiné sur céramique à l’équipement utile.',
   image: '/img/etagere/montagnes-sainte-victoire-etagere.webp',
   intro: 'Il connaît chaque sentier de la Sainte-Victoire, a grimpé le Ventoux à vélo ou ne rate jamais une sortie dans la Sainte-Baume. Pour un randonneur, le meilleur cadeau parle de ses sommets. Voici nos idées, du souvenir à l’équipement.',
   corps: () => `
@@ -3554,7 +3554,7 @@ const GUIDES_TOUS = [
   date: '2026-11-29',
   titre: 'Cassis et La Ciotat : que voir entre calanques et Cap Canaille',
   metaT: "Que voir à Cassis et La Ciotat ? Calanques, Cap Canaille, port | K-Reau",
-  metaD: 'Le port de Cassis, les calanques de Port-Miou, Port-Pin et En-Vau, le Cap Canaille, la route des Crêtes, le vieux port de La Ciotat et l’Eden Théâtre : les incontournables entre Cassis et La Ciotat.',
+  metaD: 'Port de Cassis, calanques de Port-Miou et d’En-Vau, Cap Canaille, route des Crêtes, vieux port de La Ciotat : les incontournables du secteur.',
   image: '/img/etagere/marseille-cap-canaille-etagere.webp',
   intro: 'À l’est de Marseille, Cassis et La Ciotat se partagent l’un des plus beaux littoraux de Provence : calanques turquoise, falaises rouges et petits ports colorés. Voici les lieux à ne pas manquer.',
   corps: () => `
@@ -3622,7 +3622,7 @@ const GUIDES_TOUS = [
   date: '2026-12-01',
   titre: 'Cadeau de naissance original et personnalisé : un souvenir qui grandit avec l’enfant',
   metaT: "Cadeau naissance personnalisé : idées bébé originales | K-Reau",
-  metaD: 'La maison où il est né, sa ville, le prénom et la date en calligraphie : nos idées de cadeau de naissance original et personnalisé, qui se gardent bien au-delà des premiers mois.',
+  metaD: 'La maison où il est né, sa ville, son prénom et sa date en calligraphie : nos idées de cadeau de naissance original, qui se garde des années.',
   image: '/img/02_Accueil_et_Lifestyle/sur-mesure-dessin-en-cours.webp',
   intro: 'Les bodies deviennent trop petits en quelques semaines. Pour une naissance, beaucoup de proches cherchent un cadeau qui dure. Voici nos idées de cadeau de naissance personnalisé, pour un souvenir que l’enfant gardera en grandissant.',
   corps: () => `
@@ -3653,7 +3653,7 @@ const GUIDES_TOUS = [
   date: '2026-12-02',
   titre: 'Château d’If et îles du Frioul : visiter l’archipel face à Marseille',
   metaT: "Château d’If et îles du Frioul : que voir, comment y aller | K-Reau",
-  metaD: 'La forteresse du comte de Monte-Cristo, les îles de Ratonneau et Pomègues, l’hôpital Caroline, les criques : nos conseils pour visiter le Château d’If et l’archipel du Frioul depuis le Vieux-Port.',
+  metaD: 'La forteresse de Monte-Cristo, Ratonneau, Pomègues et leurs criques : nos conseils pour visiter le Château d’If et le Frioul depuis le Vieux-Port.',
   image: '/img/etagere/marseille-chateau-d-if-etagere.webp',
   intro: 'À quelques minutes de bateau du Vieux-Port, le Château d’If et les îles du Frioul offrent une autre vue sur Marseille. Forteresse légendaire, criques turquoise et sentiers sauvages : voici comment profiter de l’archipel.',
   corps: () => `
@@ -3717,7 +3717,7 @@ const GUIDES_TOUS = [
   date: '2026-12-04',
   titre: 'Cadeau de Saint-Valentin original : offrir le lieu de votre histoire',
   metaT: "Cadeau de Saint-Valentin original et personnalisé | K-Reau",
-  metaD: 'Le lieu de votre premier rendez-vous, de votre demande ou de vos vacances à deux, dessiné sur céramique : nos idées de cadeau de Saint-Valentin original, loin des fleurs et des chocolats.',
+  metaD: 'Le lieu de votre premier rendez-vous ou de vos vacances à deux dessiné sur céramique : un cadeau de Saint-Valentin original, loin des fleurs.',
   image: '/img/etagere/les-embiez-etagere.webp',
   intro: 'Les fleurs fanent, les chocolats disparaissent. Pour la Saint-Valentin, un cadeau qui rappelle un moment partagé touche davantage. Voici nos idées pour offrir un souvenir de votre histoire à deux.',
   corps: () => `
@@ -3748,7 +3748,7 @@ const GUIDES_TOUS = [
   date: '2026-12-07',
   titre: 'Vallon des Auffes : le petit port de pêcheurs caché sous la Corniche de Marseille',
   metaT: "Vallon des Auffes à Marseille : histoire, accès et que voir | K-Reau",
-  metaD: 'Pointus, cabanons colorés et pont à trois arches : tout savoir sur le Vallon des Auffes à Marseille, l’origine de son nom, comment y aller en bus 83 et que voir autour.',
+  metaD: 'Pointus, cabanons colorés et pont à trois arches : tout savoir sur le Vallon des Auffes à Marseille, son nom, comment y aller et que voir autour.',
   image: '/img/03_Produits_Marseille/marseille-vallon-des-auffes.webp',
   intro: 'Sur la Corniche, on passe au-dessus sans toujours le remarquer. Pourtant, quelques marches plus bas, le Vallon des Auffes ressemble à un village de pêcheurs posé en pleine ville : des barques qui se balancent, des cabanons aux façades colorées et un grand pont de pierre qui enjambe le tout. Voici ce qu’il faut savoir pour découvrir ce coin de Marseille.',
   corps: () => `
@@ -3785,7 +3785,7 @@ const GUIDES_TOUS = [
   date: '2026-12-08',
   titre: 'Le quartier du Panier à Marseille : que voir dans le plus vieux quartier de la ville',
   metaT: "Quartier du Panier à Marseille : que voir, histoire et balade | K-Reau",
-  metaD: 'Vieille Charité, place de Lenche, place des Moulins, maison Diamantée, clocher des Accoules : que voir dans le quartier du Panier, le plus vieux quartier de Marseille, et comment le visiter à pied.',
+  metaD: 'Vieille Charité, place de Lenche, maison Diamantée, clocher des Accoules : que voir dans le Panier, le plus vieux quartier de Marseille.',
   image: '/img/03_Produits_Marseille/marseille-le-panier.webp',
   intro: 'Juste au-dessus du Vieux-Port, derrière l’Hôtel de Ville, un village s’accroche à la colline : ruelles en pente, escaliers, linge aux fenêtres et façades ocre, roses ou jaunes. C’est le Panier, le plus vieux quartier de Marseille, celui où la ville est née il y a plus de 2 600 ans. Voici ce qu’il faut y voir et comment le découvrir.',
   corps: () => `
@@ -3826,7 +3826,7 @@ const GUIDES_TOUS = [
   date: '2026-12-09',
   titre: 'Cadeau mamie et grands-parents personnalisé : des idées qui touchent vraiment',
   metaT: "Cadeau mamie personnalisé : idées pour grands-parents | K-Reau",
-  metaD: 'Sa maison, son village, le dessin des petits-enfants ou une photo de famille sur un carreau en céramique : nos idées de cadeau mamie et grands-parents personnalisé, pour la fête des grands-mères, Noël ou un anniversaire.',
+  metaD: 'Sa maison, son village ou le dessin des petits-enfants sur un carreau en céramique : nos idées de cadeau mamie et grands-parents personnalisé.',
   image: '/img/sur-mesure/dessin-enfant-vers-carreau.webp',
   intro: 'Les grands-parents ont souvent « déjà tout ». Ce qui les touche, ce n’est pas un objet de plus, c’est un cadeau qui parle de la famille et des lieux qu’ils aiment. Voici nos idées de cadeau mamie et grands-parents personnalisé, à offrir pour la fête des grands-mères, à Noël ou pour un anniversaire.',
   corps: () => `
@@ -3859,7 +3859,7 @@ const GUIDES_TOUS = [
   date: '2026-12-09',
   titre: 'Cadeau famille personnalisé : un souvenir commun à garder à la maison',
   metaT: "Cadeau famille personnalisé : idées originales | K-Reau",
-  metaD: 'La maison de famille, une photo de vacances, le dessin des enfants ou les lieux qui vous rassemblent, sur un carreau en céramique : nos idées de cadeau famille personnalisé, à offrir ou à s’offrir.',
+  metaD: 'Maison de famille, photo de vacances ou dessin des enfants sur un carreau en céramique : nos idées de cadeau famille personnalisé.',
   image: '/img/sur-mesure/photo-plage-vers-carreau.webp',
   intro: 'Un cadeau pour toute une famille, ce n’est pas facile à trouver : il doit plaire aux parents comme aux enfants, et trouver sa place dans la maison. Le plus simple est de partir de ce que la famille partage déjà : un lieu, une photo, un souvenir. Voici nos idées de cadeau famille personnalisé.',
   corps: () => `
@@ -3890,7 +3890,7 @@ const GUIDES_TOUS = [
   date: '2026-12-09',
   titre: 'Cadeau de baptême personnalisé : idées pour parrain, marraine et invités',
   metaT: "Cadeau de baptême personnalisé : idées parrain, marraine | K-Reau",
-  metaD: 'L’église du baptême, la maison familiale ou la ville de naissance dessinées sur un carreau en céramique, avec le prénom et la date en calligraphie : nos idées de cadeau de baptême personnalisé.',
+  metaD: 'L’église du baptême ou la maison familiale dessinée sur un carreau en céramique, avec prénom et date : nos idées de cadeau de baptême personnalisé.',
   image: '/img/mises-en-scene/etagere-mise-en-scene.webp',
   intro: 'Le baptême est l’un des premiers grands rendez-vous de la vie d’un enfant. Parrain, marraine, grands-parents ou invités cherchent souvent un cadeau qui garde la trace de cette journée, bien au-delà des dragées. Voici nos idées de cadeau de baptême personnalisé.',
   corps: () => `
@@ -3921,7 +3921,7 @@ const GUIDES_TOUS = [
   date: '2026-12-09',
   titre: 'Cadeau couple personnalisé : offrir le lieu de votre histoire',
   metaT: "Cadeau couple personnalisé : le lieu de votre histoire | K-Reau",
-  metaD: 'Le lieu de votre rencontre, de votre demande ou de votre premier voyage, dessiné sur un carreau en céramique avec vos prénoms : nos idées de cadeau couple personnalisé, pour un anniversaire, la Saint-Valentin ou un emménagement.',
+  metaD: 'Le lieu de votre rencontre ou de votre premier voyage dessiné sur céramique avec vos prénoms : nos idées de cadeau couple personnalisé.',
   image: '/img/coffret/coffret-trio.webp',
   intro: 'Chaque couple a ses lieux : celui de la rencontre, du premier rendez-vous, de la demande en mariage ou du premier appartement. Ce sont eux qui font les cadeaux les plus personnels. Voici nos idées de cadeau couple personnalisé, à offrir à son ou sa partenaire, ou à un couple d’amis.',
   corps: () => `
@@ -3952,7 +3952,7 @@ const GUIDES_TOUS = [
   date: '2026-12-09',
   titre: 'Cadeau meilleure amie et BFF : des idées personnalisées pleines de souvenirs',
   metaT: "Cadeau meilleure amie personnalisé : idées BFF | K-Reau",
-  metaD: 'Le lieu de vos vacances, votre ville étudiante ou votre photo préférée sur un carreau en céramique, en un ou deux exemplaires : nos idées de cadeau meilleure amie et BFF personnalisé.',
+  metaD: 'Le lieu de vos vacances ou votre photo préférée sur un carreau en céramique, en un ou deux exemplaires : nos idées de cadeau meilleure amie.',
   image: '/img/02_Accueil_et_Lifestyle/hero-mediterranee-carreaux.webp',
   intro: 'Une meilleure amie, c’est des années de souvenirs : des vacances, des fous rires, des déménagements et quelques lieux devenus « les vôtres ». Le meilleur cadeau, c’est celui qui lui rappelle tout ça d’un seul coup d’œil. Voici nos idées de cadeau meilleure amie et BFF personnalisé.',
   corps: () => `
@@ -3983,7 +3983,7 @@ const GUIDES_TOUS = [
   date: '2026-12-09',
   titre: 'Plaque de maison personnalisée : votre maison dessinée sur un carreau en céramique',
   metaT: "Plaque de maison personnalisée : votre maison dessinée | K-Reau",
-  metaD: 'Votre maison dessinée au trait d’après photo, avec son nom ou celui de la famille en calligraphie, sur un carreau en céramique 15 × 15 cm : une plaque de maison personnalisée pour l’intérieur, à 34,90 €.',
+  metaD: 'Votre maison dessinée au trait d’après photo, avec son nom en calligraphie, sur un carreau en céramique : une plaque de maison personnalisée.',
   image: '/img/sur-mesure/photo-vers-carreau.webp',
   intro: 'En Provence, on aime donner un nom à sa maison : un mas, une villa, un cabanon. Une plaque de maison personnalisée permet de l’afficher avec style. Notre version : votre maison dessinée à la main sur un carreau en céramique, avec son nom en calligraphie, à poser dans l’entrée ou à offrir.',
   corps: () => `
@@ -4014,7 +4014,7 @@ const GUIDES_TOUS = [
   date: '2026-12-09',
   titre: 'Cadeau photo personnalisé : votre photo dessinée ou imprimée sur céramique',
   metaT: "Cadeau photo personnalisé : votre photo sur céramique | K-Reau",
-  metaD: 'Une photo de vacances, de famille ou de votre maison transformée en dessin au trait, en aquarelle ou imprimée telle quelle sur un carreau en céramique 15 × 15 cm : un cadeau photo personnalisé à 34,90 €.',
+  metaD: 'Votre photo transformée en dessin au trait, en aquarelle ou imprimée telle quelle sur un carreau en céramique : un cadeau photo personnalisé.',
   image: '/img/sur-mesure/photo-plage-vers-carreau.webp',
   intro: 'Les photos dorment par milliers dans nos téléphones. Les plus belles méritent mieux : un objet qu’on regarde tous les jours. Le carreau sur mesure K-Reau transforme une photo en cadeau personnalisé, dessinée à la main ou imprimée sur la céramique. Voici comment en tirer le meilleur.',
   corps: () => `
@@ -4089,7 +4089,7 @@ function vueGuide(slug){
 
 function vueProjet(){
   setMeta('Carreaux en quantité et cadeaux d’entreprise | K-Reau',
-    'Cadeaux d’entreprise, mariage, hôtel, boutique ou collectivité : parlez-nous de votre projet de carreaux décoratifs K-Reau, en quantité ou sur mesure. Réponse personnalisée par e-mail.');
+    'Cadeaux d’entreprise, mariage, hôtel, boutique ou collectivité : carreaux décoratifs K-Reau en quantité ou sur mesure. Réponse personnalisée par e-mail.');
   const opt = l => l.map(v=>`<option>${v}</option>`).join('');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Projet spécifique','']])}
@@ -4171,7 +4171,7 @@ function svgCarte(vue, fond, liste){
 }
 function vueCarte(){
   setMeta('Carte des lieux : nos carreaux de Provence sur une carte | K-Reau',
-    'Retrouvez sur une carte les lieux dessinés sur nos carreaux en céramique : Marseille, la Côte Bleue, Aix, le Luberon, les montagnes et les îles du Var. Trouvez le vôtre, à partir de 19,90 €.');
+    'Tous les lieux dessinés sur nos carreaux en céramique, sur une carte : Marseille, Côte Bleue, Aix, Luberon, montagnes, îles du Var. Dès 15,90 €.');
   const liste = PRODUITS || [];
   const nbProv = liste.filter(p => p.geo && p.collection_slug !== 'chateaux').length;
   app.innerHTML = `
@@ -4239,7 +4239,7 @@ function vueCarte(){
 
 function vueNewsletter(){
   setMeta('La newsletter K-Reau : nouveaux lieux, idées cadeaux et -10 % | K-Reau',
-    'Inscrivez-vous à la newsletter K-Reau : -10 % sur votre première commande, nos nouveaux lieux dessinés et des idées cadeaux, avec notre dernière newsletter envoyée tout de suite.');
+    'Inscrivez-vous à la newsletter K-Reau : -10 % sur votre première commande, nos nouveaux lieux dessinés et des idées cadeaux.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Newsletter','']])}
     <div class="tete-visuel"><div class="bloc-titre"><span class="eyebrow">Newsletter</span><h1>Les nouvelles de K-Reau</h1>
@@ -4259,7 +4259,7 @@ function vueNewsletter(){
 
 function vueRevendeurs(){
   setMeta('Revendeurs et offices de tourisme : carreaux K-Reau en boutique | K-Reau',
-    'Vendez les carreaux décoratifs K-Reau dans votre boutique ou office de tourisme : tarifs revendeurs dès 12 carreaux, dépôt-vente possible, catalogues PDF à télécharger.');
+    'Vendez les carreaux K-Reau dans votre boutique ou office de tourisme : tarifs revendeurs dès 12 carreaux, dépôt-vente possible, catalogues PDF.');
   const opt = l => l.map(v=>`<option>${v}</option>`).join('');
   const pdfs = [
     ['Marseille', 'K-Reau_Revendeurs_Marseille.pdf', '/img/03_Produits_Marseille/marseille-vieux-port-mini.webp', '1,2 Mo'],
@@ -4316,7 +4316,8 @@ function vueRevendeurs(){
 }
 
 function pageLegale(titre, metaT, corps){
-  setMeta(metaT, titre + ' du site K-Reau.');
+  const DESC_LEG = { 'Livraison et retours': 'Livraison en France 7,90 €, offerte dès 50 €, en Europe et au Canada ; remise en main propre possible. Expédition sous 5 à 7 jours, retours sous 14 jours.' };
+  setMeta(metaT, DESC_LEG[titre] || titre + ' du site K-Reau.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],[titre,'']])}
     <div class="bloc-titre"><span class="eyebrow">Informations</span><h1>${titre}</h1></div></div></div>
@@ -4720,67 +4721,67 @@ function fichePerso(c){
 const OCCASIONS = [
   { slug:'naissance', nom:'Naissance et bébé', h1:'Idées cadeau de naissance personnalisé',
     metaT:'Idée cadeau naissance personnalisé : carreaux pour bébé | K-Reau',
-    metaD:'Sa ville de naissance, la maison où il va grandir ou son prénom et sa date en calligraphie : nos idées de cadeau de naissance personnalisé, sur des carreaux en céramique 15 × 15 cm.',
+    metaD:'Sa ville de naissance, la maison où il va grandir ou son prénom et sa date en calligraphie : nos idées de cadeau de naissance personnalisé.',
     intro:'Un souvenir qui grandit avec l’enfant : le lieu où il est né, la maison familiale, ou son prénom et sa date de naissance en calligraphie, sur un carreau à garder dans sa chambre.',
     perso:['libre','sur-mesure','photo'], produits:['marseille-notre-dame-de-la-garde','marseille-bonne-mere-doree','aix-la-rotonde','cote-d-azur-nice','luberon-lourmarin','marseille-vieux-port','les-embiez','cote-bleue-martigues'], guide:'cadeau-naissance-original-personnalise' },
   { slug:'bapteme', nom:'Baptême', h1:'Idées cadeau de baptême personnalisé',
     metaT:'Idée cadeau de baptême personnalisé : parrain, marraine | K-Reau',
-    metaD:'L’église du baptême ou la maison familiale dessinée, avec le prénom et la date en calligraphie, ou la ville de naissance sur un carreau en céramique : nos idées de cadeau de baptême.',
+    metaD:'L’église du baptême ou la maison familiale dessinée, avec le prénom et la date en calligraphie : nos idées de cadeau de baptême personnalisé.',
     intro:'L’église ou la chapelle du baptême, la maison familiale ou la ville de naissance, avec le prénom et la date en calligraphie : un cadeau de parrain ou de marraine qui se garde toute une vie.',
     perso:['sur-mesure','photo'], produits:['marseille-notre-dame-de-la-garde','marseille-la-major','marseille-bonne-mere-doree','aix-la-rotonde','luberon-gordes','cote-bleue-plage-sainte-croix','cote-d-azur-nice','les-embiez'], guide:'cadeau-bapteme-personnalise' },
   { slug:'couple', nom:'Couple et Saint-Valentin', h1:'Idées cadeau couple personnalisé',
     metaT:'Idée cadeau couple personnalisé : le lieu de votre histoire | K-Reau',
-    metaD:'La carte de votre lieu de rencontre, votre maison ou le lieu de votre premier voyage, avec vos prénoms et une date : nos idées de cadeau couple personnalisé, pour un anniversaire ou la Saint-Valentin.',
+    metaD:'La carte de votre lieu de rencontre ou votre maison, avec vos prénoms et une date : nos idées de cadeau couple personnalisé sur céramique.',
     intro:'Le lieu de votre rencontre, de votre demande ou de votre premier week-end en amoureux, avec vos prénoms et une date en calligraphie : un cadeau de couple qui raconte votre histoire.',
     perso:['carte','libre','photo'], produits:['cote-d-azur-saint-tropez-port','marseille-cassis','porquerolles','luberon-gordes','marseille-vallon-des-auffes','cote-bleue-martigues','les-embiez','marseille-vieux-port'], guide:'cadeau-couple-personnalise' },
   { slug:'mariage', nom:'Mariage', h1:'Idées cadeau de mariage personnalisé',
     metaT:'Idée cadeau de mariage personnalisé et original | K-Reau',
-    metaD:'Le lieu de la cérémonie, la carte de la rencontre des mariés ou leur future maison, avec leurs prénoms et la date : nos idées de cadeau de mariage personnalisé, et des cadeaux d’invités.',
+    metaD:'Le lieu de la cérémonie ou la carte de la rencontre des mariés, avec leurs prénoms et la date : nos idées de cadeau de mariage personnalisé.',
     intro:'Le lieu de la cérémonie, la carte de leur rencontre ou leur première maison, avec leurs prénoms et la date du mariage : un cadeau que les mariés garderont longtemps sous les yeux.',
     perso:['carte','libre','sur-mesure'], produits:['luberon-lourmarin','luberon-gordes','aix-la-rotonde','marseille-notre-dame-de-la-garde','les-embiez','porquerolles','cote-d-azur-saint-tropez-terrasses','cote-bleue-sausset-les-pins'], guide:'cadeau-mariage-couple-original' },
   { slug:'grands-parents', nom:'Mamie et grands-parents', h1:'Idées cadeau mamie et grands-parents personnalisé',
     metaT:'Idée cadeau mamie et grands-parents personnalisé | K-Reau',
-    metaD:'Leur maison, leur village, le dessin des petits-enfants ou une photo de famille sur un carreau en céramique : nos idées de cadeau mamie et grands-parents, pour la fête des grands-mères ou Noël.',
+    metaD:'Leur maison, leur village ou le dessin des petits-enfants sur un carreau en céramique : nos idées de cadeau pour mamie et les grands-parents.',
     intro:'Leur maison, le village où ils ont grandi, le dessin des petits-enfants ou une photo de toute la famille : des cadeaux qui parlent de ceux qu’ils aiment, pour la fête des grands-mères, Noël ou un anniversaire.',
     perso:['photo','sur-mesure'], produits:['marseille-vieux-port','marseille-bonne-mere-doree','luberon-gordes','luberon-lourmarin','cote-bleue-sausset-les-pins','les-embiez','luberon-mallemort','montagnes-sainte-victoire'], guide:'cadeau-mamie-grands-parents-personnalise' },
   { slug:'famille', nom:'Famille', h1:'Idées cadeau famille personnalisé',
     metaT:'Idée cadeau famille personnalisé : maison, photo, lieu | K-Reau',
-    metaD:'La maison de famille, une photo de vacances ou les lieux qui vous rassemblent, sur un carreau en céramique 15 × 15 cm : nos idées de cadeau famille personnalisé.',
+    metaD:'La maison de famille, une photo de vacances ou les lieux qui vous rassemblent, sur un carreau en céramique : nos idées de cadeau famille.',
     intro:'La maison où l’on se retrouve, la photo de vacances de toute la tribu, la calanque des pique-niques : des cadeaux à offrir à toute une famille, ou à s’offrir.',
     perso:['photo','sur-mesure'], produits:['cote-bleue-carry-le-rouet','marseille-calanque-sormiou','porquerolles','luberon-l-isle-sur-la-sorgue','cote-d-azur-port-grimaud','marseille-vieux-port','les-embiez','cote-bleue-port-niolon'], guide:'cadeau-famille-personnalise' },
   { slug:'meilleure-amie', nom:'Meilleure amie et BFF', h1:'Idées cadeau meilleure amie et BFF',
     metaT:'Idée cadeau meilleure amie personnalisé et BFF | K-Reau',
-    metaD:'Le lieu de vos meilleures vacances, votre photo préférée ou votre ville de cœur sur un carreau en céramique, en un ou deux exemplaires : nos idées de cadeau meilleure amie.',
+    metaD:'Le lieu de vos meilleures vacances ou votre photo préférée sur un carreau en céramique, en un ou deux exemplaires : idées cadeau meilleure amie.',
     intro:'Le port de vos étés d’ado, l’île de votre premier voyage, votre photo préférée : un cadeau qui lui rappelle vos souvenirs d’un seul coup d’œil. Et pourquoi pas le même carreau en double, un pour chacune ?',
     perso:['photo','sur-mesure'], produits:['porquerolles','marseille-calanque-sormiou','marseille-cassis','cote-d-azur-saint-tropez-terrasses','cote-bleue-port-niolon','marseille-vieux-port','cote-d-azur-nice','les-embiez'], guide:'cadeau-meilleure-amie-bff' },
   { slug:'cremaillere', nom:'Crémaillère et maison', h1:'Idées cadeau de crémaillère personnalisé',
     metaT:'Idée cadeau crémaillère personnalisé : leur maison dessinée | K-Reau',
-    metaD:'Leur nouvelle maison dessinée d’après photo avec leur nom en calligraphie, ou leur village sur un carreau en céramique : nos idées de cadeau de crémaillère personnalisé.',
+    metaD:'Leur nouvelle maison dessinée d’après photo avec leur nom, ou leur village sur un carreau en céramique : nos idées de cadeau de crémaillère.',
     intro:'De nouveaux propriétaires seront touchés de recevoir leur maison dessinée, avec leur nom ou celui de la maison en calligraphie. Ou le carreau de leur nouveau village, pour bien commencer la décoration.',
     perso:['sur-mesure','photo'], produits:['luberon-lourmarin','luberon-mallemort','luberon-cucuron','aix-la-rotonde','cote-bleue-sausset-les-pins','cote-bleue-carry-le-rouet','marseille-le-panier','cote-d-azur-port-grimaud'], guide:'idee-cadeau-cremaillere-originale' },
   { slug:'plaque-de-maison', nom:'Plaque de maison', h1:'Plaque de maison personnalisée',
     metaT:'Plaque maison personnalisée en céramique, idée cadeau | K-Reau',
-    metaD:'Votre maison dessinée au trait d’après photo, avec son nom ou celui de la famille en calligraphie, sur un carreau en céramique 15 × 15 cm, pour l’intérieur : entrée, console, étagère.',
+    metaD:'Votre maison dessinée au trait d’après photo, avec son nom en calligraphie, sur un carreau en céramique : pour l’entrée, une console, une étagère.',
     intro:'Mas, villa, cabanon ou maison de ville : votre maison dessinée à la main d’après photo, avec son nom en calligraphie, sur un carreau en céramique à poser dans l’entrée ou à offrir.',
     perso:['sur-mesure'], produits:['luberon-lourmarin','luberon-gordes','luberon-mallemort','luberon-ansouis','luberon-cucuron','cote-bleue-sausset-les-pins','les-embiez','aix-la-rotonde'], guide:'plaque-maison-personnalisee' },
   { slug:'anniversaire', nom:'Anniversaire', h1:'Idées cadeau d’anniversaire personnalisé',
     metaT:'Idée cadeau d’anniversaire personnalisé et original | K-Reau',
-    metaD:'Le lieu qu’il ou elle aime, sa maison, une photo ou la carte d’un lieu qui compte, sur un carreau en céramique : nos idées de cadeau d’anniversaire personnalisé, dès 19,90 €.',
+    metaD:'Le lieu qu’il ou elle aime, sa maison ou une photo sur un carreau en céramique : nos idées de cadeau d’anniversaire personnalisé, dès 15,90 €.',
     intro:'Pour un anniversaire, offrez un lieu plutôt qu’un objet : la ville où il est né, la plage de ses vacances, sa maison ou une photo qui compte, sur un carreau en céramique.',
     perso:['libre','photo','carte'], produits:['marseille-vieux-port','cote-bleue-martigues','marseille-cassis','luberon-gordes','montagnes-sainte-victoire','porquerolles','cote-d-azur-nice','les-embiez'], guide:'cadeau-anniversaire-original-personnalise' },
   { slug:'retraite', nom:'Départ à la retraite', h1:'Idées cadeau de départ à la retraite',
     metaT:'Idée cadeau départ à la retraite original et personnalisé | K-Reau',
-    metaD:'La ville de l’entreprise, le lieu de ses futures vacances ou sa maison dessinée, sur un carreau en céramique : nos idées de cadeau de départ à la retraite, à offrir à plusieurs.',
+    metaD:'La ville de l’entreprise, le lieu de ses futures vacances ou sa maison dessinée sur céramique : nos idées de cadeau de départ à la retraite.',
     intro:'Le lieu où il a travaillé toutes ces années, celui où elle part profiter de sa retraite, ou sa maison : un cadeau commun facile à organiser entre collègues.',
     perso:['sur-mesure','photo'], produits:['marseille-vieux-port','marseille-tour-cma-cgm','aix-la-rotonde','montagnes-sainte-victoire','luberon-gordes','les-embiez','cote-bleue-carry-le-rouet','montagnes-mont-ventoux'], guide:'cadeau-depart-retraite-original' },
   { slug:'souvenir-de-provence', nom:'Souvenir de Provence', h1:'Souvenir de Provence personnalisé',
     metaT:'Souvenir de Provence personnalisé : carreaux des lieux du Sud | K-Reau',
-    metaD:'Marseille, le Luberon, la Côte Bleue, la Côte d’Azur, les montagnes : près de 70 lieux du Sud dessinés au trait sur des carreaux en céramique, ou votre propre lieu en sur mesure.',
+    metaD:'Marseille, Luberon, Côte Bleue, Côte d’Azur, montagnes : près de 70 lieux du Sud dessinés sur céramique, ou votre propre lieu en sur mesure.',
     intro:'Un souvenir de Provence fait en Provence : près de 70 lieux du Sud dessinés au trait sur des carreaux en céramique, ou votre propre lieu dessiné pour vous.',
     perso:['sur-mesure','carte'], produits:['marseille-bonne-mere-doree','luberon-gordes','luberon-l-isle-sur-la-sorgue','montagnes-sainte-victoire','cote-bleue-port-niolon','les-embiez','cote-d-azur-saint-tropez-port','aix-la-rotonde'], guide:'que-ramener-de-provence' }
 ];
 function vueIdeesCadeaux(){
-  setMeta('Idées cadeaux personnalisés par occasion | K-Reau', 'Naissance, baptême, couple, mariage, grands-parents, crémaillère, anniversaire : nos idées de cadeaux personnalisés par occasion, sur des carreaux en céramique illustrés des lieux du Sud.');
+  setMeta('Idées cadeaux personnalisés par occasion | K-Reau', 'Naissance, baptême, couple, mariage, grands-parents, crémaillère : nos idées de cadeaux personnalisés par occasion, sur céramique illustrée.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Idées cadeaux','']])}
     <div class="bloc-titre"><span class="eyebrow">Idées cadeaux</span><h1>Un cadeau personnalisé pour chaque occasion</h1>
@@ -4816,7 +4817,7 @@ function vueOccasion(slug){
 /* ===== Agences immobilières ===== */
 function vueAgences(){
   setMeta('Cadeau remise des clés agence immobilière | K-Reau',
-    'Offrez à vos acquéreurs leur nouvelle maison dessinée à la main sur un carreau en céramique, avec leur nom, livré dans un coffret prêt à offrir : le cadeau de remise des clés des agences immobilières.');
+    'La maison de vos acquéreurs dessinée à la main sur un carreau en céramique, avec leur nom, en coffret prêt à offrir : le cadeau de remise des clés.');
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Agences immobilières','']])}
     <div class="sm-tete">
@@ -5328,7 +5329,7 @@ function clTout(){ clProprietes(); clSauver(); }
 function clSauver(){ clListe(); clDessiner(); clMajBoutons(); if($('#cl-prix')) clMajPrix(); store.set('kreau-creation', { taille:CRE.taille, support:CRE.support, els:CRE.els.map(e => { const { _b, ...r } = e; return r; }) }); }
 function vueCreationLibre(){
   setMeta('Créations : composez votre carreau personnalisé | K-Reau',
-    `Créez votre carreau en céramique 15 × 15 ou 10 × 10 cm : votre lieu dessiné à la main d’après photo, la carte d’une rencontre, vos textes, motifs, photo, logo ou QR code. Aperçu en direct, dès ${prixEur(CONFIG.prix.creation10)}.`, { image:'/img/sur-mesure/photo-vers-carreau.webp' });
+    `Créez votre carreau en céramique : lieu dessiné d’après photo, carte d’une rencontre, textes, motifs, photo, logo ou QR code. Aperçu en direct, dès ${prixEur(CONFIG.prix.creation10)}.`, { image:'/img/sur-mesure/photo-vers-carreau.webp' });
   const sauve = store.get('kreau-creation', null), ajout = new URLSearchParams(location.search).get('ajout');
   if(sauve && Array.isArray(sauve.els)) CRE = { ...clNouveau(), ...sauve, sel:0 };
   else if(ajout === 'dessin' || ajout === 'carte') CRE = { ...clNouveau(), els:[{ type:'texte', txt: ajout === 'carte' ? 'Léa & Hugo' : 'Notre maison', police:'calligraphie', couleur:'#1A1A1A', x:.5, y:.86, s:.09, rot:0 }] };
@@ -5578,7 +5579,7 @@ function noelFiche(){
 }
 
 function vueCarteCadeau(){
-  setMeta('Bon cadeau Provence : carte cadeau K-Reau de 25 à 100 €', 'Offrez un bon cadeau de Provence : la carte cadeau K-Reau de 25 € à 100 €, envoyée par e-mail dès le paiement, valable 12 mois sur tous nos carreaux des lieux du Sud, coffrets et créations sur mesure.');
+  setMeta('Bon cadeau Provence : carte cadeau K-Reau de 25 à 100 €', 'Carte cadeau K-Reau de 25 à 100 €, envoyée par e-mail dès le paiement, valable 12 mois sur nos carreaux des lieux du Sud, coffrets et créations sur mesure.');
   let montant = 50;
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Carte cadeau','']])}

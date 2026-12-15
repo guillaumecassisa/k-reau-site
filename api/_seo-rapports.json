@@ -377,5 +377,38 @@
         "url": "/guides"
       }
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "resume": "Passe SEO : toutes les descriptions Google trop longues (71 pages) ramenées sous 160 caractères ; contact et livraison ont maintenant une vraie description.",
+    "chiffres": {
+      "mots_cles": null,
+      "top3": null,
+      "top10": null,
+      "trafic_estime": null
+    },
+    "positions": [],
+    "actions": [
+      {
+        "titre": "56 guides : meta descriptions raccourcies",
+        "detail": "Descriptions de 160 à 228 caractères réécrites sous 158, en gardant les mots-clés en tête, pour qu’elles s’affichent entières dans Google.",
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "titre": "13 pages idées cadeaux : meta descriptions raccourcies",
+        "detail": "Même travail sur /idees-cadeaux et ses 12 pages d’occasion ; prix d’appel à jour (dès 15,90 €).",
+        "url": "/idees-cadeaux"
+      },
+      {
+        "titre": "Pages pro et marque",
+        "detail": "Agences immobilières, carte cadeau, carte des lieux, Créations, newsletter, notre histoire, projet spécifique, revendeurs : descriptions raccourcies (versions anglaises mises à jour).",
+        "url": "/revendeurs"
+      },
+      {
+        "titre": "Contact et Livraison et retours",
+        "detail": "Elles n’avaient qu’une description générique de quelques mots ; elles en ont maintenant une vraie.",
+        "url": "/livraison-retours"
+      }
+    ]
   }
 ]
