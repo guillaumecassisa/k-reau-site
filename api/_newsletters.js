@@ -121,7 +121,7 @@ const NEWSLETTERS = [
 <div style="height:18px"></div>
 ${p('Hello,')}
 ${p('Before the end of the year, I simply wanted to say <b>thank you</b>. Thank you for following the adventures of K-Reau, for your messages, your orders and every time you have shared our tiles around you.')}
-${p('K-Reau was born from one idea: <b>bringing the places of here to life</b>. The harbour we grew up by, the village of our holidays, the cove of our summers: places that matter, which I draw by hand and print on ceramic in Mallemort, so you can keep them at home.')}
+${p('K-Reau was born from one idea: <b>bringing the places of here to life</b>. The harbour we grew up by, the village of our holidays, the cove of our summers: places that matter, drawn in line art and printed on ceramic in Mallemort, so you can keep them at home.')}
 ${h2r('Still missing a Christmas present?')}
 ${encadreLivraison(`🎁 The <b>K-Reau gift card</b>, from €25 to €100, arrives by email right after payment: just print it and slip it under the tree. The lucky person will choose their own place, among nearly 70 places of the South or made to measure from a photo. Valid for 12 months.`)}
 ${boutonRouge('Give a gift card', `${S}/en/carte-cadeau?utm_source=newsletter&utm_campaign=fetes`)}
@@ -136,7 +136,7 @@ ${p('See you very soon,<br><b>Guillaume</b><br><span style="color:#5E5A52">K-Rea
 <div style="height:18px"></div>
 ${p('Bonjour,')}
 ${p('Avant de tourner la page de cette année, je voulais simplement vous dire <b>merci</b>. Merci de suivre les aventures de K-Reau, pour vos messages, vos commandes et chaque fois que vous avez fait connaître nos carreaux autour de vous.')}
-${p('K-Reau est né d’une idée : <b>donner vie aux lieux d’ici</b>. Le port de notre enfance, le village des vacances, la calanque de nos étés : des lieux qui comptent, que je dessine à la main et que j’imprime sur céramique à Mallemort, pour que vous puissiez les garder chez vous.')}
+${p('K-Reau est né d’une idée : <b>donner vie aux lieux d’ici</b>. Le port de notre enfance, le village des vacances, la calanque de nos étés : des lieux qui comptent, dessinés au trait et imprimés sur céramique à Mallemort, pour que vous puissiez les garder chez vous.')}
 ${h2r('Un cadeau oublié pour Noël ?')}
 ${encadreLivraison(`🎁 La <b>carte cadeau K-Reau</b>, de 25 à 100 €, arrive par e-mail juste après le paiement : il ne reste plus qu’à l’imprimer et à la glisser sous le sapin. La personne choisira elle-même son lieu, parmi près de 70 lieux du Sud ou en sur mesure d’après une photo. Valable 12 mois.`)}
 ${boutonRouge('Offrir une carte cadeau', `${S}/carte-cadeau?utm_source=newsletter&utm_campaign=fetes`)}
