@@ -167,5 +167,14 @@
   "theme": "story",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-6044127135802375570",
   "statut": "programmé"
+ },
+ {
+  "date": "2026-12-17T12:00",
+  "slugs": [
+   "cote-d-azur-nice"
+  ],
+  "theme": "story",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-7138585442930243041",
+  "statut": "programmé"
  }
 ]
