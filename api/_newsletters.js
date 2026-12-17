@@ -91,7 +91,64 @@ function encadreLivraison(t) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ROUGE_CLAIR};border-left:4px solid ${ROUGE};margin:6px 0 16px"><tr><td style="padding:14px 18px;font-size:15px;line-height:1.6;color:#22211E">${t}</td></tr></table>`;
 }
 
+// ---- Fêtes de fin d'année 2026 : remerciements
+const NOUVEAUX = [
+  { slug: 'marseille-panorama', fr: 'Marseille', en: 'Marseille' },
+  { slug: 'marseille-cassis', fr: 'Cassis', en: 'Cassis' },
+  { slug: 'cote-bleue-martigues', fr: 'Martigues', en: 'Martigues' }
+];
+function nouveautes(en) {
+  const cell = m => `<td width="33%" valign="top" style="padding:4px"><a href="${S}${en ? '/en' : ''}/produits/${m.slug}?utm_source=newsletter&utm_campaign=fetes" style="color:#22211E;text-decoration:none">
+<img src="${IMG}/fetes-${m.slug}.jpg" width="156" alt="${en ? m.en : m.fr}" style="display:block;width:100%;height:auto;border:0">
+<span style="display:block;font-size:13px;padding:6px 0 8px;text-align:center">${en ? m.en : m.fr}</span></a></td>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 6px"><tr>${NOUVEAUX.map(cell).join('')}</tr></table>`;
+}
+
 const NEWSLETTERS = [
+  {
+    id: '2026-12-20-merci-belles-fetes',
+    date: '2026-12-20',
+    expire: '2026-12-25',   // plus envoyée aux nouveaux inscrits à partir de Noël (elle parle de la carte cadeau « sous le sapin »)
+    valide: false,   // à valider par Guillaume après relecture
+    accent: ROUGE,
+    sujet: { fr: 'Merci de suivre l’aventure K-Reau ✨ Belles fêtes !', en: 'Thank you for following K-Reau ✨ Happy holidays!' },
+    preheader: { fr: 'Un petit mot de l’atelier, une idée de dernière minute pour Noël et un avant-goût de 2027.', en: 'A few words from the workshop, a last-minute Christmas idea and a glimpse of 2027.' },
+    titre: { fr: 'Merci d’être là', en: 'Thank you for being here' },
+    bouton: { fr: 'Voir tous les carreaux', en: 'See all the tiles' },
+    lien: { fr: `${S}/carreaux?utm_source=newsletter&utm_campaign=fetes`, en: `${S}/en/carreaux?utm_source=newsletter&utm_campaign=fetes` },
+    corps(en) {
+      if (en) return `${img(`${IMG}/fetes-hero.jpg`, 'K-Reau ceramic tiles of Marseille, Les Embiez and Niolon on the rocks by the sea, with Notre-Dame de la Garde in the background')}
+<div style="height:18px"></div>
+${p('Hello,')}
+${p('Before the end of the year, I simply wanted to say <b>thank you</b>. Thank you for following the adventures of K-Reau, for your messages, your orders and every time you have shared our tiles around you.')}
+${p('K-Reau was born from one idea: <b>bringing the places of here to life</b>. The harbour we grew up by, the village of our holidays, the cove of our summers: places that matter, which I draw by hand and print on ceramic in Mallemort, so you can keep them at home.')}
+${h2r('Still missing a Christmas present?')}
+${encadreLivraison(`🎁 The <b>K-Reau gift card</b>, from €25 to €100, arrives by email right after payment: just print it and slip it under the tree. The lucky person will choose their own place, among nearly 70 places of the South or made to measure from a photo. Valid for 12 months.`)}
+${boutonRouge('Give a gift card', `${S}/en/carte-cadeau?utm_source=newsletter&utm_campaign=fetes`)}
+${h2r('The latest arrivals')}
+${p('This month, three new places joined the collections: Marseille and its emblems gathered on a single tile, the harbour of Cassis, and the Miroir aux oiseaux in Martigues.')}
+${nouveautes(true)}
+${h2r('2027: stay tuned')}
+${p('Lots of new things are coming in 2027: new places, new ideas… To be the first to discover them, keep an eye on these emails and follow us on Instagram: <a href="https://www.instagram.com/kreau.studio/" style="color:#A3262A;font-weight:bold">@kreau.studio</a>.')}
+${p('I wish you wonderful holidays, with the people you love, wherever you love to be.')}
+${p('See you very soon,<br><b>Guillaume</b><br><span style="color:#5E5A52">K-Reau, in Mallemort (Provence)</span>')}`;
+      return `${img(`${IMG}/fetes-hero.jpg`, 'Carreaux K-Reau Marseille, Les Embiez et Niolon posés sur des rochers au bord de la mer, avec Notre-Dame de la Garde au loin')}
+<div style="height:18px"></div>
+${p('Bonjour,')}
+${p('Avant de tourner la page de cette année, je voulais simplement vous dire <b>merci</b>. Merci de suivre les aventures de K-Reau, pour vos messages, vos commandes et chaque fois que vous avez fait connaître nos carreaux autour de vous.')}
+${p('K-Reau est né d’une idée : <b>donner vie aux lieux d’ici</b>. Le port de notre enfance, le village des vacances, la calanque de nos étés : des lieux qui comptent, que je dessine à la main et que j’imprime sur céramique à Mallemort, pour que vous puissiez les garder chez vous.')}
+${h2r('Un cadeau oublié pour Noël ?')}
+${encadreLivraison(`🎁 La <b>carte cadeau K-Reau</b>, de 25 à 100 €, arrive par e-mail juste après le paiement : il ne reste plus qu’à l’imprimer et à la glisser sous le sapin. La personne choisira elle-même son lieu, parmi près de 70 lieux du Sud ou en sur mesure d’après une photo. Valable 12 mois.`)}
+${boutonRouge('Offrir une carte cadeau', `${S}/carte-cadeau?utm_source=newsletter&utm_campaign=fetes`)}
+${h2r('Les derniers arrivés')}
+${p('Ce mois-ci, trois nouveaux lieux ont rejoint les collections : Marseille et ses emblèmes réunis sur un seul carreau, le port de Cassis et le Miroir aux oiseaux de Martigues.')}
+${nouveautes(false)}
+${h2r('2027 : restez connectés')}
+${p('Plein de nouveautés arrivent en 2027 : de nouveaux lieux, de nouvelles idées… Pour les découvrir en premier, ouvrez bien nos prochains e-mails et suivez-nous sur Instagram : <a href="https://www.instagram.com/kreau.studio/" style="color:#A3262A;font-weight:bold">@kreau.studio</a>.')}
+${p('Je vous souhaite de très belles fêtes de fin d’année, entouré(e)s de ceux que vous aimez, là où vous aimez être.')}
+${p('À très vite,<br><b>Guillaume</b><br><span style="color:#5E5A52">K-Reau, à Mallemort</span>')}`;
+    }
+  },
   {
     id: '2026-12-06-noel-derniere-semaine',
     date: '2026-12-06',
