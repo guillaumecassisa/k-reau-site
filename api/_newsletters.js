@@ -109,7 +109,7 @@ const NEWSLETTERS = [
     id: '2026-12-20-merci-belles-fetes',
     date: '2026-12-20',
     expire: '2026-12-25',   // plus envoyée aux nouveaux inscrits à partir de Noël (elle parle de la carte cadeau « sous le sapin »)
-    valide: false,   // à valider par Guillaume après relecture
+    valide: true,   // validée par Guillaume le 17/12/2026
     accent: ROUGE,
     sujet: { fr: 'Merci de suivre l’aventure K-Reau ✨ Belles fêtes !', en: 'Thank you for following K-Reau ✨ Happy holidays!' },
     preheader: { fr: 'Un petit mot de l’atelier, une idée de dernière minute pour Noël et un avant-goût de 2027.', en: 'A few words from the workshop, a last-minute Christmas idea and a glimpse of 2027.' },
