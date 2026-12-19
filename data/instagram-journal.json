@@ -185,5 +185,14 @@
   "theme": "story",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-8731187809623325909",
   "statut": "programmé"
+ },
+ {
+  "date": "2026-12-19T12:00",
+  "slugs": [
+   "marseille-panorama"
+  ],
+  "theme": "story",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-5182138778540227403",
+  "statut": "programmé"
  }
 ]
