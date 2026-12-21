@@ -507,5 +507,29 @@
         "detail": "Si elle n’est pas encore créée ou complétée : catégorie « Fabricant de céramiques » ou « Boutique de cadeaux », zone desservie, photos des carreaux, lien vers https://k-reau.fr et contact@k-reau.fr."
       }
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "resume": "Nouveau guide « Déco Marseille » pour viser les recherches déco, tableau et affiche de Marseille (environ 2 000 recherches/mois, difficulté faible).",
+    "chiffres": {
+      "mots_cles": null,
+      "top3": null,
+      "top10": null,
+      "trafic_estime": null
+    },
+    "positions": [],
+    "actions": [
+      {
+        "titre": "Guide « Déco Marseille : tableau, affiche ou carreau illustré »",
+        "detail": "Vise « affiche marseille » (1 300/mois, KD 7), « deco marseille » (390, KD 21) et « tableau marseille » (320, KD 16) ; 12 liens vers les fiches Marseille, la collection, les coffrets et le sur mesure.",
+        "url": "/guides/deco-marseille-tableau-carreaux"
+      }
+    ],
+    "a_faire": [
+      {
+        "titre": "Pistes mots-clés repérées (Semrush, 22/12)",
+        "detail": "plaque maison personnalisée 880/mois (KD 14), plaque de rue personnalisée 590 (KD 15), cadeau crémaillère 3 600 (KD 20), souvenir marseille 320, cadeau marseille 260 : à travailler en priorité."
+      }
+    ]
   }
 ]

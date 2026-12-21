@@ -1608,7 +1608,7 @@ function vueProduit(slug){
       ${LIVE && prix ? `<div class="options-fiche">${maquetteHTML(p)}${p.couleurs ? choixCouleurHTML() : ''}${choixTailleHTML('taille', prixTaille(p.slug,'15'), prixTaille(p.slug,'10'))}
       <div class="opt-ligne"><span class="opt-titre">Support</span><div class="opt-choix" role="radiogroup" aria-label="Support">
         <label class="opt"><input type="radio" name="support" value="" checked><span class="opt-nom">Sans</span><span class="opt-detail">support</span></label>
-        <label class="opt"><input type="radio" name="support" value="chevalet"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.chevalet)}</span></label>
+        <label class="opt opt-avec-vignette"><input type="radio" name="support" value="chevalet"><img class="opt-vignette" src="/img/accessoires/chevalet-bois.webp" alt="Chevalet de table en pin naturel" width="44" height="44" loading="lazy"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.chevalet)}</span></label>
         <label class="opt opt-avec-vignette"><input type="radio" name="support" value="attache"><img class="opt-vignette" src="/img/accessoires/attache-murale.webp" alt="Attache murale adhésive collée au dos d’un carreau" width="44" height="44" loading="lazy"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.attache)}</span></label>
       </div></div></div>` : ''}
       ${prix ? `<p class="livraison-estimee" id="livraison-estimee"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><strong>${livraisonEstimee()}</strong><br><span class="small muted">si vous commandez aujourd’hui · expédition sous 5 à 7 jours, livraison en ${LANG === 'en' ? 'Europe' : 'France'}</span></span></p>
@@ -1980,6 +1980,36 @@ const GUIDE_COLL = { marseille:'que-ramener-de-marseille', 'cote-bleue':'cote-bl
 const PL = (s, t) => `<a class="lien" href="/produits/${s}">${t}</a>`;
 const CL = (c, t) => `<a class="lien" href="/collections/${c}">${t}</a>`;
 const GUIDES_TOUS = [
+{
+  slug: 'deco-marseille-tableau-carreaux',
+  publication: '2026-12-22',
+  titre: 'Déco Marseille : tableaux, affiches et carreaux illustrés pour avoir la ville chez soi',
+  metaT: 'Déco Marseille : tableau, affiche ou carreau illustré de la ville',
+  metaD: 'Vieux-Port, Bonne Mère, calanques : nos idées de déco Marseille, du tableau à l’affiche, et des carreaux illustrés en céramique à poser ou accrocher.',
+  date: '2026-12-22',
+  image: '/img/03_Produits_Marseille/marseille-vieux-port-mediterranee.webp',
+  produits: ['marseille-vieux-port-mediterranee','marseille-panorama','marseille-vieux-port','marseille-bonne-mere-doree','marseille-vallon-des-auffes','marseille-calanque-sormiou','marseille-mucem','marseille-cite-radieuse'],
+  motCle: 'déco Marseille',
+  faq: [
+    ['Quelle déco Marseille offrir à quelqu’un qui a quitté la ville ?', 'Un lieu précis de son quotidien marseillais : le Vieux-Port, la Bonne Mère, la calanque de ses étés ou son quartier. Un carreau illustré de 15 × 15 cm se pose sur une étagère ou s’accroche au mur, et se glisse facilement dans un colis.'],
+    ['Peut-on accrocher un carreau en céramique au mur sans percer ?', 'Oui : nos carreaux peuvent recevoir une attache murale adhésive collée au dos, en option sur chaque fiche. Ils se posent aussi sur un chevalet en bois.'],
+    ['Peut-on faire dessiner un lieu de Marseille qui n’est pas dans la collection ?', 'Oui, avec le carreau sur mesure : envoyez une photo de la maison, du cabanon ou de la rue, nous la dessinons au trait et vous validez l’aperçu avant l’impression.']
+  ],
+  intro: 'On quitte rarement Marseille sans en garder un morceau. Pour avoir la ville sous les yeux tous les jours, la décoration est le meilleur des souvenirs : un tableau du Vieux-Port, une affiche de la Bonne Mère ou un carreau illustré d’un lieu précis. Voici comment choisir une déco Marseille qui a du caractère, et où la placer.',
+  corps: () => `
+<h2>Tableau, affiche ou carreau : que choisir ?</h2>
+<p>L’<b>affiche de Marseille</b> est la solution la plus répandue : grand format, facile à encadrer, idéale pour un salon ou une entrée. Le <b>tableau</b> (peinture, photo sur toile) apporte plus de matière, mais demande de la place et un budget plus élevé. Le <b>carreau illustré en céramique</b> est l’option la plus compacte : 15 × 15 cm, il se pose sur une étagère, une console ou un rebord de fenêtre, s’accroche au mur sans percer et ne craint ni l’humidité ni le soleil. C’est aussi le plus simple à offrir.</p>
+<h2>Les lieux de Marseille qui font les plus belles déco</h2>
+<p><b>Le Vieux-Port</b> reste le grand classique : les façades, les mâts des voiliers et la Bonne Mère au-dessus. Nous le proposons en dessin au trait noir, ${PL('marseille-vieux-port','Le Vieux-Port de Marseille')}, et dans un nouveau style façon gravure, ${PL('marseille-vieux-port-mediterranee','Le Vieux-Port et Notre-Dame de la Garde')}, en bleu méditerranée ou dans la couleur de votre choix.</p>
+<p><b>Notre-Dame de la Garde</b> veille sur la ville depuis sa colline : ${PL('marseille-notre-dame-de-la-garde','la basilique dessinée au trait')} ou ${PL('marseille-bonne-mere-doree','la Bonne Mère rehaussée d’or')}. Pour réunir toute la ville sur un seul objet, le carreau ${PL('marseille-panorama','Marseille')} rassemble la Bonne Mère, le Mucem, le Vélodrome et les voiliers.</p>
+<p>Côté mer, les amoureux des criques choisiront ${PL('marseille-vallon-des-auffes','le Vallon des Auffes')}, ${PL('marseille-calanque-sormiou','la calanque de Sormiou')} ou ${PL('marseille-chateau-d-if','le Château d’If')}. Et pour une déco plus architecturale : ${PL('marseille-mucem','le Mucem')}, ${PL('marseille-cite-radieuse','la Cité radieuse')} ou ${PL('marseille-palais-longchamp','le Palais Longchamp')}.</p>
+<h2>Où placer sa déco Marseille ?</h2>
+<p><b>Dans l’entrée</b>, un carreau posé sur une console accueille les invités avec un clin d’œil à la ville. <b>Dans la cuisine</b>, la céramique a toute sa place : elle se nettoie d’un coup d’éponge. <b>Dans un bureau</b>, un lieu cher rappelle d’où l’on vient. Et sur une étagère, plusieurs carreaux alignés composent un petit mur de souvenirs : le port, la colline, la calanque. Nos conseils de composition sont dans le guide <a class="lien" href="/guides/decorer-etagere-mur-de-cadres">décorer une étagère ou un mur de cadres</a>.</p>
+<h2>Une déco Marseille à offrir</h2>
+<p>Pour un Marseillais parti vivre ailleurs, pour une crémaillère ou pour un anniversaire, un lieu précis de la ville touche plus qu’un souvenir générique. Le ${`<a class="lien" href="/coffrets">coffret de 3 carreaux</a>`} permet de réunir trois lieux, et si le quartier, la maison ou le cabanon qui compte n’est pas dans la collection, nous le dessinons d’après une photo avec le ${`<a class="lien" href="/sur-mesure">carreau sur mesure</a>`}.</p>
+<h2>Trouver toute la collection</h2>
+<p>Tous nos lieux de la ville sont réunis dans la ${CL('marseille','collection Marseille')} : près de trente carreaux dessinés et imprimés à Mallemort, en 15 × 15 cm ou en 10 × 10 cm, dès 15,90 €. Pour d’autres idées, lisez aussi <a class="lien" href="/guides/que-ramener-de-marseille">que ramener de Marseille</a>.</p>`
+},
 {
   slug: 'que-ramener-de-marseille',
   titre: 'Que ramener de Marseille ? 10 idées de souvenirs authentiques',
@@ -5413,7 +5443,7 @@ function vueCreationLibre(){
       <div class="options-fiche">${choixTailleHTML('taille-cl', CL_PRIX['15'], CL_PRIX['10'], 'Format')}
         <div class="opt-ligne"><span class="opt-titre">Support</span><div class="opt-choix" role="radiogroup" aria-label="Support">
           <label class="opt"><input type="radio" name="support-cl" value="" checked><span class="opt-nom">Sans</span><span class="opt-detail">support</span></label>
-          <label class="opt"><input type="radio" name="support-cl" value="chevalet"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.chevalet)}</span></label>
+          <label class="opt opt-avec-vignette"><input type="radio" name="support-cl" value="chevalet"><img class="opt-vignette" src="/img/accessoires/chevalet-bois.webp" alt="Chevalet de table en pin naturel" width="44" height="44" loading="lazy"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.chevalet)}</span></label>
           <label class="opt opt-avec-vignette"><input type="radio" name="support-cl" value="attache"><img class="opt-vignette" src="/img/accessoires/attache-murale.webp" alt="Attache murale adhésive collée au dos d’un carreau" width="44" height="44" loading="lazy"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.attache)}</span></label>
         </div></div></div>
       <div class="encart cl-panneau">
