@@ -523,6 +523,16 @@
         "titre": "Guide « Déco Marseille : tableau, affiche ou carreau illustré »",
         "detail": "Vise « affiche marseille » (1 300/mois, KD 7), « deco marseille » (390, KD 21) et « tableau marseille » (320, KD 16) ; 12 liens vers les fiches Marseille, la collection, les coffrets et le sur mesure.",
         "url": "/guides/deco-marseille-tableau-carreaux"
+      },
+      {
+        "titre": "Fin de la cannibalisation idées cadeaux / guides",
+        "detail": "11 pages idées cadeaux recentrées sur l’achat (« Carreau … personnalisé »), le guide plaque de maison sur le « comment faire » : l’audit passe de 8 paires concurrentes à 0.",
+        "url": "/idees-cadeaux"
+      },
+      {
+        "titre": "Audit de l’écosystème et plan de production 7 à 180 jours",
+        "detail": "Audit automatique à chaque prérendu (orphelines, cannibalisation, silos) et plan noté par potentiel, visibles dans /gestion.",
+        "url": "/gestion"
       }
     ],
     "a_faire": [

@@ -138,7 +138,7 @@ const euros = c => (c / 100).toLocaleString('fr-FR', { style:'currency', currenc
 const STATUTS = [['a-faire','À faire','--afaire'],['en-preparation','En préparation','--prep'],['envoye','Envoyé','--envoye'],['livre','Livré','--livre'],['annule','Annulé','--annule']];
 const nomStatut = k => (STATUTS.find(s => s[0] === k) || STATUTS[0])[1];
 const couleur = k => `var(${(STATUTS.find(s => s[0] === k) || STATUTS[0])[2]})`;
-let VISI = [], SEO = null, CA = null, BOUT = { boutiques: [], ventes: [] }, PARCOURS = [], PPROD = [], DUREES = [], parcoursJours = '7', ABONNES = null, COUTS = {}, code = '', CMDS = [], filtre = 'a-traiter', recherche = '', jours = 90;
+let VISI = [], AUDIT = null, ROADMAP = null, SEO = null, CA = null, BOUT = { boutiques: [], ventes: [] }, PARCOURS = [], PPROD = [], DUREES = [], parcoursJours = '7', ABONNES = null, COUTS = {}, code = '', CMDS = [], filtre = 'a-traiter', recherche = '', jours = 90;
 try { code = sessionStorage.getItem('kreau-gestion') || ''; } catch {}
 
 async function api(corps) {
@@ -169,7 +169,7 @@ async function charger() {
   $('#deco').hidden = false;
   vueListe();
   api({ action:'boutiques' }).then(r => { BOUT = r; repeindreStats(); }).catch(() => {});
-  api({ action:'seo' }).then(r => { SEO = r.rapports || []; VISI = r.visibilite || []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); }).catch(() => { SEO = []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); });
+  api({ action:'seo' }).then(r => { SEO = r.rapports || []; VISI = r.visibilite || []; AUDIT = r.audit || null; ROADMAP = r.roadmap || null; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); }).catch(() => { SEO = []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); });
   api({ action:'ca' }).then(r => { CA = r; const z = $('#ca'); if (z) z.outerHTML = blocCA(); }).catch(() => { const z = $('#ca'); if (z) z.innerHTML = '<p class="meta">Chiffre d’affaires indisponible pour le moment.</p>'; });
 }
 
@@ -502,6 +502,27 @@ function blocVisi() {
     <p class="meta" style="font-size:.78rem">Note sur 100 : Google et assistants IA (35 pts), mots-clés positionnés (25), réseaux sociaux (25), audience totale (15), sur une échelle progressive (chaque ×10 de visiteurs rapporte autant). * ou n.c. = semaine sans mesure des mots-clés : la note est calculée sur les autres parties et n’est pas comparée aux semaines complètes. Mise à jour chaque mardi par l’agent SEO.</p>`;
 }
 
+// Plan de production éditoriale (7 / 30 / 60 / 90 / 180 jours), noté par potentiel de trafic et intention d'achat
+function blocRoadmap() {
+  const A = (ROADMAP && ROADMAP.actions) || []; if (!A.length) return '';
+  const H = [7, 30, 60, 90, 180];
+  const badge = s => s == null ? '<small class="meta">à mesurer</small>' : `<b style="display:inline-block;min-width:34px;text-align:center;border-radius:10px;padding:1px 6px;font-size:.78rem;background:${s >= 100 ? '#dfeedd' : s >= 40 ? '#f5ead2' : '#eee8de'}">${s}</b>`;
+  const ligne = a => `<li>${a.score == null && /maillage|cannibalisation|technique/.test(a.type || '') ? '<small class="meta">technique</small>' : badge(a.score)} ${a.statut === 'fait' ? '<s>' : ''}<b>${esc(a.titre)}</b>${a.statut === 'fait' ? '</s> ✓' : ''}${a.qui === 'Guillaume' ? ' <small class="seo-baisse">· pour toi</small>' : ''}<small>${a.mot_cle ? `« ${esc(a.mot_cle)} »${a.volume != null ? ` · ${a.volume.toLocaleString('fr-FR')} recherches/mois · difficulté ${a.difficulte}` : ''} · ${esc(a.intention)}` : ''}${a.detail ? ' — ' + esc(a.detail) : ''}${a.url ? ` <a href="${esc('https://k-reau.fr' + a.url)}" target="_blank" rel="noopener">voir</a>` : ''}</small></li>`;
+  return `<details style="margin-top:12px" open><summary class="meta" style="cursor:pointer;font-size:.85rem">Plan de production SEO (7 → 180 jours) · mis à jour le ${esc(ROADMAP.maj || '')}</summary>
+    ${H.map(h => { const L = A.filter(a => a.horizon === h).sort((x, y) => (y.score || 0) - (x.score || 0)); return L.length ? `<h3>${h} jours</h3><ul>${L.map(ligne).join('')}</ul>` : ''; }).join('')}
+    <p class="meta" style="font-size:.78rem">Score = volume × intention (achat 1 ; comparaison 0,8 ; information 0,5) × facilité (100 − difficulté), données Semrush.</p></details>`;
+}
+// Audit de l'écosystème : maillage interne, pages orphelines, cannibalisation, silos
+function blocAudit() {
+  const a = AUDIT; if (!a) return '';
+  const coul = e => e === 'couvert' ? 'seo-hausse' : 'seo-baisse';
+  return `<details style="margin-top:12px"><summary class="meta" style="cursor:pointer;font-size:.85rem">Audit de l’écosystème · ${a.pages} pages · ${a.orphelines.length} orpheline(s) · ${a.cannibalisation.length} risque(s) de cannibalisation · ${esc(a.date)}</summary>
+    <h3>Silos thématiques</h3><table class="t"><tr><th>Silo</th><th>Produits</th><th>Guides et pages</th><th>État</th></tr>${a.silos.map(s => `<tr><td>${esc(s.nom)}</td><td>${s.produits}</td><td>${s.guides}</td><td class="${coul(s.etat)}">${esc(s.etat)}</td></tr>`).join('')}</table>
+    ${a.orphelines.length ? `<h3>Pages orphelines (aucun lien dans le contenu)</h3><ul>${a.orphelines.map(o => `<li><a href="${esc('https://k-reau.fr' + o.url)}" target="_blank" rel="noopener">${esc(o.url)}</a><small>${esc(o.titre)}</small></li>`).join('')}</ul>` : ''}
+    ${a.cannibalisation.length ? `<h3>Pages qui visent les mêmes mots</h3><ul>${a.cannibalisation.slice(0, 10).map(c => `<li>${c.pages.map(p => `<a href="${esc('https://k-reau.fr' + p)}" target="_blank" rel="noopener">${esc(p)}</a>`).join(' ↔ ')}<small>mots communs : ${esc(c.communs.join(', '))} · ${c.recouvrement} %</small></li>`).join('')}</ul>` : ''}
+  </details>`;
+}
+
 // Rapport hebdomadaire de l'agent SEO (chaque mardi)
 function blocSEO() {
   if (SEO === null) return '<div id="seo"></div>';
@@ -525,6 +546,8 @@ function blocSEO() {
     </div>
     ${(r.actions || []).length ? `<h3>Ce que l’agent a amélioré</h3><ul>${r.actions.map(a => `<li><b>${esc(a.titre)}</b>${lien(a.url)}${a.detail ? `<small>${esc(a.detail)}</small>` : ''}</li>`).join('')}</ul>` : ''}
     ${(r.a_faire || []).length ? `<h3>À faire de ton côté</h3><ul>${r.a_faire.map(a => `<li><b>${esc(a.titre)}</b>${a.detail ? `<small>${esc(a.detail)}</small>` : ''}${a.texte ? `<pre>${esc(a.texte)}</pre>` : ''}</li>`).join('')}</ul>` : ''}
+    ${blocRoadmap()}
+    ${blocAudit()}
     ${pos ? `<h3>Positions à suivre</h3><table class="t"><tr><th>Mot-clé</th><th>Position</th><th>Page</th></tr>${pos}</table>` : ''}
     ${R.length > 1 ? `<details style="margin-top:12px"><summary class="meta" style="cursor:pointer;font-size:.85rem">Historique des semaines</summary><table class="t"><tr><th>Semaine du</th><th>Mots-clés</th><th>Top 10</th><th>Trafic estimé</th><th>Actions</th></tr>${hist}</table></details>` : ''}
   </div></details>`;

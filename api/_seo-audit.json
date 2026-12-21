@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-21",
+ "pages": 186,
+ "par_type": [
+  {
+   "type": "page",
+   "nombre": 20
+  },
+  {
+   "type": "collection",
+   "nombre": 9
+  },
+  {
+   "type": "guide",
+   "nombre": 63
+  },
+  {
+   "type": "occasion",
+   "nombre": 12
+  },
+  {
+   "type": "produit",
+   "nombre": 81
+  },
+  {
+   "type": "accueil",
+   "nombre": 1
+  }
+ ],
+ "orphelines": [
+  {
+   "url": "/agences-immobilieres",
+   "type": "page",
+   "titre": "Cadeau remise des clés agence immobilière | K-Reau"
+  },
+  {
+   "url": "/faq",
+   "type": "page",
+   "titre": "Questions fréquentes | K-Reau, carreaux décoratifs"
+  },
+  {
+   "url": "/newsletter",
+   "type": "page",
+   "titre": "La newsletter K-Reau : nouveaux lieux, idées cadeaux et -10 %"
+  }
+ ],
+ "faibles": [],
+ "guides_sans_produit": [],
+ "cannibalisation": [],
+ "silos": [
+  {
+   "id": "marseille",
+   "nom": "Marseille",
+   "produits": 27,
+   "collections": 1,
+   "guides": 8,
+   "pages": 36,
+   "etat": "couvert"
+  },
+  {
+   "id": "cote-bleue",
+   "nom": "Côte Bleue",
+   "produits": 13,
+   "collections": 1,
+   "guides": 1,
+   "pages": 15,
+   "etat": "faible"
+  },
+  {
+   "id": "provence",
+   "nom": "Provence et Luberon",
+   "produits": 11,
+   "collections": 2,
+   "guides": 11,
+   "pages": 24,
+   "etat": "couvert"
+  },
+  {
+   "id": "cote-d-azur",
+   "nom": "Côte d’Azur et Var",
+   "produits": 8,
+   "collections": 2,
+   "guides": 7,
+   "pages": 17,
+   "etat": "couvert"
+  },
+  {
+   "id": "montagnes",
+   "nom": "Montagnes et Alpes",
+   "produits": 12,
+   "collections": 2,
+   "guides": 2,
+   "pages": 16,
+   "etat": "faible"
+  },
+  {
+   "id": "chateaux",
+   "nom": "Châteaux",
+   "produits": 10,
+   "collections": 1,
+   "guides": 1,
+   "pages": 12,
+   "etat": "faible"
+  },
+  {
+   "id": "personnalise",
+   "nom": "Cadeau personnalisé (maison, photo, carte)",
+   "produits": 0,
+   "collections": 0,
+   "guides": 12,
+   "pages": 14,
+   "etat": "couvert"
+  },
+  {
+   "id": "occasions",
+   "nom": "Occasions (naissance, mariage, crémaillère…)",
+   "produits": 0,
+   "collections": 0,
+   "guides": 26,
+   "pages": 26,
+   "etat": "couvert"
+  },
+  {
+   "id": "entreprise",
+   "nom": "Cadeaux d’entreprise",
+   "produits": 0,
+   "collections": 0,
+   "guides": 6,
+   "pages": 7,
+   "etat": "couvert"
+  }
+ ]
+}

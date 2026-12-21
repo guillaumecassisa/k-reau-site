@@ -146,7 +146,10 @@ module.exports = async function handler(req, res) {
       let visibilite = [];   // chiffres bruts de chaque semaine (api/_seo-visibilite.json), la note est calculée dans la page
       try { visibilite = require('./_seo-visibilite.json'); } catch (e) { console.error('gestion visibilite', e.message); }
       visibilite = (Array.isArray(visibilite) ? visibilite : []).slice().sort((a, b) => String(a.semaine).localeCompare(String(b.semaine))).slice(-26);
-      return res.status(200).json({ rapports, visibilite });
+      let audit = null, roadmap = null;   // audit de l'écosystème (scripts/audit-seo.js) et plan de production noté
+      try { audit = require('./_seo-audit.json'); } catch (e) {}
+      try { roadmap = require('./_seo-roadmap.json'); } catch (e) {}
+      return res.status(200).json({ rapports, visibilite, audit, roadmap });
     }
     if (d.action === 'abonnes') {   // liste des inscrits à la newsletter (page Gestion uniquement, derrière le code)
       const liste = await base('abonnes_detail', {});

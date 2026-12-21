@@ -129,5 +129,7 @@ ${[p.image_en_main,p.image_salon,p.image_etagere,p.image_coffret,p.image_detail,
   }
   if (ajouts) fs.writeFileSync(llms, txt);
   console.log(`llms.txt : ${ajouts} guide(s) ajouté(s)`);
+  // audit de l'écosystème (maillage, pages orphelines, cannibalisation, silos) → api/_seo-audit.json, affiché dans /gestion
+  try { require('child_process').execFileSync('node', [path.join(__dirname, 'audit-seo.js')], { stdio: 'inherit' }); } catch (e) { console.error('audit SEO :', e.message); }
   if (erreurs.length) { console.error('Erreurs JS :', erreurs); process.exit(1); }
 })();
