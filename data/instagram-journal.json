@@ -212,5 +212,14 @@
   "theme": "story",
   "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=1123672379847428249",
   "statut": "programmé"
+ },
+ {
+  "date": "2026-12-26T11:00",
+  "slugs": [
+   "marseille-vieux-port-mediterranee"
+  ],
+  "theme": "nouveauté : Le Vieux-Port et Notre-Dame de la Garde, nouveau style, couleur au choix",
+  "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=-3018756925722639817",
+  "statut": "programmé"
  }
 ]
