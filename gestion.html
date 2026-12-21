@@ -138,7 +138,7 @@ const euros = c => (c / 100).toLocaleString('fr-FR', { style:'currency', currenc
 const STATUTS = [['a-faire','À faire','--afaire'],['en-preparation','En préparation','--prep'],['envoye','Envoyé','--envoye'],['livre','Livré','--livre'],['annule','Annulé','--annule']];
 const nomStatut = k => (STATUTS.find(s => s[0] === k) || STATUTS[0])[1];
 const couleur = k => `var(${(STATUTS.find(s => s[0] === k) || STATUTS[0])[2]})`;
-let SEO = null, CA = null, BOUT = { boutiques: [], ventes: [] }, PARCOURS = [], PPROD = [], DUREES = [], parcoursJours = '7', ABONNES = null, COUTS = {}, code = '', CMDS = [], filtre = 'a-traiter', recherche = '', jours = 90;
+let VISI = [], SEO = null, CA = null, BOUT = { boutiques: [], ventes: [] }, PARCOURS = [], PPROD = [], DUREES = [], parcoursJours = '7', ABONNES = null, COUTS = {}, code = '', CMDS = [], filtre = 'a-traiter', recherche = '', jours = 90;
 try { code = sessionStorage.getItem('kreau-gestion') || ''; } catch {}
 
 async function api(corps) {
@@ -169,7 +169,7 @@ async function charger() {
   $('#deco').hidden = false;
   vueListe();
   api({ action:'boutiques' }).then(r => { BOUT = r; repeindreStats(); }).catch(() => {});
-  api({ action:'seo' }).then(r => { SEO = r.rapports || []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); }).catch(() => { SEO = []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); });
+  api({ action:'seo' }).then(r => { SEO = r.rapports || []; VISI = r.visibilite || []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); }).catch(() => { SEO = []; const z = $('#seo'); if (z) z.outerHTML = blocSEO(); });
   api({ action:'ca' }).then(r => { CA = r; const z = $('#ca'); if (z) z.outerHTML = blocCA(); }).catch(() => { const z = $('#ca'); if (z) z.innerHTML = '<p class="meta">Chiffre d’affaires indisponible pour le moment.</p>'; });
 }
 
@@ -460,6 +460,48 @@ document.addEventListener('click', async e => {
 function repeindreStats() { const ouvert = [...document.querySelectorAll('#stats details')].map(x => x.open); peindreStats(); document.querySelectorAll('#stats details').forEach((x, i) => x.open = ouvert[i]); }
 // ventes en boutique au format des commandes du site (midi du jour de la vente)
 const ventesB = () => (BOUT.ventes || []).map(v => { const [a, m, j] = v.jour.split('-'); return { id: 'b' + v.id, t: +new Date(+a, +m - 1, +j, 12), total: v.montant_centimes, boutique: true }; });
+// Note de visibilité en ligne (sur 100), calculée chaque semaine à partir des chiffres bruts de api/_seo-visibilite.json.
+// Échelle logarithmique : chaque palier (×10) rapporte autant de points ; objectifs = note maximale de chaque partie.
+const VISI_PARTS = [
+  { k:'google', nom:'Recherche Google et IA', pts:35, max:2000, aide:'visiteurs venus de Google, Bing, Gemini…' },
+  { k:'mots_cles', nom:'Mots-clés positionnés', pts:25, max:5000, aide:'mots-clés où le site apparaît dans Google (Semrush)' },
+  { k:'reseaux', nom:'Réseaux sociaux', pts:25, max:5000, aide:'visiteurs venus de Pinterest, Instagram, Facebook' },
+  { k:'visiteurs', nom:'Audience totale', pts:15, max:10000, aide:'visiteurs uniques sur la semaine' }
+];
+function noteVisi(w) {
+  let tot = 0, dispo = 0; const parts = {};
+  for (const p of VISI_PARTS) {
+    const v = w[p.k];
+    if (v == null) { parts[p.k] = null; continue; }
+    const x = p.pts * Math.min(1, Math.log10(1 + v) / Math.log10(1 + p.max));
+    parts[p.k] = x; tot += x; dispo += p.pts;
+  }
+  return { note: dispo ? Math.round(tot * 100 / dispo) : null, parts, partiel: dispo < 100 };
+}
+function blocVisi() {
+  const W = (VISI || []).map(w => ({ ...w, ...noteVisi(w) })).filter(w => w.note != null);
+  if (!W.length) return '';
+  const d = W[W.length - 1], p = W[W.length - 2];
+  const delta = p && p.partiel === d.partiel ? d.note - p.note : null;   // on ne compare que des semaines mesurées de la même façon
+  const coul = n => n >= 70 ? '#3c7a3c' : n >= 45 ? '#b07a1a' : '#a3262a';
+  const sem = s => new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', { day:'numeric', month:'short' });
+  // petit graphique : une barre par semaine, la note au-dessus
+  const L = 300, H = 120, n = W.length, bw = Math.min(46, (L - 20) / n - 10), pas = (L - 20) / n;
+  const barres = W.map((w, i) => { const h = Math.max(2, w.note / 100 * (H - 34)), x = 10 + i * pas + (pas - bw) / 2, y = H - 18 - h;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === n - 1 ? coul(w.note) : w.partiel ? '#ebe5da' : '#cfc8bb'}"${w.partiel ? ' stroke="#b9b0a1" stroke-dasharray="3 2"' : ''}><title>Semaine du ${sem(w.semaine)} : ${w.note}/100${w.partiel ? ' (sans mots-clés)' : ''}</title></rect>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="#22211E">${w.note}${w.partiel ? '*' : ''}</text>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="10" fill="#5E5A52">${sem(w.semaine)}</text>`; }).join('');
+  const ligne = pt => { const v = d.parts[pt.k]; return `<div style="display:grid;grid-template-columns:170px 1fr 56px;gap:8px;align-items:center;font-size:.85rem;margin:4px 0"><span title="${esc(pt.aide)}">${esc(pt.nom)}</span><span style="background:#eee8de;border-radius:3px;height:8px;overflow:hidden"><span style="display:block;height:100%;width:${v == null ? 0 : (v / pt.pts * 100).toFixed(0)}%;background:${coul(v == null ? 0 : v / pt.pts * 100)}"></span></span><span style="text-align:right;color:var(--doux)">${v == null ? 'n.c.' : v.toFixed(0) + ' / ' + pt.pts}</span></div>`; };
+  return `<h3>Note de visibilité en ligne</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end">
+      <div><div style="font-size:2.6rem;font-weight:700;line-height:1;color:${coul(d.note)}">${d.note}<span style="font-size:1rem;color:var(--doux)"> / 100</span></div>
+        <small style="color:var(--doux)">semaine du ${sem(d.semaine)}${delta != null ? ` · <span class="${delta >= 0 ? 'seo-hausse' : 'seo-baisse'}">${delta > 0 ? '+' : ''}${delta} pt${Math.abs(delta) > 1 ? 's' : ''} sur une semaine</span>` : ''}</small></div>
+      <svg viewBox="0 0 ${L} ${H}" width="100%" style="max-width:${L}px" role="img" aria-label="Évolution de la note de visibilité semaine par semaine">${barres}</svg>
+    </div>
+    <div style="margin-top:8px">${VISI_PARTS.map(ligne).join('')}</div>
+    <p class="meta" style="font-size:.78rem">Note sur 100 : Google et assistants IA (35 pts), mots-clés positionnés (25), réseaux sociaux (25), audience totale (15), sur une échelle progressive (chaque ×10 de visiteurs rapporte autant). * ou n.c. = semaine sans mesure des mots-clés : la note est calculée sur les autres parties et n’est pas comparée aux semaines complètes. Mise à jour chaque mardi par l’agent SEO.</p>`;
+}
+
 // Rapport hebdomadaire de l'agent SEO (chaque mardi)
 function blocSEO() {
   if (SEO === null) return '<div id="seo"></div>';
@@ -473,7 +515,8 @@ function blocSEO() {
   const pos = (r.positions || []).map(x => `<tr><td>${esc(x.mot_cle)}</td><td>${nb(x.position)}${x.evolution ? ` <small class="${x.evolution > 0 ? 'seo-hausse' : 'seo-baisse'}">${x.evolution > 0 ? '▲' : '▼'} ${Math.abs(x.evolution)}</small>` : ''}</td><td>${x.url ? `<a href="${esc('https://k-reau.fr' + x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>` : ''}</td></tr>`).join('');
   const hist = R.map(x => { const k = x.chiffres || {}; return `<tr><td>${esc(new Date(x.date + 'T12:00:00').toLocaleDateString('fr-FR'))}</td><td>${nb(k.mots_cles)}</td><td>${nb(k.top10)}</td><td>${nb(k.trafic_estime)}</td><td>${(x.actions || []).length}</td></tr>`; }).join('');
   return `<details class="panneau" id="seo" open><summary>Référencement (SEO) · rapport du ${esc(date(r.date))}</summary><div class="seo-corps">
-    ${r.resume ? `<p>${esc(r.resume)}</p>` : ''}
+    ${blocVisi()}
+    ${r.resume ? `<h3>Cette semaine</h3><p>${esc(r.resume)}</p>` : ''}
     <div class="stats">
       <div class="stat"><span>Mots-clés positionnés</span><strong>${nb(c.mots_cles)}${evo(c.mots_cles, p.mots_cles)}</strong><small>sur Google France (Semrush)</small></div>
       <div class="stat"><span>Dans le top 10</span><strong>${nb(c.top10)}${evo(c.top10, p.top10)}</strong><small>dont ${nb(c.top3)} dans le top 3</small></div>

@@ -143,7 +143,10 @@ module.exports = async function handler(req, res) {
       let rapports = [];
       try { rapports = require('./_seo-rapports.json'); } catch (e) { console.error('gestion seo', e.message); }
       rapports = (Array.isArray(rapports) ? rapports : []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 26);
-      return res.status(200).json({ rapports });
+      let visibilite = [];   // chiffres bruts de chaque semaine (api/_seo-visibilite.json), la note est calculée dans la page
+      try { visibilite = require('./_seo-visibilite.json'); } catch (e) { console.error('gestion visibilite', e.message); }
+      visibilite = (Array.isArray(visibilite) ? visibilite : []).slice().sort((a, b) => String(a.semaine).localeCompare(String(b.semaine))).slice(-26);
+      return res.status(200).json({ rapports, visibilite });
     }
     if (d.action === 'abonnes') {   // liste des inscrits à la newsletter (page Gestion uniquement, derrière le code)
       const liste = await base('abonnes_detail', {});
