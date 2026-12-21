@@ -67,10 +67,10 @@ const COLLECTIONS = {
     offrir:'Un souvenir de la montagne à offrir',
     texte:'La neige, les sapins, les télésièges et les silhouettes des stations : cette collection dessine les Alpes, de Superdévoluy et son immeuble courbe au pied des pistes à la grande falaise de Céüse, au-dessus de Gap. Sur un carreau en céramique de 15 × 15 cm, c’est le cadeau idéal pour ceux qui y passent leurs vacances d’hiver ou qui y ont appris à skier.' },
   'cote-d-azur': { nom:'La Côte d’Azur', titre:'Collection Côte d’Azur', cle:'Côte d’Azur', filtre:'Côte d’Azur', region:'Côte d’Azur', img:'/img/14_Produits_Cote_Azur/cote-d-azur-saint-tropez-terrasses.webp', w:1254, h:1254,
-    court:'Saint-Tropez, Port Grimaud, Nice… La Côte d’Azur en un trait.',
-    intro:'Le port et les terrasses de Saint-Tropez, les canaux de Port Grimaud, le front de mer de Sainte-Maxime et la Promenade des Anglais à Nice : la Côte d’Azur dessinée au trait, chaque lieu avec son nom en calligraphie.',
-    seo:'Carreaux décoratifs Côte d’Azur | Saint-Tropez, Nice – K-Reau',
-    seoDesc:'Carreaux en céramique illustrés de la Côte d’Azur : Saint-Tropez, Port Grimaud, Sainte-Maxime, Nice et sa chaise bleue. Idée cadeau dès 15,90 €.',
+    court:'Cannes, Saint-Tropez, Port Grimaud, Nice… La Côte d’Azur en un trait.',
+    intro:'Le Palais des Festivals et son tapis rouge à Cannes, le port et les terrasses de Saint-Tropez, les canaux de Port Grimaud, le front de mer de Sainte-Maxime et la Promenade des Anglais à Nice : la Côte d’Azur dessinée au trait, chaque lieu avec son nom en calligraphie.',
+    seo:'Carreaux décoratifs Côte d’Azur | Cannes, Saint-Tropez, Nice – K-Reau',
+    seoDesc:'Carreaux en céramique illustrés de la Côte d’Azur : Cannes et son tapis rouge, Saint-Tropez, Port Grimaud, Sainte-Maxime, Nice. Idée cadeau dès 15,90 €.',
     h1:'Carreaux décoratifs de la Côte d’Azur',
     offrir:'Un souvenir de la Côte d’Azur à offrir',
     texte:'Les terrasses rouges et les voiliers du port de Saint-Tropez, les canaux et les petits ponts de Port Grimaud, les pins parasols de Sainte-Maxime, la chaise bleue de la Promenade des Anglais et la place de village à l’ombre des platanes : la Côte d’Azur dessinée sur des carreaux en céramique de 15 × 15 cm. Le cadeau idéal pour ceux qui y passent leurs étés ou qui ont la chance d’y vivre.' },
@@ -2444,8 +2444,8 @@ const GUIDES_TOUS = [
 <h2>Les saveurs niçoises</h2>
 <p>La socca, galette de farine de pois chiches cuite au four à bois, se mange brûlante, poivrée, en se promenant. Ajoutez le pan bagnat, la pissaladière aux oignons et aux anchois, la salade niçoise et les petits farcis : la cuisine niçoise est une raison de visite à elle seule.</p>
 <h2>Un souvenir de Nice</h2>
-<p>Notre carreau ${PL('cote-d-azur-nice','Nice')}, dans la ${CL('cote-d-azur','collection Côte d’Azur')}, réunit la chaise bleue, les palmiers, le dôme du Negresco et la courbe de la baie des Anges, avec le nom de la ville en calligraphie. Un cadeau pour les Niçois exilés et tous ceux qui ont regardé la mer depuis une chaise bleue.</p>`,
-  produits: ['cote-d-azur-nice','cote-d-azur-saint-tropez-terrasses','cote-d-azur-saint-tropez-port','cote-d-azur-port-grimaud','cote-d-azur-sainte-maxime','marseille-vieux-port','marseille-notre-dame-de-la-garde','les-embiez'],
+<p>Notre carreau ${PL('cote-d-azur-nice','Nice')}, dans la ${CL('cote-d-azur','collection Côte d’Azur')}, réunit la chaise bleue, les palmiers, le dôme du Negresco et la courbe de la baie des Anges, avec le nom de la ville en calligraphie. Un cadeau pour les Niçois exilés et tous ceux qui ont regardé la mer depuis une chaise bleue. Plus à l’ouest, la même collection dessine ${PL('cote-d-azur-cannes-palais-festivals','Cannes et le tapis rouge du Palais des Festivals')}.</p>`,
+  produits: ['cote-d-azur-nice','cote-d-azur-cannes-palais-festivals','cote-d-azur-saint-tropez-terrasses','cote-d-azur-saint-tropez-port','cote-d-azur-port-grimaud','cote-d-azur-sainte-maxime','marseille-vieux-port','marseille-notre-dame-de-la-garde'],
   motCle: 'Promenade des Anglais Nice',
   faq: [
    ['Pourquoi les chaises de Nice sont-elles bleues ?', 'Les chaises bleues de la Promenade des Anglais rappellent la couleur de la mer et du ciel : elles sont devenues le symbole de la ville.'],

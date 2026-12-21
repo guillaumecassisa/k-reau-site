@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "pages": 186,
+ "pages": 187,
  "par_type": [
   {
    "type": "page",
@@ -20,7 +20,7 @@
   },
   {
    "type": "produit",
-   "nombre": 81
+   "nombre": 82
   },
   {
    "type": "accueil",
@@ -78,10 +78,10 @@
   {
    "id": "cote-d-azur",
    "nom": "Côte d’Azur et Var",
-   "produits": 8,
+   "produits": 9,
    "collections": 2,
    "guides": 7,
-   "pages": 17,
+   "pages": 18,
    "etat": "couvert"
   },
   {
