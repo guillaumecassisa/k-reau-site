@@ -951,6 +951,38 @@ const prixTaille = (slug, taille) => arrondi(prixDe(slug) - (taille === '10' ? C
 const prixSurMesure = taille => taille === '10' ? CONFIG.prix.surMesure10 : CONFIG.prix.surMesure;
 const TAILLES = { '15': 'Carreau 15 × 15 cm', '10': 'Carreau 10 × 10 cm' };
 // choix de la taille (fiches, coffrets, sur mesure) : mêmes pastilles partout
+// Couleur du dessin, pour les modèles proposés « dans la couleur de votre choix » (champ couleurs du catalogue)
+const ENCRES = [
+  { id:'bleu', nom:'Bleu Méditerranée', hex:'#1B2C8F' },
+  { id:'noir', nom:'Noir', hex:'#1E1E1C' },
+  { id:'terracotta', nom:'Terracotta', hex:'#B24C2C' },
+  { id:'olive', nom:'Vert olive', hex:'#56662B' },
+  { id:'bordeaux', nom:'Bordeaux', hex:'#7C1F2D' },
+  { id:'lavande', nom:'Lavande', hex:'#6B5B9E' }
+];
+const encre = id => ENCRES.find(e => e.id === id) || ENCRES[0];
+function choixCouleurHTML(){
+  return `<div class="opt-ligne"><span class="opt-titre">Couleur du dessin</span><div class="opt-choix" role="radiogroup" aria-label="Couleur du dessin">
+    ${ENCRES.map((e, i) => `<label class="opt"><input type="radio" name="couleur" value="${e.id}"${i ? '' : ' checked'}><span class="opt-nom"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${e.hex};margin-right:6px;vertical-align:-1px"></span>${e.nom}</span></label>`).join('')}
+  </div></div>`;
+}
+// Recolore la photo principale (dessin bleu sur fond crème) dans la couleur choisie : aperçu indicatif
+const recolorations = {};
+function photoRecoloree(src, id){
+  const cle = src + '|' + id;
+  if(recolorations[cle]) return Promise.resolve(recolorations[cle]);
+  return new Promise((ok, ko) => { const im = new Image(); im.onload = () => {
+    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), t = d.data, h = encre(id).hex, cible = [1,3,5].map(k => parseInt(h.slice(k, k+2), 16)), ref = [16, 30, 118];
+    for(let i = 0; i < t.length; i += 4){
+      const r = t[i], b = t[i+2];
+      if(b - r < 18) continue;   // ni bleu, ni encre : fond, crochet doré, reflets
+      const a = Math.max(0, Math.min(1, (228 - r) / 208));
+      for(let k = 0; k < 3; k++) t[i+k] = Math.max(0, Math.min(255, Math.round(t[i+k] + a * (cible[k] - ref[k]))));
+    }
+    x.putImageData(d, 0, 0); ok(recolorations[cle] = c.toDataURL('image/jpeg', .9));
+  }; im.onerror = ko; im.src = src; });
+}
 function choixTailleHTML(nom, prix15, prix10, lab = 'Taille'){
   return `<div class="opt-ligne"><span class="opt-titre">${lab}</span><div class="opt-choix" role="radiogroup" aria-label="${lab}">
     <label class="opt"><input type="radio" name="${nom}" value="15" checked><span class="opt-nom">Classique</span><span class="opt-detail">15 × 15 cm</span><span class="opt-prix">${prixEur(prix15)}</span></label>
@@ -1542,7 +1574,8 @@ function vueProduit(slug){
     p.image_etagere && { src:p.image_etagere, alt:`Carreau ${p.nom} posé sur un chevalet dans une bibliothèque en bois, lumière du soir`, label:'Le carreau chez vous', pos:'52% 45%' },
     p.image_detail && { src:p.image_detail, alt:`Gros plan sur le dessin au trait du carreau ${p.nom}`, label:'Détail du dessin', pos:'50% 50%' },
     p.image_coffret && { src:p.image_coffret, alt:`Carreau ${p.nom} dans son coffret K-Reau en carton kraft, prêt à être expédié`, label:'Dans son coffret d’expédition', pos:'60% 72%' },
-    p.image_dimensions && { src:p.image_dimensions, alt:`Dimensions du carreau ${p.nom} : 15 cm de largeur et 15 cm de hauteur`, label:'Dimensions : 15 × 15 cm', pos:'50% 50%' }
+    p.image_dimensions && { src:p.image_dimensions, alt:`Dimensions du carreau ${p.nom} : 15 cm de largeur et 15 cm de hauteur`, label:'Dimensions : 15 × 15 cm', pos:'50% 50%' },
+    ...(Array.isArray(p.images_plus) ? p.images_plus.map(x => ({ src:'/' + String(x.src).replace(/^\//, ''), alt:x.alt || `Carreau ${p.nom}`, label:x.label || p.nom, pos:'50% 50%' })) : [])
   ].filter(Boolean);
   const trail = k==='les-embiez' && embiezSeul() ? [['Accueil','/'],['Les Embiez','']] : [['Accueil','/'],[c.nom,'/collections/'+k],[p.nom,'']];
   app.innerHTML = `
@@ -1570,7 +1603,7 @@ function vueProduit(slug){
       <p class="fiche-desc">${esc(p.description)}</p>
       ${prix ? `<p class="prix">${prix}</p>` : ''}
       ${versionsHTML(p)}
-      ${LIVE && prix ? `<div class="options-fiche">${maquetteHTML(p)}${choixTailleHTML('taille', prixTaille(p.slug,'15'), prixTaille(p.slug,'10'))}
+      ${LIVE && prix ? `<div class="options-fiche">${maquetteHTML(p)}${p.couleurs ? choixCouleurHTML() : ''}${choixTailleHTML('taille', prixTaille(p.slug,'15'), prixTaille(p.slug,'10'))}
       <div class="opt-ligne"><span class="opt-titre">Support</span><div class="opt-choix" role="radiogroup" aria-label="Support">
         <label class="opt"><input type="radio" name="support" value="" checked><span class="opt-nom">Sans</span><span class="opt-detail">support</span></label>
         <label class="opt"><input type="radio" name="support" value="chevalet"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.chevalet)}</span></label>
@@ -1620,7 +1653,7 @@ function vueProduit(slug){
   const princ = $('#g-princ'); let vueActive = 0;
   const afficherVue = i => {
     vueActive = (i + vues.length) % vues.length; const v = vues[vueActive], img = princ.querySelector('img');
-    img.srcset = vueActive === 0 ? `${p.miniature} 600w, ${v.src} 1254w` : ''; img.src = v.src; img.alt = v.alt; img.style.objectPosition = v.pos;
+    img.srcset = vueActive === 0 && !v.src.startsWith('data:') ? `${p.miniature} 600w, ${v.src} 1254w` : ''; img.src = v.src; img.alt = v.alt; img.style.objectPosition = v.pos;
     app.querySelectorAll('.vignette').forEach(x => x.setAttribute('aria-pressed', +x.dataset.i === vueActive));
     const c = $('#g-compteur'); if(c) c.textContent = `${vueActive+1} / ${vues.length}`;
   };
@@ -1638,12 +1671,18 @@ function vueProduit(slug){
     let q = 1; const out = $('#qte-out');
     app.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { q = Math.max(1, Math.min(20, q + +b.dataset.q)); out.textContent = q; }));
     // taille et support choisis sur la fiche : le prix affiché suit le choix
-    let taille = '15', support = '';
+    let taille = '15', support = '', couleur = 'bleu';
     const majPrix = () => { majMaquette(p, taille, support); const t = arrondi(prixTaille(p.slug, taille) + (support ? CONFIG.prix[support] : 0)); app.querySelectorAll('.fiche-infos .prix, #barre-achat strong').forEach(e => e.innerHTML = prixBarre(t)); };
     app.querySelectorAll('input[name="taille"]').forEach(x => x.addEventListener('change', () => { taille = x.value; majPrix(); }));
     app.querySelectorAll('input[name="support"]').forEach(x => x.addEventListener('change', () => { support = x.value; majPrix(); }));
+    const photo0 = vues[0].src;
+    app.querySelectorAll('input[name="couleur"]').forEach(x => x.addEventListener('change', async () => {
+      couleur = x.value;
+      try { vues[0].src = couleur === 'bleu' ? photo0 : await photoRecoloree(photo0, couleur); } catch(e){ vues[0].src = photo0; }
+      afficherVue(0);
+    }));
     majMaquette(p, taille, support);
-    const ajouterChoix = n => { Panier.ajouter({ type:'carreau', slug:p.slug, q:n, ...(taille === '10' ? { taille } : {}) }); if(support) Panier.ajouter({ type:support, q:n }); toast(`${p.nom} ajouté au panier`); Panier.ouvrir(); };
+    const ajouterChoix = n => { Panier.ajouter({ type:'carreau', slug:p.slug, q:n, ...(taille === '10' ? { taille } : {}), ...(p.couleurs ? { couleur } : {}) }); if(support) Panier.ajouter({ type:support, q:n }); toast(`${p.nom} ajouté au panier`); Panier.ouvrir(); };
     $('#ajout').addEventListener('click', () => ajouterChoix(q));
     // barre d'achat fixe sur mobile : visible quand le bouton principal sort de l'écran
     const barre = $('#barre-achat');
@@ -5666,7 +5705,7 @@ const Panier = {
   message: store.get('kreau-message', ''),
   destination: store.get('kreau-destination', LANG === 'en' ? 'EU' : 'FR'),
   sauver(){ store.set('kreau-panier', this.lignes); store.set('kreau-message', this.message); this.badge(); },
-  cle(l){ const t = l.taille === '10' ? '@10' : ''; return l.type==='chevalet' ? 'v:chevalet' : l.type==='attache' ? 'v:attache' : l.type==='carreau' ? 'c:'+l.slug+t : l.type==='coffret' ? 'k:'+l.slugs.join('+')+t : l.type==='carte' ? 'g:'+l.montant : 's:'+l.id; },
+  cle(l){ const t = (l.taille === '10' ? '@10' : '') + (l.couleur ? '~' + l.couleur : ''); return l.type==='chevalet' ? 'v:chevalet' : l.type==='attache' ? 'v:attache' : l.type==='carreau' ? 'c:'+l.slug+t : l.type==='coffret' ? 'k:'+l.slugs.join('+')+t : l.type==='carte' ? 'g:'+l.montant : 's:'+l.id; },
   prix(l){ return l.type==='chevalet' ? CONFIG.prix.chevalet : l.type==='attache' ? CONFIG.prix.attache : l.type==='carreau' ? prixTaille(l.slug, l.taille) : l.type==='coffret' ? prixCoffret(l.slugs || [], l.taille) : l.type==='sur-mesure' ? (l.style === 'libre' && !l.dessin ? (l.taille === '10' ? CONFIG.prix.creation10 : CONFIG.prix.creation) : prixSurMesure(l.taille)) : l.montant/100; },
   physique(){ return this.lignes.filter(l=>l.type!=='carte').reduce((t,l)=>t+this.prix(l)*l.q,0); },
   total(){ return this.lignes.reduce((t,l)=>t+this.prix(l)*l.q,0); },
@@ -5687,7 +5726,7 @@ const Panier = {
     return `<div class="ligne-visuel icone">${l.type==='carte'?ICO_CARTE:ICO_SM}</div>`;
   },
   libelle(l){
-    if(l.type==='carreau') return `<strong>${esc(parSlug(l.slug).nom)}</strong><span class="sous">${TAILLES[l.taille === '10' ? '10' : '15']}</span>`;
+    if(l.type==='carreau') return `<strong>${esc(parSlug(l.slug).nom)}</strong><span class="sous">${TAILLES[l.taille === '10' ? '10' : '15']}${l.couleur ? ' · ' + esc(encre(l.couleur).nom) : ''}</span>`;
     if(l.type==='attache') return `<strong>Attache murale adhésive</strong><span class="sous">À coller au dos du carreau, pour l’accrocher sans percer</span>`;
     if(l.type==='coffret') return `<strong>${esc(l.nom||'Coffret 3 carreaux')}</strong><span class="sous">${l.taille === '10' ? '10 × 10 cm · ' : ''}${l.slugs.map(x=>esc(parSlug(x).nom)).join(' · ')}</span>`;
     if(l.type==='chevalet') return `<strong>Chevalet trépied en bois brut</strong><span class="sous">L 8 × H 15 cm · pour poser votre carreau</span>`;

@@ -61,7 +61,10 @@ module.exports = async function handler(req, res) {
     const T10 = petit ? ' · 10 × 10 cm' : '';
     if (type === 'carreau' && PRODUITS[l.slug]) {
       const pu = prixCarreau(l.slug) - (petit ? PRIX.reduction10 : 0);
-      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: pu, product_data: { name: `Carreau K-Reau · ${PRODUITS[l.slug].nom}${T10}`, images: [image(l.slug)] } } });
+      // couleur du dessin au choix pour certains modèles (champ couleurs du catalogue) ; bleu par défaut
+      const ENCRES = { bleu: 'Bleu Méditerranée', noir: 'Noir', terracotta: 'Terracotta', olive: 'Vert olive', bordeaux: 'Bordeaux', lavande: 'Lavande' };
+      const enc = PRODUITS[l.slug].couleurs ? ' · dessin ' + (ENCRES[l.couleur] || ENCRES.bleu) : '';
+      items.push({ quantity: q(l), price_data: { currency: 'eur', unit_amount: pu, product_data: { name: `Carreau K-Reau · ${PRODUITS[l.slug].nom}${T10}${enc}`, images: [image(l.slug)] } } });
       physique += pu * q(l); resume.push(`${l.slug}${petit ? '@10' : ''}x${q(l)}`);
     } else if (type === 'coffret' && Array.isArray(l.slugs) && l.slugs.length === 3 && l.slugs.every(s => PRODUITS[s])) {
       const noms = l.slugs.map(s => PRODUITS[s].nom);

@@ -6,8 +6,9 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cat = json.load(open(f'{R}/data/catalogue_produits.json', encoding='utf-8'))
 n = 0
 for p in cat:
-    for k in ('image_principale', 'image_en_main', 'image_salon', 'image_etagere', 'image_detail', 'image_coffret', 'image_dimensions'):
-        src = p.get(k)
+    srcs = [p.get(k) for k in ('image_principale', 'image_en_main', 'image_salon', 'image_etagere', 'image_detail', 'image_coffret', 'image_dimensions')]
+    srcs += [x.get('src') for x in p.get('images_plus') or [] if isinstance(x, dict)]   # photos supplémentaires de la galerie
+    for src in srcs:
         if not src: continue
         src = src.lstrip('/'); dst = 'img/vignettes/' + src[4:]
         a, b = f'{R}/{src}', f'{R}/{dst}'
