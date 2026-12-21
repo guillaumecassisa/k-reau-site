@@ -781,7 +781,7 @@ function vueProduit(slug){
       <div class="opt-ligne"><span class="opt-titre">Support</span><div class="opt-choix" role="radiogroup" aria-label="Support">
         <label class="opt"><input type="radio" name="support" value="" checked><span class="opt-nom">Sans</span><span class="opt-detail">support</span></label>
         <label class="opt"><input type="radio" name="support" value="chevalet"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.chevalet)}</span></label>
-        <label class="opt"><input type="radio" name="support" value="attache"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.attache)}</span></label>
+        <label class="opt opt-avec-vignette"><input type="radio" name="support" value="attache"><img class="opt-vignette" src="/img/accessoires/attache-murale.webp" alt="Attache murale adhésive collée au dos d’un carreau" width="44" height="44" loading="lazy"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.attache)}</span></label>
       </div></div></div>` : ''}
       ${prix ? `<p class="livraison-estimee" id="livraison-estimee"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><strong>${livraisonEstimee()}</strong><br><span class="small muted">si vous commandez aujourd’hui · expédition sous 5 à 7 jours, livraison en ${LANG === 'en' ? 'Europe' : 'France'}</span></span></p>
       <p class="noel-fiche" id="noel-fiche" hidden></p>` : ''}
@@ -4586,7 +4586,7 @@ function vueCreationLibre(){
         <div class="opt-ligne"><span class="opt-titre">Support</span><div class="opt-choix" role="radiogroup" aria-label="Support">
           <label class="opt"><input type="radio" name="support-cl" value="" checked><span class="opt-nom">Sans</span><span class="opt-detail">support</span></label>
           <label class="opt"><input type="radio" name="support-cl" value="chevalet"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.chevalet)}</span></label>
-          <label class="opt"><input type="radio" name="support-cl" value="attache"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.attache)}</span></label>
+          <label class="opt opt-avec-vignette"><input type="radio" name="support-cl" value="attache"><img class="opt-vignette" src="/img/accessoires/attache-murale.webp" alt="Attache murale adhésive collée au dos d’un carreau" width="44" height="44" loading="lazy"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ ${prixEur(CONFIG.prix.attache)}</span></label>
         </div></div></div>
       <div class="encart cl-panneau">
         <div><span class="opt-titre">Votre carreau</span><ul class="cl-liste" id="cl-liste"></ul></div>

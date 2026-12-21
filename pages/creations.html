@@ -454,6 +454,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--mer);outline-off
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt:has(input:checked){border-color:var(--olivier);box-shadow:inset 0 0 0 1px var(--olivier)}
 .opt:has(input:focus-visible){outline:2px solid var(--olivier);outline-offset:2px}
+.opt-avec-vignette{padding-right:62px}
+.opt-vignette{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--joint);background:var(--blanc)}
 .opt-nom{font-weight:600}.opt-detail{font-size:.8rem;color:var(--doux,#5E5A52)}.opt-prix{font-size:.85rem;font-weight:700;color:var(--olivier)}
 .barre-coffret{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 16px;background:var(--encre);color:var(--ceramique);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
 .barre-coffret .places{display:flex;gap:6px}
@@ -778,7 +780,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
         <div class="opt-ligne"><span class="opt-titre">Support</span><div class="opt-choix" role="radiogroup" aria-label="Support">
           <label class="opt"><input type="radio" name="support-cl" value="" checked=""><span class="opt-nom">Sans</span><span class="opt-detail">support</span></label>
           <label class="opt"><input type="radio" name="support-cl" value="chevalet"><span class="opt-nom">Chevalet</span><span class="opt-detail">en bois</span><span class="opt-prix">+ 2,90&nbsp;€</span></label>
-          <label class="opt"><input type="radio" name="support-cl" value="attache"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ 2,00&nbsp;€</span></label>
+          <label class="opt opt-avec-vignette"><input type="radio" name="support-cl" value="attache"><img class="opt-vignette" src="/img/accessoires/attache-murale.webp" alt="Attache murale adhésive collée au dos d’un carreau" width="44" height="44" loading="lazy"><span class="opt-nom">Attache</span><span class="opt-detail">murale adhésive</span><span class="opt-prix">+ 2,00&nbsp;€</span></label>
         </div></div></div>
       <div class="encart cl-panneau">
         <div><span class="opt-titre">Votre carreau</span><ul class="cl-liste" id="cl-liste"><li><button type="button" class="cl-el actif" data-sel="0"><span class="cl-ico" aria-hidden="true">♡</span><span>Branche d’olivier</span></button><button type="button" class="cl-suppr" data-suppr="0" aria-label="Supprimer cet élément">×</button></li><li><button type="button" class="cl-el" data-sel="1"><span class="cl-ico" aria-hidden="true">♡</span><span>Branche d’olivier</span></button><button type="button" class="cl-suppr" data-suppr="1" aria-label="Supprimer cet élément">×</button></li><li><button type="button" class="cl-el" data-sel="2"><span class="cl-ico" aria-hidden="true">T</span><span>Emma &amp; Jules</span></button><button type="button" class="cl-suppr" data-suppr="2" aria-label="Supprimer cet élément">×</button></li><li><button type="button" class="cl-el" data-sel="3"><span class="cl-ico" aria-hidden="true">T</span><span>22 juin 2026</span></button><button type="button" class="cl-suppr" data-suppr="3" aria-label="Supprimer cet élément">×</button></li></ul></div>
@@ -904,7 +906,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
 
 <div id="couche"></div>
 
-<script src="/assets/app.8a78e81814.js" defer=""></script>
+<script src="/assets/app.e08cba8a34.js" defer=""></script>
 
 
 
