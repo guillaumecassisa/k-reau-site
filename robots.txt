@@ -29,6 +29,8 @@ Disallow: /gestion
 Disallow: /api/
 Disallow: /data/
 Allow: /data/carte.json
+# Le catalogue public est nécessaire au rendu des fiches et collections.
+Allow: /data/catalogue_produits.json
 Allow: /
 
 # Aspirateurs d'images et agrégateurs : refusés (protection des dessins)

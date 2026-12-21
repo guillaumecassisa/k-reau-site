@@ -106,6 +106,16 @@
       "source": "/en/creation-libre",
       "destination": "/en/creations",
       "permanent": true
+    },
+    {
+      "source": "/en/idees-cadeaux",
+      "destination": "/idees-cadeaux",
+      "permanent": true
+    },
+    {
+      "source": "/en/idees-cadeaux/:o",
+      "destination": "/idees-cadeaux/:o",
+      "permanent": true
     }
   ],
   "headers": [

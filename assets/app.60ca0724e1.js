@@ -110,7 +110,7 @@ const cheminFR = (p = location.pathname) => p.replace(/^\/en(?=\/|$)/, '') || '/
 const avecLangue = u => {
   if(LANG !== 'en' || typeof u !== 'string' || !u.startsWith('/') || u.startsWith('//')) return u;
   const ch = u.split(/[?#]/)[0];
-  if(/^\/(en(\/|$)|guides(\/|$)|img\/|api\/|data\/|_vercel)/.test(ch) || /\.[a-z0-9]+$/i.test(ch)) return u;
+  if(/^\/(en(\/|$)|guides(\/|$)|idees-cadeaux(\/|$)|img\/|api\/|data\/|_vercel)/.test(ch) || /\.[a-z0-9]+$/i.test(ch)) return u;
   return ch === '/' ? '/en' + u.slice(1) : '/en' + u;
 };
 for(const f of ['pushState','replaceState']){ const o = history[f].bind(history); history[f] = (st, t, u) => o(st, t, u == null ? u : avecLangue(String(u))); }
@@ -185,7 +185,7 @@ function setMeta(title, desc, opts = {}){
   const url = 'https://k-reau.fr' + (location.pathname === '/' ? '/' : location.pathname.replace(/\/$/,''));
   set('link[rel="canonical"]','href',url); set('meta[property="og:url"]','content',url);
   { // versions linguistiques (hreflang) et sélecteur FR | EN
-    const fr = cheminFR(), guide = /^\/guides(\/|$)/.test(fr), en = guide ? null : (fr === '/' ? '/en' : '/en' + fr);
+    const fr = cheminFR(), francaisSeulement = /^\/(guides|idees-cadeaux)(\/|$)/.test(fr) || fr === '/404', en = francaisSeulement ? null : (fr === '/' ? '/en' : '/en' + fr);
     const alt = (hl, href) => { let l = document.querySelector(`link[rel="alternate"][hreflang="${hl}"]`); if(!href){ l?.remove(); return; } if(!l){ l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = hl; document.head.appendChild(l); } l.href = 'https://k-reau.fr' + href; };
     alt('fr', fr); alt('en', en); alt('x-default', fr);
     set('meta[property="og:locale"]','content', LANG === 'en' ? 'en_GB' : 'fr_FR');
@@ -217,7 +217,11 @@ async function charger(){
     if(LANG === 'en' && !window.__kreauI18n) await new Promise(ok => { addEventListener('kreau-i18n', ok, { once:true }); setTimeout(ok, 4000); }); // traduction chargée avant d'afficher
     const tous = (await r.json()).filter(p => p.publie !== false).map(p => ({...p, image_principale: abs(p.image_principale), miniature: abs(p.miniature), image_detail: abs(p.image_detail), image_coffret: abs(p.image_coffret), image_dimensions: abs(p.image_dimensions), image_etagere: abs(p.image_etagere), image_en_main: abs(p.image_en_main), image_salon: abs(p.image_salon)})); ERREUR = null;
     VARIANTES = tous.filter(p => p.variante_de); PRODUITS = tous.filter(p => !p.variante_de);
-  }catch(e){ ERREUR = e; }
+  }catch(e){
+    ERREUR = e;
+    // Le HTML prérendu reste utilisable et indexable même si le catalogue ne charge pas.
+    if(app.dataset.prerendu && !vueCourante) return;
+  }
   document.querySelectorAll('[data-coll]').forEach(el => el.hidden = !collPubliee(el.dataset.coll));
   route();
 }
@@ -317,7 +321,7 @@ function formInteret(contexte, titre='Être informé du lancement', bouton='Me p
 
 /* ===== Vues ===== */
 function vueAccueil(){
-  setMeta('Carreaux décoratifs de Provence et Marseille | Idée cadeau K-Reau','Carreaux en céramique illustrés : Vieux-Port, calanques, Côte Bleue, Luberon, Sainte-Victoire… Dessinés et imprimés à Mallemort, en 10 × 10 ou 15 × 15 cm, dès 15,90 €.', { ld: [LD_SITE, faqLD()] });
+  setMeta(LANG === 'en' ? 'Carreaux décoratifs de Provence et Marseille | Idée cadeau K-Reau' : 'Cadeaux de Provence & Marseille | Carreaux décoratifs K-Reau', LANG === 'en' ? 'Carreaux en céramique illustrés : Vieux-Port, calanques, Côte Bleue, Luberon, Sainte-Victoire… Dessinés et imprimés à Mallemort, en 10 × 10 ou 15 × 15 cm, dès 15,90 €.' : 'Un souvenir de Provence à offrir : carreaux illustrés de Marseille, Aix, Luberon et Côte Bleue. Dessinés et imprimés à Mallemort, dès 15,90 €. Personnalisation possible.', { ld: [LD_SITE, faqLD()] });
   const homeList = () => CONFIG.homeSlugs.map(parSlug).filter(Boolean);
   const minis = ['marseille-vieux-port','cote-bleue-port-niolon','marseille-calanque-sormiou','cote-bleue-estaque'];
   app.innerHTML = `
@@ -451,6 +455,7 @@ function vueAccueil(){
       <p>Dans le <a class="lien" href="/collections/luberon">Luberon</a>, les villages de <a class="lien" href="/produits/luberon-gordes">Gordes</a>, <a class="lien" href="/produits/luberon-lourmarin">Lourmarin</a> et <a class="lien" href="/produits/luberon-l-isle-sur-la-sorgue">L’Isle-sur-la-Sorgue</a>.</p>
       <p>Plus loin, les sommets de Provence : la <a class="lien" href="/produits/montagnes-sainte-victoire">Sainte-Victoire</a>, le <a class="lien" href="/produits/montagnes-garlaban">Garlaban</a>, le <a class="lien" href="/produits/montagnes-mont-ventoux">Mont Ventoux</a>, la <a class="lien" href="/produits/montagnes-sainte-baume">Sainte-Baume</a> ou le <a class="lien" href="/produits/montagnes-mont-faron">Mont Faron</a>. Et les grands châteaux de France : <a class="lien" href="/produits/chateaux-versailles">Versailles</a>, <a class="lien" href="/produits/chateaux-chambord">Chambord</a>, <a class="lien" href="/produits/chateaux-chenonceau">Chenonceau</a>, <a class="lien" href="/produits/chateaux-amboise">Amboise</a>, <a class="lien" href="/produits/chateaux-azay-le-rideau">Azay-le-Rideau</a> ou <a class="lien" href="/produits/chateaux-saumur">Saumur</a>.</p>
       <h3>Une idée cadeau souvenir, élégante et originale</h3>
+      ${LANG !== 'en' ? `<p>Vous cherchez un <a class="lien" href="/collections/marseille">cadeau original de Marseille</a>, une <a class="lien" href="/collections/aix-en-provence">idée cadeau d’Aix-en-Provence</a> ou un <a class="lien" href="/sur-mesure">carreau personnalisé d’après une photo de maison</a> ? Choisissez un lieu précis plutôt qu’un souvenir générique. Nos illustrations permettent de retrouver les lieux de famille, de vacances ou d’enfance.</p>` : ''}
       <p>Chaque carreau associe un dessin au trait noir et le nom du lieu en calligraphie. C’est un cadeau original pour un Marseillais exilé, un amoureux de la Provence ou du patrimoine, une crémaillère, un départ ou un anniversaire : un souvenir élégant, loin des objets touristiques. À poser sur un meuble ou à accrocher au mur, il apporte une touche de décoration à la maison.</p>
       <p>Pour offrir, composez un <a class="lien" href="/coffrets">coffret de 3 carreaux</a>, faites dessiner <a class="lien" href="/sur-mesure">votre propre lieu sur mesure</a> ou choisissez une <a class="lien" href="/carte-cadeau">carte cadeau</a>.</p>
       <p>Tous les modèles sont à partir de 15,90 € en 10 × 10 cm (19,90 € en 15 × 15 cm), expédiés en France sous 5 à 7 jours, avec la livraison offerte dès 50 € d’achat. Découvrez la <a class="lien" href="/collections/marseille">collection Marseille</a>, la <a class="lien" href="/collections/cote-bleue">collection Côte Bleue</a>, <a class="lien" href="/collections/aix-en-provence">Aix-en-Provence</a>, <a class="lien" href="/collections/luberon">le Luberon</a>, <a class="lien" href="/collections/cote-d-azur">la Côte d’Azur</a>, <a class="lien" href="/collections/montagnes-du-sud">les Montagnes du Sud</a>, <a class="lien" href="/collections/les-embiez">les îles du Var</a> et <a class="lien" href="/collections/chateaux">les Châteaux</a>, ou cherchez votre lieu sur <a class="lien" href="/carte-des-lieux">la carte</a>.</p>
@@ -499,7 +504,8 @@ function faqHTML(){
 function vueCollection(k){
   const c = COLLECTIONS[k];
   const list = deCollection(k);
-  setMeta(c.seo, c.seoDesc, { image: c.img, ld: { '@context':'https://schema.org', '@type':'CollectionPage', name:c.h1, description:c.seoDesc, url:'https://k-reau.fr/collections/'+k,
+  const seoTitre = LANG !== 'en' && k === 'marseille' ? 'Cadeau original Marseille : carreaux souvenirs en céramique | K-Reau' : c.seo;
+  setMeta(seoTitre, c.seoDesc, { image: c.img, ld: { '@context':'https://schema.org', '@type':'CollectionPage', name:c.h1, description:c.seoDesc, url:'https://k-reau.fr/collections/'+k,
     mainEntity:{ '@type':'ItemList', itemListElement: list.map((p,i)=>({ '@type':'ListItem', position:i+1, url:'https://k-reau.fr/produits/'+p.slug, name:p.nom })) } } });
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">
@@ -1110,7 +1116,7 @@ const GUIDES_TOUS = [
 {
   slug: 'que-ramener-de-marseille',
   titre: 'Que ramener de Marseille ? 10 idées de souvenirs authentiques',
-  metaT: "Que ramener de Marseille ? 10 souvenirs et cadeaux de Marseille | K-Reau",
+  metaT: "Que ramener de Marseille ? 10 souvenirs et cadeaux originaux",
   metaD: 'Savon de Marseille, navettes, santons, carreau illustré du Vieux-Port : 10 idées de souvenirs marseillais authentiques, loin des objets touristiques.',
   date: '2026-10-31',
   image: '/img/03_Produits_Marseille/marseille-vieux-port.webp',
@@ -1147,7 +1153,7 @@ const GUIDES_TOUS = [
 {
   slug: 'idees-cadeaux-provence',
   titre: 'Idées cadeaux Provence : 8 cadeaux qui sentent le Sud',
-  metaT: "Spécialité provençale à offrir : 8 idées de cadeau provençal",
+  metaT: "Idées cadeaux de Provence : 8 spécialités et souvenirs à offrir",
   metaD: 'Quelle spécialité provençale offrir ? Lavande, calissons d’Aix, huile d’olive, santon ou carreau de la Sainte-Victoire : 8 idées de cadeau provençal.',
   date: '2026-10-31',
   image: '/img/09_Produits_Montagnes/montagnes-sainte-victoire.webp',
@@ -3240,6 +3246,11 @@ function vueGuide(slug){
     ...(g.faq ? [{ '@context':'https://schema.org', '@type':'FAQPage', mainEntity: g.faq.map(([q,r])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:r } })) }] : []),
     { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[['Accueil','https://k-reau.fr/'],['Guides','https://k-reau.fr/guides'],[g.titre,url]].map(([n,u],i)=>({ '@type':'ListItem', position:i+1, name:n, item:u })) } ] });
   const prods = g.produits.map(parSlug).filter(Boolean);
+  const selection = {
+    'que-ramener-de-marseille': ['Vous cherchez un cadeau original de Marseille ?', 'Retrouvez le Vieux-Port, le Palais Longchamp, la Bonne Mère ou une calanque sur un carreau illustré, à offrir ou à poser chez vous. Pour un lieu vraiment personnel, nous pouvons aussi dessiner votre maison.', '/collections/marseille', 'Voir les souvenirs de Marseille'],
+    'idees-cadeaux-provence': ['Des idées de cadeaux provençaux qui durent', 'Pour un proche attaché à la Provence, choisissez sa montagne, son village ou son port. Nos carreaux illustrés se choisissent à l’unité ou en coffret.', '/carreaux', 'Découvrir les carreaux de Provence'],
+    'que-ramener-de-la-cote-d-azur': ['Un souvenir de la Côte d’Azur à garder chez soi', 'Retrouvez Saint-Tropez, Port Grimaud, Sainte-Maxime ou Nice sur un carreau en céramique. Un objet à offrir à un amoureux du littoral, ou à garder en souvenir de vacances.', '/collections/cote-d-azur', 'Découvrir les souvenirs de la Côte d’Azur']
+  }[slug];
   let n = 0; const titres = [];
   const corps = g.corps().replace(/<h2>(.*?)<\/h2>/g, (m, t) => { n++; titres.push(t); return `<h2 id="partie-${n}">${t}</h2>`; });
   const ig = GUIDES.indexOf(g); const autres = [1,2,3].map(k=>GUIDES[(ig+k)%GUIDES.length]);
@@ -3249,6 +3260,7 @@ function vueGuide(slug){
     <div class="tete-visuel tete-guide"><div class="bloc-titre"><span class="eyebrow">Guide · ${d}</span><h1>${esc(g.titre)}</h1><p class="lead">${esc(g.intro)}</p></div>
     <figure class="tete-img"><img src="${esc(g.image)}" width="1254" height="1254" alt="${esc((g.motCle ? g.motCle.charAt(0).toUpperCase()+g.motCle.slice(1)+' : ' : '') + 'carreau décoratif K-Reau en céramique illustré')}" fetchpriority="high"></figure></div></div></div>
   <section class="bloc" style="padding-top:24px"><div class="wrap"><article class="prose guide-corps">
+    ${selection ? `<aside class="sommaire" aria-label="Sélection K-Reau"><strong>${esc(selection[0])}</strong><p>${esc(selection[1])}</p><p><a class="lien" href="${selection[2]}">${esc(selection[3])}</a> · <a class="lien" href="/sur-mesure">Créer votre carreau personnalisé</a></p></aside>` : ''}
     <nav class="sommaire" aria-label="Sommaire"><strong>Sommaire</strong><ol>${titres.map((t,i)=>`<li><a href="#partie-${i+1}">${t.replace(/^\d+\.\s+/, '')}</a></li>`).join('')}${g.faq ? '<li><a href="#faq-guide">Questions fréquentes</a></li>' : ''}</ol></nav>
     ${corps}
     ${g.faq ? `<section class="guide-faq" id="faq-guide"><h2>Questions fréquentes : ${esc(g.motCle)}</h2>${g.faq.map(([q,r])=>`<h3>${esc(q)}</h3><p>${esc(r)}</p>`).join('')}</section>` : ''}
@@ -4024,11 +4036,11 @@ function vueAgences(){
   </div></section>`;
 }
 function vueSurMesure(){
-  setMeta('Carreau personnalisé sur mesure : votre lieu dessiné | K-Reau', `Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique 15 × 15 cm, avec le nom de votre choix en calligraphie. ${prixEur(CONFIG.prix.surMesure)}.`);
+  setMeta(LANG === 'en' ? 'Carreau personnalisé sur mesure : votre lieu dessiné | K-Reau' : 'Carreau céramique personnalisé d’après photo de maison | K-Reau', `Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique 15 × 15 cm, avec le nom de votre choix en calligraphie. ${prixEur(CONFIG.prix.surMesure)}.`);
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Sur mesure','']])}
     <div class="sm-tete">
-      <div class="bloc-titre" style="margin:0"><span class="eyebrow">Carreau sur mesure</span><h1>Votre lieu, votre souvenir dessiné pour vous</h1>
+      <div class="bloc-titre" style="margin:0"><span class="eyebrow">Carreau sur mesure</span><h1>${LANG === 'en' ? 'Votre lieu, votre souvenir dessiné pour vous' : 'Votre maison ou lieu préféré sur un carreau personnalisé'}</h1>
       <p class="lead">La maison de famille, le village de vacances, la plage de votre enfance : nous dessinons le lieu de votre choix au trait et l’imprimons sur un carreau en céramique de 15 × 15 cm, avec le nom de votre choix en calligraphie.</p>
       <p class="offre-prix" style="font-size:1.5rem">${prixBarre(CONFIG.prix.surMesure)}</p>
       <div class="sm-boutons"><a class="btn btn-p" href="#form-sm">Créer mon carreau</a><a class="btn btn-s" href="/projet-specifique">Projet en quantité ? Demande spécifique</a></div>
@@ -5088,7 +5100,7 @@ document.addEventListener('click', e => {
   if(!a || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
   const url = new URL(a.href, location.origin);
   if(url.origin!==location.origin || /^\/(api|img|data)\//.test(url.pathname) || /\.[a-z0-9]+$/i.test(url.pathname)) return;
-  if(a.hasAttribute('data-langue') || (LANG==='en' && /^\/guides(\/|$)/.test(url.pathname))) return; // changement de langue ou guide (en français) : vrai chargement
+  if(a.hasAttribute('data-langue') || (LANG==='en' && /^\/(guides|idees-cadeaux)(\/|$)/.test(url.pathname))) return; // changement de langue ou guide (en français) : vrai chargement
   e.preventDefault();
   if(avecLangue(url.pathname)===location.pathname && url.search===location.search && url.hash===location.hash && !url.hash){ window.scrollTo(0,0); return; }
   history.pushState(null,'',url.pathname+url.search+url.hash);
