@@ -8,7 +8,7 @@
   },
   {
    "type": "collection",
-   "nombre": 9
+   "nombre": 8
   },
   {
    "type": "guide",
@@ -20,7 +20,7 @@
   },
   {
    "type": "produit",
-   "nombre": 83
+   "nombre": 84
   },
   {
    "type": "accueil",
@@ -62,8 +62,8 @@
   {
    "id": "cote-d-azur",
    "nom": "Côte d’Azur et Var",
-   "produits": 9,
-   "collections": 2,
+   "produits": 10,
+   "collections": 1,
    "guides": 7,
    "pages": 18,
    "etat": "couvert"

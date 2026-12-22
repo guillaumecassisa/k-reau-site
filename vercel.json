@@ -121,6 +121,16 @@
       "source": "/en/index.html",
       "destination": "/en",
       "permanent": true
+    },
+    {
+      "source": "/collections/les-embiez",
+      "destination": "/collections/cote-d-azur",
+      "permanent": true
+    },
+    {
+      "source": "/en/collections/les-embiez",
+      "destination": "/en/collections/cote-d-azur",
+      "permanent": true
     }
   ],
   "headers": [
