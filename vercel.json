@@ -116,6 +116,11 @@
       "source": "/en/idees-cadeaux/:o",
       "destination": "/idees-cadeaux/:o",
       "permanent": true
+    },
+    {
+      "source": "/en/index.html",
+      "destination": "/en",
+      "permanent": true
     }
   ],
   "headers": [
