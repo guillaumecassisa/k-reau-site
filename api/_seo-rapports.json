@@ -510,14 +510,93 @@
   },
   {
     "date": "2026-12-22",
-    "resume": "Nouveau guide « Déco Marseille » pour viser les recherches déco, tableau et affiche de Marseille (environ 2 000 recherches/mois, difficulté faible).",
+    "resume": "129 mots-clés positionnés (65 au relevé du 15 décembre), 1 en top 3 et 3 en top 10 : « que ramener de marseille » entre 10e. Note de visibilité 56/100 pour la semaine du 14 décembre (57 la semaine d’avant). Cette semaine : guide Déco Marseille, guide crémaillère réécrit, page Plaque de maison enrichie, collection Marseille recentrée sur « souvenir de Marseille », 0 page orpheline.",
     "chiffres": {
-      "mots_cles": null,
-      "top3": null,
-      "top10": null,
-      "trafic_estime": null
+      "mots_cles": 129,
+      "top3": 1,
+      "top10": 3,
+      "trafic_estime": 3
     },
-    "positions": [],
+    "positions": [
+      {
+        "mot_cle": "cadeau provençal",
+        "position": 3,
+        "evolution": 0,
+        "url": "/guides/idee-cadeau-noel-original-provence"
+      },
+      {
+        "mot_cle": "que ramener de marseille",
+        "position": 10,
+        "evolution": null,
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "mot_cle": "spécialité provençale à offrir",
+        "position": 10,
+        "evolution": 0,
+        "url": "/guides/idees-cadeaux-provence"
+      },
+      {
+        "mot_cle": "chemin des carreaux",
+        "position": 13,
+        "evolution": 0,
+        "url": "/carte-des-lieux"
+      },
+      {
+        "mot_cle": "le cour mirabeau aix en provence",
+        "position": 22,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "gordes plus beau village",
+        "position": 23,
+        "evolution": 0,
+        "url": "/guides/plus-beaux-villages-du-luberon"
+      },
+      {
+        "mot_cle": "marseille souvenirs",
+        "position": 23,
+        "evolution": null,
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "mot_cle": "cadeau personnalisé pour mamie",
+        "position": 24,
+        "evolution": 0,
+        "url": "/idees-cadeaux/grands-parents"
+      },
+      {
+        "mot_cle": "carte cadeau retraite",
+        "position": 29,
+        "evolution": 0,
+        "url": "/idees-cadeaux/retraite"
+      },
+      {
+        "mot_cle": "cadeaux baptême",
+        "position": 30,
+        "evolution": 0,
+        "url": "/idees-cadeaux/bapteme"
+      },
+      {
+        "mot_cle": "cadeau marseille",
+        "position": 33,
+        "evolution": 0,
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "mot_cle": "calanque de la cote bleue",
+        "position": 36,
+        "evolution": 0,
+        "url": "/guides/cote-bleue-ports-et-calanques"
+      },
+      {
+        "mot_cle": "cadeaux mariés original",
+        "position": 40,
+        "evolution": null,
+        "url": "/idees-cadeaux/mariage"
+      }
+    ],
     "actions": [
       {
         "titre": "Guide « Déco Marseille : tableau, affiche ou carreau illustré »",
@@ -533,12 +612,59 @@
         "titre": "Audit de l’écosystème et plan de production 7 à 180 jours",
         "detail": "Audit automatique à chaque prérendu (orphelines, cannibalisation, silos) et plan noté par potentiel, visibles dans /gestion.",
         "url": "/gestion"
+      },
+      {
+        "titre": "Guide crémaillère réécrit : 8 idées",
+        "detail": "Vise « idée cadeau crémaillère » (1 900 recherches/mois, KD 19) et « cadeau crémaillère » (3 600, KD 20) : 8 idées de la plus simple à la plus personnelle, budget, livraison, FAQ ; liens vers 10 fiches, la page de vente crémaillère, la plaque de maison et la maison de famille.",
+        "url": "/guides/idee-cadeau-cremaillere-originale"
+      },
+      {
+        "titre": "Page Plaque de maison enrichie",
+        "detail": "Commande en 4 étapes, « plaque nom de maison » (390/mois, KD 15), où la poser, prix et délais (vise « plaque maison personnalisée », 880/mois, KD 14). Le guide plaque vise désormais « créer une plaque de maison », pour ne plus concurrencer la page de vente.",
+        "url": "/idees-cadeaux/plaque-de-maison"
+      },
+      {
+        "titre": "Collection Marseille : « souvenir de Marseille »",
+        "detail": "Title, description Google et titre de page recentrés sur « souvenir de Marseille » (320 + 170 recherches/mois) ; le guide Que ramener de Marseille y renvoie avec l’ancre « souvenirs de Marseille ».",
+        "url": "/collections/marseille"
+      },
+      {
+        "titre": "Plus aucune page orpheline",
+        "detail": "Agences immobilières liée depuis la page Plaque de maison et le guide cadeau client ; FAQ depuis Contact ; newsletter depuis Notre histoire (versions anglaises traduites). Audit : 0 orpheline, 0 cannibalisation.",
+        "url": "/agences-immobilieres"
+      },
+      {
+        "titre": "« Dessiné à la main » retiré du site",
+        "detail": "Remplacé par « dessiné au trait » sur une vingtaine de passages (guides, FAQ, agences, configurateur), dans les données structurées Organization de toutes les pages et dans llms.txt lu par les assistants IA.",
+        "url": "/"
       }
     ],
     "a_faire": [
       {
+        "titre": "Search Console : demander l’indexation de 4 pages",
+        "detail": "Dans Google Search Console, outil « Inspection de l’URL », collez chaque adresse puis cliquez sur « Demander l’indexation ».",
+        "texte": "https://k-reau.fr/guides/deco-marseille-tableau-carreaux\nhttps://k-reau.fr/guides/idee-cadeau-cremaillere-originale\nhttps://k-reau.fr/idees-cadeaux/plaque-de-maison\nhttps://k-reau.fr/collections/marseille"
+      },
+      {
+        "titre": "Idée produit : plaque numéro de maison illustrée",
+        "detail": "« plaque numero maison » : 2 400 recherches/mois, difficulté 18. Un carreau avec le numéro en grand et un petit décor provençal, en déclinaison de la plaque de maison (à réserver à l’intérieur ou à tester pour l’extérieur)."
+      },
+      {
+        "titre": "Idée produit : Toulon et Avignon",
+        "detail": "« affiche toulon » 260 recherches/mois (KD 8), « affiche avignon » 140 (KD 6) : deux villes demandées, peu concurrencées, absentes du catalogue (Cannes vient d’être ajoutée)."
+      },
+      {
+        "titre": "Phrase du configurateur à relire",
+        "detail": "Dans le sur mesure, l’aperçu indique « Le dessin final est réalisé à la main par nos soins ». Je ne l’ai pas modifiée : à reformuler si vous le souhaitez (par exemple « réalisé par nos soins, au trait »)."
+      },
+      {
+        "titre": "Avis clients réels après Noël",
+        "detail": "Demandez un avis aux clients livrés ces derniers jours (fiche Google Business Profile si elle existe, sinon page avis du site).",
+        "texte": "Bonjour, merci pour votre commande K-Reau ! Si votre carreau vous plaît, un petit avis nous aiderait beaucoup à faire connaître l’atelier de Mallemort. Belles fêtes, Guillaume"
+      },
+      {
         "titre": "Pistes mots-clés repérées (Semrush, 22/12)",
-        "detail": "plaque maison personnalisée 880/mois (KD 14), plaque de rue personnalisée 590 (KD 15), cadeau crémaillère 3 600 (KD 20), souvenir marseille 320, cadeau marseille 260 : à travailler en priorité."
+        "detail": "plaque de rue personnalisée 590/mois (KD 15), cadeau crémaillère 3 600 (KD 20), souvenir marseille 320 : dans le plan de production."
       }
     ]
   }

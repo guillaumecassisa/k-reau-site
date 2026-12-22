@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "pages": 187,
  "par_type": [
   {
@@ -27,23 +27,7 @@
    "nombre": 1
   }
  ],
- "orphelines": [
-  {
-   "url": "/agences-immobilieres",
-   "type": "page",
-   "titre": "Cadeau remise des clés agence immobilière | K-Reau"
-  },
-  {
-   "url": "/faq",
-   "type": "page",
-   "titre": "Questions fréquentes | K-Reau, carreaux décoratifs"
-  },
-  {
-   "url": "/newsletter",
-   "type": "page",
-   "titre": "La newsletter K-Reau : nouveaux lieux, idées cadeaux et -10 %"
-  }
- ],
+ "orphelines": [],
  "faibles": [],
  "guides_sans_produit": [],
  "cannibalisation": [],
