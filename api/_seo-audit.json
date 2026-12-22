@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "pages": 187,
+ "pages": 188,
  "par_type": [
   {
    "type": "page",
@@ -20,7 +20,7 @@
   },
   {
    "type": "produit",
-   "nombre": 82
+   "nombre": 83
   },
   {
    "type": "accueil",
@@ -53,10 +53,10 @@
   {
    "id": "provence",
    "nom": "Provence et Luberon",
-   "produits": 11,
+   "produits": 12,
    "collections": 2,
    "guides": 11,
-   "pages": 24,
+   "pages": 25,
    "etat": "couvert"
   },
   {
