@@ -275,5 +275,14 @@
     "theme": "reel nouveauté",
     "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=2108269674371760946",
     "statut": "programmé"
+  },
+  {
+    "date": "2026-12-23T11:00",
+    "slugs": [
+      "cote-d-azur-toulon"
+    ],
+    "theme": "story",
+    "plannerUrl": "https://app.metricool.com/planner/calendar?blogId=8608331&openWithPostUuid=1802614441823715995",
+    "statut": "programmé"
   }
 ]
