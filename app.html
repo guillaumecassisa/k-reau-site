@@ -20,7 +20,9 @@
 <meta property="og:url" content="https://k-reau.fr/">
 <link rel="canonical" href="https://k-reau.fr/">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>/* Visites de Guillaume exclues des statistiques : appareil marqué depuis /gestion ou avec ?moi=1 (?moi=0 pour annuler) */
+(function(){var k='kr-moi',m=null;try{var q=new URLSearchParams(location.search).get('moi');if(q==='1')localStorage.setItem(k,'1');if(q==='0')localStorage.removeItem(k);m=localStorage.getItem(k);}catch(e){}
+window.KR_MOI=!!m;if(!m&&/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);}})();</script>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-400-normal.woff2" crossorigin>
 <style>@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/manrope-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/manrope-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/manrope-latin-700-normal.woff2) format('woff2')}</style>
@@ -1008,7 +1010,7 @@ function sourceVisite(){
   return s;
 }
 function suivre(etape, produits){
-  if(!/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;   // pas pendant le pré-rendu ni en local
+  if(window.KR_MOI || !/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;   // ni vos visites, ni le pré-rendu, ni le local   // pas pendant le pré-rendu ni en local
   // l'étape n'est comptée qu'une fois par visite ; chaque produit vu ou ajouté aussi, une fois par visite
   const vu = k => { try{ if(sessionStorage.getItem(k)) return true; sessionStorage.setItem(k, '1'); }catch(e){} return false; };
   const compte = !vu('kr-suivi-' + etape);
@@ -1021,7 +1023,7 @@ function suivre(etape, produits){
 setTimeout(() => suivre('visite'), 0);
 // Durée de la visite : envoyée une seule fois, quand le visiteur quitte le site ou change d'appli (compteur anonyme par tranche)
 (function(){
-  if(!/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;
+  if(window.KR_MOI || !/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;
   let debut = Date.now(); try{ const d = +sessionStorage.getItem('kr-debut'); if(d) debut = d; else sessionStorage.setItem('kr-debut', String(debut)); }catch(e){}
   const envoyer = () => {
     try{ if(sessionStorage.getItem('kr-duree')) return; sessionStorage.setItem('kr-duree', '1'); }catch(e){}

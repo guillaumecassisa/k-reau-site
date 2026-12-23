@@ -181,7 +181,7 @@ function sourceVisite(){
   return s;
 }
 function suivre(etape, produits){
-  if(!/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;   // pas pendant le pré-rendu ni en local
+  if(window.KR_MOI || !/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;   // ni vos visites, ni le pré-rendu, ni le local   // pas pendant le pré-rendu ni en local
   // l'étape n'est comptée qu'une fois par visite ; chaque produit vu ou ajouté aussi, une fois par visite
   const vu = k => { try{ if(sessionStorage.getItem(k)) return true; sessionStorage.setItem(k, '1'); }catch(e){} return false; };
   const compte = !vu('kr-suivi-' + etape);
@@ -194,7 +194,7 @@ function suivre(etape, produits){
 setTimeout(() => suivre('visite'), 0);
 // Durée de la visite : envoyée une seule fois, quand le visiteur quitte le site ou change d'appli (compteur anonyme par tranche)
 (function(){
-  if(!/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;
+  if(window.KR_MOI || !/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;
   let debut = Date.now(); try{ const d = +sessionStorage.getItem('kr-debut'); if(d) debut = d; else sessionStorage.setItem('kr-debut', String(debut)); }catch(e){}
   const envoyer = () => {
     try{ if(sessionStorage.getItem('kr-duree')) return; sessionStorage.setItem('kr-duree', '1'); }catch(e){}

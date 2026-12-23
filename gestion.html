@@ -158,7 +158,7 @@ function vueConnexion(msg) {
   $('#f').addEventListener('submit', async e => {
     e.preventDefault(); code = $('#c').value.trim(); $('#e').textContent = '';
     const b = e.submitter || $('#f button'); b.disabled = true; b.textContent = 'Vérification…';
-    try { await charger(); try { sessionStorage.setItem('kreau-gestion', code); } catch {} }
+    try { await charger(); try { sessionStorage.setItem('kreau-gestion', code); localStorage.setItem('kr-moi', '1'); } catch {} }
     catch (er) { b.disabled = false; b.textContent = 'Entrer'; $('#e').textContent = er.message; }
   });
 }
@@ -338,11 +338,13 @@ function blocParcours() {
   const noms = { pinterest:'Pinterest', instagram:'Instagram', facebook:'Facebook', google:'Google', newsletter:'Newsletter', direct:'Direct', autre:'Autres' };
   return `<div class="parcours"><div class="pt"><b>Parcours d’achat</b><span>${[['auj', 'Aujourd’hui'], ['hier', 'Hier'], ['7', '7 jours'], ['30', '30 jours']].map(([k, l]) => `<button type="button" data-pj="${k}" aria-pressed="${k === parcoursJours}">${l}</button>`).join(' ')}</span></div>
     ${et.map(([l, v], i) => `<div class="etape"><span>${l}</span><span class="barre"><i style="width:${Math.max(v ? 1.5 : 0, 100 * v / max)}%"></i></span><span class="v">${v}${i ? `<small>${et[i - 1][1] ? Math.round(100 * v / et[i - 1][1]) + ' %' : '—'}</small>` : ''}</span></div>`).join('')}
+    ${(() => { let moi = false; try { moi = !!localStorage.getItem('kr-moi'); } catch {} return `<p class="meta" style="font-size:.8rem;margin:6px 0 10px">${moi ? 'Tes visites ne sont pas comptées sur cet appareil.' : 'Tes visites sont comptées sur cet appareil.'} <button type="button" class="lien" data-moi="${moi ? '0' : '1'}" style="background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit;font:inherit">${moi ? 'Les compter à nouveau' : 'Ne plus les compter'}</button></p>`; })()}
     ${blocDurees(lim, fin)}
     ${graphiqueParcours()}
     ${blocProduits(lim, fin)}
     ${Object.keys(src).length ? `<div class="sources">${Object.entries(src).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span>${noms[k] || k} : <b>${v}</b> visite${v > 1 ? 's' : ''} → ${srcC[k] || 0} panier${(srcC[k] || 0) > 1 ? 's' : ''}</span>`).join('')}</div>` : '<div class="sources">Le suivi a démarré le 16 novembre : les chiffres se remplissent au fil des visites.</div>'}</div>`;
 }
+document.addEventListener('click', e => { const m = e.target.closest('[data-moi]'); if (!m) return; try { m.dataset.moi === '1' ? localStorage.setItem('kr-moi', '1') : localStorage.removeItem('kr-moi'); } catch {} const ouvert = [...document.querySelectorAll('#stats details')].map(x => x.open); peindreStats(); document.querySelectorAll('#stats details').forEach((x, i) => x.open = ouvert[i]); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (!b) return; parcoursJours = b.dataset.pj; const ouvert = [...document.querySelectorAll('#stats details')].map(x => x.open); peindreStats(); document.querySelectorAll('#stats details').forEach((x, i) => x.open = ouvert[i]); });
 
 // Liste des abonnés à la newsletter (chargée à la demande)
@@ -669,7 +671,7 @@ document.addEventListener('click', async e => {
   catch (er) { b.textContent = er.message; } setTimeout(() => { b.textContent = t; b.disabled = false; }, 4000);
 });
 $('#deco').addEventListener('click', () => { code = ''; try { sessionStorage.removeItem('kreau-gestion'); } catch {} CMDS = []; vueConnexion(); });
-if (code) { $('#app').innerHTML = '<p class="charge">Chargement des commandes…</p>'; charger().catch(e => vueConnexion(e.statut === 401 ? '' : e.message)); }
+if (code) { $('#app').innerHTML = '<p class="charge">Chargement des commandes…</p>'; charger().then(() => { try { localStorage.setItem('kr-moi', '1'); } catch {} }).catch(e => vueConnexion(e.statut === 401 ? '' : e.message)); }
 else vueConnexion();
 </script>
 </body>
