@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "date": "2026-12-24",
+    "compte": "domainelaparpaille",
+    "nom": "Domaine La Parpaille",
+    "ville": "Cucuron",
+    "type": "chambres d'hôtes et gîte",
+    "modele": "luberon-cucuron"
+  },
+  {
+    "date": "2026-12-24",
+    "compte": "bastide_saint_maurin",
+    "nom": "Bastide Saint Maurin",
+    "ville": "Ansouis",
+    "type": "chambres d'hôtes et distillerie",
+    "modele": "luberon-ansouis"
+  },
+  {
+    "date": "2026-12-24",
+    "compte": "hotel.latuilierecarry",
+    "nom": "Hôtel La Tuilière",
+    "ville": "Carry-le-Rouet",
+    "type": "hôtel",
+    "modele": "cote-bleue-carry-le-rouet"
+  },
+  {
+    "date": "2026-12-24",
+    "compte": "mas_du_perussier",
+    "nom": "Mas du Perussier",
+    "ville": "Cucuron",
+    "type": "chambres d'hôtes et meublés",
+    "modele": "luberon-lourmarin"
+  },
+  {
+    "date": "2026-12-24",
+    "compte": "paradou_mediterranee",
+    "nom": "Paradou Méditerranée",
+    "ville": "Sausset-les-Pins",
+    "type": "hôtel-restaurant",
+    "modele": "cote-bleue-sausset-les-pins"
+  }
+]
