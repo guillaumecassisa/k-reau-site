@@ -27,6 +27,7 @@ const i18nSrc = fs.readFileSync(path.join(RACINE, 'i18n-en.js'), 'utf8');
 const JS_I18N = `/assets/i18n-en.${empreinte(i18nSrc)}.js`;
 fs.writeFileSync(path.join(RACINE, JS_I18N), i18nSrc);
 require('child_process').execFileSync('python3', [path.join(__dirname, 'vignettes.py')], { stdio: 'inherit' });
+try { require('child_process').execFileSync('python3', [path.join(__dirname, 'og.py')], { stdio: 'inherit' }); } catch (e) { console.error('og.py', e.message); }   // cartes de partage manquantes (nouveaux produits)
 const routes = ['/', ...guides.map(g => '/guides/' + g), ...collections.map(c => '/collections/' + c), ...pagesSimples.map(p => '/' + p), ...occasions.map(o => '/idees-cadeaux/' + o), ...cat.map(p => '/produits/' + p.slug), '/404'];
 // version anglaise (/en) : tout sauf les guides, qui restent en français
 const routesEN = ['/en', ...collections.map(c => '/en/collections/' + c), ...pagesSimples.filter(p => p !== 'guides' && p !== 'idees-cadeaux').map(p => '/en/' + p), ...cat.map(p => '/en/produits/' + p.slug)];

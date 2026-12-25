@@ -77,8 +77,8 @@ const boutonRouge = (t, href) => `<table role="presentation" align="center" cell
 function partage(en) {
   const sujet = encodeURIComponent(en ? 'An original gift idea: K-Reau' : 'Une idée cadeau originale : K-Reau');
   const corps = encodeURIComponent(en
-    ? 'Hi! If you are looking for an original gift, have a look at K-Reau: hand-drawn ceramic tiles of places in the South of France, made in Provence. https://k-reau.fr/en?utm_source=parrainage'
-    : 'Coucou ! Si tu cherches une idée cadeau originale, jette un œil à K-Reau : des carreaux en céramique dessinés à la main avec les lieux du Sud, faits en Provence. https://k-reau.fr/?utm_source=parrainage');
+    ? 'Hi! If you are looking for an original gift, have a look at K-Reau: ceramic tiles with line drawings of places in the South of France, made in Provence. https://k-reau.fr/en?utm_source=parrainage'
+    : 'Coucou ! Si tu cherches une idée cadeau originale, jette un œil à K-Reau : des carreaux en céramique illustrés au trait avec les lieux du Sud, faits en Provence. https://k-reau.fr/?utm_source=parrainage');
   const wa = encodeURIComponent(decodeURIComponent(corps));
   const lien = (href, t) => `<a href="${href}" style="display:inline-block;margin:4px 6px;padding:10px 16px;border:1px solid ${ROUGE};color:${ROUGE};text-decoration:none;font-weight:600;font-size:14px">${t}</a>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px dashed ${ROUGE};margin:22px 0 18px"><tr><td style="padding:18px 20px;text-align:center;font-size:15px;line-height:1.6">

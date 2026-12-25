@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<script>if(/^\/en(\/|$)/.test(location.pathname)){document.documentElement.lang="en";var t=document.createElement("script");t.id="i18n-js";t.src="/assets/i18n-en.d8211b60a4.js";document.head.appendChild(t);}</script>
+<script>if(/^\/en(\/|$)/.test(location.pathname)){document.documentElement.lang="en";var t=document.createElement("script");t.id="i18n-js";t.src="/assets/i18n-en.157fad2282.js";document.head.appendChild(t);}</script>
 <meta name="p:domain_verify" content="4ce472af7cf6db5c3630e0afcc8f43d1">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://k-reau.fr/mentions-legales">
@@ -14,7 +14,15 @@
 <meta name="description" content="A trio of ceramic decorative tiles: Marseille, Côte Bleue, Mountains of the South or your own selection. €54.90 instead of €59.70, free delivery in France.">
 <meta property="og:title" content="Gift box of 3 decorative tiles | Provence gift – K-Reau">
 <meta property="og:description" content="A trio of ceramic decorative tiles: Marseille, Côte Bleue, Mountains of the South or your own selection. €54.90 instead of €59.70, free delivery in France.">
-<meta property="og:image" content="https://k-reau.fr/img/02_Accueil_et_Lifestyle/hero-mediterranee-carreaux.webp">
+<meta property="og:image" content="https://k-reau.fr/img/og/pages/coffrets.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Coffret 3 carreaux décoratifs | Cadeau Provence · K-Reau">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="K-Reau">
+<meta property="og:type" content="website">
+<meta name="twitter:image" content="https://k-reau.fr/img/og/pages/coffrets.jpg">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://k-reau.fr/en/coffrets">
 <link rel="canonical" href="https://k-reau.fr/en/coffrets">
@@ -133,6 +141,8 @@ nav.principale a:hover,nav.principale a[aria-current="page"]{border-bottom-color
 .tiroir-panneau{position:absolute;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--ceramique);padding:calc(env(safe-area-inset-top,0px) + 16px) max(20px,env(safe-area-inset-right,0px)) 24px 24px;display:flex;flex-direction:column;gap:8px;overflow:auto}
 .tiroir-panneau a{display:flex;align-items:center;min-height:52px;font-family:var(--f-titre);font-size:1.6rem;text-decoration:none;border-bottom:1px solid var(--joint)}
 .tiroir-fermer{align-self:flex-end}
+.partage{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;font:inherit;font-size:.85rem;color:var(--encre);opacity:.7;cursor:pointer}.partage:hover,.partage:focus-visible{opacity:1;text-decoration:underline}
+.tiroir-panneau a.tiroir-cta{justify-content:center;font-family:inherit;font-size:1rem;min-height:48px;margin:4px 0 8px;border-bottom:0}
 
 /* Sections */
 section.bloc{padding-block:clamp(36px,5vw,64px)}
@@ -199,7 +209,7 @@ section.bloc{padding-block:clamp(36px,5vw,64px)}
 .carte-prix{font-weight:600;font-variant-numeric:tabular-nums}
 .carte-img{position:relative}.badge-bf{position:absolute;top:8px;left:8px;z-index:1;background:#111;color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:3px 7px;border-radius:3px}
 .coups-bloc{padding-block:clamp(24px,3vw,40px)}
-@media(max-width:720px){.hero-direct .lead,.hero-direct .hero-img,.hero-direct .hero-btns .btn-s{display:none}.hero.hero-direct{padding-bottom:8px}.coups-bloc{padding-top:8px}}
+@media(max-width:720px){.hero-direct .lead,.hero-direct .hero-img{display:none}.hero-direct .hero-btns{gap:8px}.hero-direct .hero-btns .btn{flex:1 1 0;padding-left:10px;padding-right:10px;font-size:.9rem;text-align:center;justify-content:center}.hero.hero-direct{padding-bottom:8px}.coups-bloc{padding-top:8px}}
 @media(max-width:720px){.grille.coups{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}.grille.coups .carte{scroll-snap-align:start}}
 .prix-barre{font-weight:400;color:var(--encre-doux);font-size:.85em;margin-left:4px}.offre-prix .prix-barre{margin-left:6px}
 .carte .btn{min-height:44px;padding:0 1em;font-size:.84rem;align-self:start}
@@ -692,7 +702,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
 <body>
 
 <a class="skip" href="#app">Skip to content</a>
-<div class="annonce" id="annonce" hidden=""></div>
+<div class="annonce" id="annonce">Delivery €7.90 in France, free from €50 · your own place, drawn for you · <a href="/en/sur-mesure">Create my tile</a></div>
 <div class="annonce-bf" id="annonce-bf" hidden=""></div>
 <header class="site">
   <div class="wrap hd">
@@ -728,10 +738,13 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
 <div class="tiroir" id="tiroir" hidden="">
   <div class="tiroir-panneau" role="dialog" aria-modal="true" aria-label="Menu">
     <button class="icone-btn tiroir-fermer" type="button" data-fermer="" aria-label="Close the menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+    <a class="btn btn-p tiroir-cta" href="/en/sur-mesure">Create my custom tile</a>
     <a href="/en">Home</a>
     <a href="/en/carreaux">Our tiles</a>
     <a href="/en/coffrets">Gift boxes &amp; trios</a>
     <a href="/en/sur-mesure">Custom tile</a>
+    <a href="/idees-cadeaux/mariage">Wedding gift ideas</a>
+    <a href="/idees-cadeaux">All gift ideas</a>
     <a href="/en/carte-cadeau">Gift card</a>
     <a href="/en/notre-histoire">Our story</a>
     <a href="/en/contact">Contact</a>
@@ -785,7 +798,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
   <section class="bloc"><div class="wrap"><div class="offres">
     <article class="offre"><div class="offre-visuel"><img src="/img/coffret/les-embiez-coffret.webp" alt="K-Reau tile in its kraft gift box" loading="lazy" style="object-position:60% 70%"></div>
       <div class="offre-corps"><span class="eyebrow">Gift boxes</span><h3>The trio of tiles</h3><p class="muted">Three places together: a ready-made trio or your own selection.</p>
-      <p class="offre-prix">€54.90<s>€59.70</s></p><p class="small muted" style="margin:0">Free delivery</p><a class="btn btn-s" href="/en/coffrets">Build a gift box</a></div></article>
+      <p class="offre-prix">€54.90<s>€59.70</s></p><p class="small muted" style="margin:0">Free delivery in France (15 × 15 cm size)</p><a class="btn btn-s" href="/en/coffrets">Build a gift box</a></div></article>
     <article class="offre"><div class="offre-visuel"><img src="/img/02_Accueil_et_Lifestyle/sur-mesure-dessin-en-cours.webp" srcset="/img/02_Accueil_et_Lifestyle/sur-mesure-dessin-en-cours-mini.webp 600w, /img/02_Accueil_et_Lifestyle/sur-mesure-dessin-en-cours.webp 1200w" sizes="(max-width: 700px) 100vw, 33vw" width="1200" height="900" alt="Line drawing of Les Embiez in progress, in pencil, before printing on a tile" loading="lazy"></div>
       <div class="offre-corps"><span class="eyebrow">Custom</span><h3>Your place, drawn for you</h3><p class="muted">Your house, your village, your beach: we draw it and print it on a one-of-a-kind tile.</p>
       <p class="offre-prix">€34.90</p><a class="btn btn-s" href="/en/sur-mesure">Create my tile</a></div></article>
@@ -856,6 +869,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
         </ul>
         <h2 style="margin-top:28px">Personalised gift ideas</h2>
         <ul>
+          <li><a href="/idees-cadeaux/mariage">Wedding gift ideas</a></li>
           <li><a href="/idees-cadeaux/grands-parents">Gifts for grandma and grandparents</a></li>
           <li><a href="/idees-cadeaux/famille">Personalised family gift</a></li>
           <li><a href="/idees-cadeaux/naissance">New baby gifts</a></li>
@@ -880,7 +894,7 @@ footer.site{background:var(--encre);color:#D8D3C9;padding-block:64px 32px;margin
 
 <div id="couche"></div>
 
-<script src="/assets/app.7647ef75c9.js" defer=""></script>
+<script src="/assets/app.5ba41e1bcf.js" defer=""></script>
 
 
 
