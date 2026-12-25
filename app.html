@@ -3605,15 +3605,15 @@ const GUIDES_TOUS = [
   publication: '2026-11-28',
   date: '2026-11-28',
   titre: 'Cadeau de mariage original pour un couple : offrir leur histoire',
-  metaT: "Cadeau de mariage original pour un couple : idées personnalisées | K-Reau",
-  metaD: 'Le lieu de la rencontre, celui de la demande, celui du mariage : nos idées de cadeau de mariage original et personnalisé pour un couple, hors liste de mariage.',
+  metaT: "Cadeau de mariage original pour un couple : idées hors liste | K-Reau",
+  metaD: 'Le lieu de la rencontre, celui de la demande, celui du mariage, le cadeau des témoins : nos idées de cadeau de mariage original pour un couple, hors liste.',
   image: '/img/coffret/coffret-trio.webp',
   intro: 'La liste de mariage couvre la vaisselle et le voyage de noces. Mais pour un cadeau qui marque, rien ne vaut un objet qui raconte l’histoire du couple. Voici nos idées de cadeau de mariage original, à offrir seul ou en complément.',
   corps: () => `
 <h2>Les trois lieux de leur histoire</h2>
 <p>L’idée qui touche le plus : réunir dans un ${`<a class="lien" href="/coffrets">coffret de 3 carreaux</a>`} le lieu de leur rencontre, celui de la demande en mariage et celui de la cérémonie. Une plage de la ${CL('cote-bleue','Côte Bleue')}, un village du ${CL('luberon','Luberon')}, le ${PL('marseille-vieux-port','Vieux-Port')} : chaque carreau est un chapitre de leur histoire.</p>
 <h2>Le lieu du mariage en sur mesure</h2>
-<p>La bastide, le domaine, la chapelle ou la plage où ils se sont dit oui n’est pas dans nos collections ? Faites-le dessiner à partir d’une photo avec le ${`<a class="lien" href="/sur-mesure">carreau sur mesure</a>`}, et ajoutez leurs prénoms et la date en calligraphie. Vous voyez le rendu en direct avant de commander.</p>
+<p>La bastide, le domaine, la chapelle ou la plage où ils se sont dit oui n’est pas dans nos collections ? Faites-le dessiner à partir d’une photo avec le ${`<a class="lien" href="/sur-mesure">carreau sur mesure</a>`}, et ajoutez leurs prénoms et la date en calligraphie. Vous voyez le rendu en direct avant de commander. Toutes les façons de personnaliser ce cadeau sont réunies dans nos <a class="lien" href="/idees-cadeaux/mariage">idées de cadeau de mariage personnalisé</a>.</p>
 <h2>Leur future maison</h2>
 <p>Si le couple vient d’acheter ou de construire, la façade de leur maison dessinée au trait sera l’un des premiers objets accrochés chez eux. Un cadeau qui accompagne aussi la crémaillère.</p>
 <h2>Une expérience à vivre à deux</h2>
@@ -4825,9 +4825,17 @@ const OCCASIONS = [
     metaD:'La carte de votre lieu de rencontre ou votre maison, avec vos prénoms et une date : nos idées de cadeau couple personnalisé sur céramique.',
     intro:'Le lieu de votre rencontre, de votre demande ou de votre premier week-end en amoureux, avec vos prénoms et une date en calligraphie : un cadeau de couple qui raconte votre histoire.',
     perso:['carte','libre','photo'], produits:['cote-d-azur-saint-tropez-port','marseille-cassis','porquerolles','luberon-gordes','marseille-vallon-des-auffes','cote-bleue-martigues','les-embiez','marseille-vieux-port'], guide:'cadeau-couple-personnalise' },
-  { slug:'mariage', nom:'Mariage', h1:'Idées cadeau de mariage personnalisé',
-    metaT:'Carreau mariage personnalisé : le lieu de votre oui | K-Reau',
-    metaD:'Le lieu de la cérémonie ou la carte de la rencontre des mariés, avec leurs prénoms et la date : nos idées de cadeau de mariage personnalisé.',
+  { slug:'mariage', nom:'Mariage', h1:'Un cadeau de mariage personnalisé en céramique',
+    metaT:'Cadeau de mariage personnalisé : carreau en céramique | K-Reau',
+    metaD:'Offrez aux mariés un carreau personnalisé : lieu du mariage, carte de leur rencontre, prénoms et date. Découvrez nos créations et composez un cadeau unique.',
+    guideDansTexte:true,
+    apresPerso:`<h2>Trois façons d’offrir leur histoire</h2>
+      <ul>
+        <li><strong>La carte de leur rencontre.</strong> La ville, la plage ou le quartier où tout a commencé, en carte illustrée, avec une épingle cœur au bon endroit, leurs prénoms et la date. <a class="lien" href="/creations?ajout=carte">Créer la carte de leur rencontre</a>.</li>
+        <li><strong>Le lieu de la cérémonie ou leur première maison.</strong> La bastide, la chapelle, le domaine ou la façade de leur maison, dessiné au trait d’après votre photo, avec leurs prénoms et la date. <a class="lien" href="/sur-mesure#form-sm">Faire dessiner leur lieu</a>.</li>
+        <li><strong>La création libre.</strong> Vous composez vous-même le carreau : prénoms, date, motifs comme des branches d’olivier. <a class="lien" href="/creations">Composer un carreau</a>.</li>
+      </ul>
+      <p>Pour d’autres idées hors liste de mariage, comme le coffret des trois lieux du couple ou le cadeau des témoins, lisez notre guide <a class="lien" href="/guides/cadeau-mariage-couple-original">cadeau de mariage original pour un couple</a>.</p>`,
     intro:'Le lieu de la cérémonie, la carte de leur rencontre ou leur première maison, avec leurs prénoms et la date du mariage : un cadeau que les mariés garderont longtemps sous les yeux.',
     perso:['carte','libre','sur-mesure'], produits:['luberon-lourmarin','luberon-gordes','aix-la-rotonde','marseille-notre-dame-de-la-garde','les-embiez','porquerolles','cote-d-azur-saint-tropez-terrasses','cote-bleue-sausset-les-pins'], guide:'cadeau-mariage-couple-original' },
   { slug:'grands-parents', nom:'Mamie et grands-parents', h1:'Idées cadeau mamie et grands-parents personnalisé',
@@ -4907,12 +4915,13 @@ function vueOccasion(slug){
     <div class="bloc-titre"><span class="eyebrow">Idée cadeau · ${esc(o.nom)}</span><h1>${esc(o.h1)}</h1><p class="lead">${esc(o.intro)}</p></div></div></div>
   <section class="bloc" style="padding-top:28px"><div class="wrap" style="display:grid;gap:40px">
     <div><div class="bloc-titre"><h2>À personnaliser</h2></div>
-      <div class="grille">${o.perso.map(cartePerso).join('')}</div></div>
+      <div class="grille">${o.perso.map(cartePerso).join('')}</div>${o.apresPerso ? `
+      <div class="prose" style="margin-top:28px">${o.apresPerso}</div>` : ''}</div>
     <div><div class="bloc-titre"><h2>Nos carreaux pour cette occasion</h2></div>
       <div class="grille">${PRODUITS ? prods.map(p => carte(p)).join('') : grilleHTML([])}</div></div>${o.texte ? `
     <div class="prose">${o.texte}</div>` : ''}
     <div class="prose"><h2>Besoin d’inspiration ?</h2>
-      <p>Retrouvez nos conseils dans le guide <a class="lien" href="/guides/${o.guide}">${esc(GUIDES_TOUS.find(g => g.slug === o.guide)?.titre || o.h1)}</a>. Pour offrir plusieurs lieux, composez un <a class="lien" href="/coffrets">coffret de 3 carreaux</a> à 54,90 € ; si vous hésitez, la <a class="lien" href="/carte-cadeau">carte cadeau</a> de 25 à 100 € laisse choisir.</p>
+      <p>${o.guideDansTexte ? '' : `Retrouvez nos conseils dans le guide <a class="lien" href="/guides/${o.guide}">${esc(GUIDES_TOUS.find(g => g.slug === o.guide)?.titre || o.h1)}</a>. `}Pour offrir plusieurs lieux, composez un <a class="lien" href="/coffrets">coffret de 3 carreaux</a> à 54,90 € ; si vous hésitez, la <a class="lien" href="/carte-cadeau">carte cadeau</a> de 25 à 100 € laisse choisir.</p>
       <h2>D’autres occasions</h2>
       <p>${autres.map(x => `<a class="lien" href="/idees-cadeaux/${x.slug}">${esc(x.nom)}</a>`).join(' · ')}</p></div>
   </div></section>`;
