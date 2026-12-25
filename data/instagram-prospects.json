@@ -38,5 +38,45 @@
     "ville": "Sausset-les-Pins",
     "type": "hôtel-restaurant",
     "modele": "cote-bleue-sausset-les-pins"
+  },
+  {
+    "date": "2026-12-25",
+    "compte": "chateaudefonscolombe",
+    "nom": "Château de Fonscolombe",
+    "ville": "Le Puy-Sainte-Réparade",
+    "type": "château-hôtel, lieu de réception",
+    "modele": "aix-la-rotonde"
+  },
+  {
+    "date": "2026-12-25",
+    "compte": "domainedemanville",
+    "nom": "Domaine de Manville",
+    "ville": "Les Baux-de-Provence",
+    "type": "hôtel-domaine, mariages",
+    "modele": "sur mesure"
+  },
+  {
+    "date": "2026-12-25",
+    "compte": "chateaugrandboise",
+    "nom": "Château Grand Boise",
+    "ville": "Trets",
+    "type": "domaine viticole, lieu de réception",
+    "modele": "montagnes-sainte-victoire"
+  },
+  {
+    "date": "2026-12-25",
+    "compte": "mc2monamour_luberon",
+    "nom": "MC2 Mon Amour Luberon",
+    "ville": "Gordes / Roussillon",
+    "type": "wedding planner",
+    "modele": "luberon-gordes"
+  },
+  {
+    "date": "2026-12-25",
+    "compte": "domainelacastelette84",
+    "nom": "Domaine la Castelette",
+    "ville": "La Tour-d'Aigues",
+    "type": "domaine de réception",
+    "modele": "luberon-ansouis"
   }
 ]
