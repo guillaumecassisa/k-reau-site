@@ -301,5 +301,13 @@
     ],
     "theme": "story à publier à la main",
     "statut": "proposé"
+  },
+  {
+    "date": "2026-12-25T10:00",
+    "slugs": [
+      "aix-la-rotonde"
+    ],
+    "theme": "story à publier à la main",
+    "statut": "proposé"
   }
 ]
