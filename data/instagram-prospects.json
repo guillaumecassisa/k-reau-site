@@ -78,5 +78,37 @@
     "ville": "La Tour-d'Aigues",
     "type": "domaine de réception",
     "modele": "luberon-ansouis"
+  },
+  {
+    "date": "2026-12-26",
+    "compte": "luberonfr",
+    "nom": "Luberon.fr",
+    "ville": "Luberon",
+    "type": "média local en ligne",
+    "modele": "luberon-lourmarin"
+  },
+  {
+    "date": "2026-12-26",
+    "compte": "myprovenceofficiel",
+    "nom": "My Provence (Provence Tourisme)",
+    "ville": "Bouches-du-Rhône",
+    "type": "média tourisme départemental",
+    "modele": "montagnes-sainte-victoire"
+  },
+  {
+    "date": "2026-12-26",
+    "compte": "leblogcashpistache",
+    "nom": "Le blog Cash Pistache",
+    "ville": "Aix-en-Provence / Verdon",
+    "type": "blog voyage Provence",
+    "modele": "montagnes-sainte-victoire"
+  },
+  {
+    "date": "2026-12-26",
+    "compte": "regionlovers",
+    "nom": "Region Lovers / Provence Lovers",
+    "ville": "Provence",
+    "type": "blog et média Provence",
+    "modele": "luberon-gordes"
   }
 ]

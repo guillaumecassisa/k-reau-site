@@ -309,5 +309,13 @@
     ],
     "theme": "story à publier à la main",
     "statut": "proposé"
+  },
+  {
+    "date": "2026-12-26T10:00",
+    "slugs": [
+      "montagnes-sainte-victoire"
+    ],
+    "theme": "story à publier à la main",
+    "statut": "proposé"
   }
 ]
