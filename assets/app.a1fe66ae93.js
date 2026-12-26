@@ -183,6 +183,10 @@ function sourceVisite(){
 // Conversions anonymes : clic vers le sur-mesure et première personnalisation (une fois par visite, comme les autres étapes)
 document.addEventListener('click', e => { const l = e.target.closest('a[href]'); if(l && /^(\/en)?\/sur-mesure(\/|#|\?|$)/.test(l.getAttribute('href'))) suivre('clic_sm'); });
 const debutPerso = e => { if(/^(\/en)?\/(sur-mesure|creations)(\/|$)/.test(location.pathname) && e.target.closest('#app') && !e.target.closest('.encart-news, [type=email], .qte')) suivre('perso'); };
+// Depuis un guide : clic vers une fiche produit, ou vers une page de personnalisation (sur mesure, créations, coffret)
+document.addEventListener('click', e => { if(!/^(\/en)?\/guides\/./.test(location.pathname)) return; const l = e.target.closest('a[href]'); if(!l) return; const h = l.getAttribute('href') || '';
+  const m = h.match(/^(?:\/en)?\/produits\/([a-z0-9-]+)/); if(m) return suivre('guide_produit');
+  if(/^(\/en)?\/(sur-mesure|creations|coffrets)(\/|#|\?|$)/.test(h)) suivre('guide_perso'); });
 document.addEventListener('input', debutPerso); document.addEventListener('change', debutPerso);
 function suivre(etape, produits){
   if(window.KR_MOI || !/(^|\.)k-reau\.fr$|\.vercel\.app$/.test(location.hostname)) return;   // ni vos visites, ni le pré-rendu, ni le local   // pas pendant le pré-rendu ni en local
@@ -1229,6 +1233,7 @@ const GUIDES_TOUS = [
   metaT: "Que ramener de Marseille ? 10 souvenirs et cadeaux originaux",
   metaD: 'Savon de Marseille, navettes, santons, carreau illustré du Vieux-Port : 10 idées de souvenirs marseillais authentiques, loin des objets touristiques.',
   date: '2026-10-31',
+  modif: '2026-12-26',
   image: '/img/03_Produits_Marseille/marseille-vieux-port.webp',
   intro: 'Le Vieux-Port, la Bonne Mère, les calanques… Marseille laisse des souvenirs forts. Encore faut-il trouver le bon objet pour les garder, ou pour les offrir. Vous vous demandez que ramener de Marseille ? Voici dix idées qui ont vraiment le goût de la ville, loin des magnets fabriqués à l’autre bout du monde.',
   corps: () => `
@@ -1237,11 +1242,21 @@ const GUIDES_TOUS = [
 <h2>2. Les navettes</h2>
 <p>Ces biscuits en forme de barque, parfumés à la fleur d’oranger, sont associés à l’abbaye Saint-Victor et à la Chandeleur. Ils se conservent longtemps et voyagent très bien dans une valise.</p>
 <h2>3. Un carreau illustré du lieu que vous aimez</h2>
-<p>Pour un souvenir qui se garde des années, choisissez un lieu précis dessiné au trait : ${PL('marseille-vieux-port','le Vieux-Port')}, ${PL('marseille-notre-dame-de-la-garde','Notre-Dame de la Garde')}, ${PL('marseille-le-panier','le Panier')} ou ${PL('marseille-vallon-des-auffes','le Vallon des Auffes')}. Nos carreaux en céramique de 15 × 15 cm se posent sur une étagère ou s’accrochent au mur, avec le nom du lieu en calligraphie. Tous nos ${CL('marseille','souvenirs de Marseille en céramique')} sont à 19,90 €.</p>
+<p>Pour un souvenir qui se garde des années, choisissez un lieu précis dessiné au trait : ${PL('marseille-vieux-port','le Vieux-Port')}, ${PL('marseille-notre-dame-de-la-garde','Notre-Dame de la Garde')}, ${PL('marseille-le-panier','le Panier')} ou ${PL('marseille-vallon-des-auffes','le Vallon des Auffes')}. Nos carreaux en céramique existent en deux formats, 15 × 15 cm ou 10 × 10 cm : ils se posent sur une étagère ou s’accrochent au mur, avec le nom du lieu en calligraphie. Nos ${CL('marseille','souvenirs de Marseille en céramique')} sont à 19,90 € en 15 × 15 cm et à 15,90 € en 10 × 10 cm ; ${PL('marseille-bonne-mere-doree','la Bonne Mère rehaussée d’or')} est à 21,90 € (17,90 € en 10 × 10 cm).</p>
 <h2>4. Les santons de Provence</h2>
 <p>Petites figurines en argile peinte de la crèche provençale, les santons sont une tradition marseillaise : la foire aux santons s’installe chaque fin d’année en ville. Un cadeau parfait à l’approche de Noël.</p>
 <h2>5. Le pastis</h2>
 <p>L’apéritif anisé est indissociable de Marseille. Pour un cadeau plus original, cherchez les pastis artisanaux produits par de petites distilleries de Provence.</p>
+<aside class="guide-choix" aria-labelledby="guide-choix-titre">
+<p class="guide-choix-titre" id="guide-choix-titre">Quel souvenir de Marseille choisir&nbsp;?</p>
+<ul>
+<li><b>Votre lieu favori.</b> Le Vieux-Port, la Bonne Mère, le Panier, une calanque&nbsp;: choisissez celui qui vous rappelle un moment précis.</li>
+<li><b>Votre budget.</b> 15,90&nbsp;€ en 10&nbsp;×&nbsp;10&nbsp;cm, 19,90&nbsp;€ en 15&nbsp;×&nbsp;15&nbsp;cm, selon le modèle. Livraison 7,90&nbsp;€ en France, offerte dès 50&nbsp;€ d’achat.</li>
+<li><b>Plusieurs lieux&nbsp;?</b> Le <a class="lien" href="/coffrets">coffret de 3 carreaux</a> les réunit&nbsp;: 54,90&nbsp;€ en 15&nbsp;×&nbsp;15&nbsp;cm, livraison offerte, ou 42,90&nbsp;€ en 10&nbsp;×&nbsp;10&nbsp;cm.</li>
+<li><b>Un lieu qui n’est pas dans la collection&nbsp;?</b> Votre rue, votre cabanon, votre immeuble&nbsp;: nous le dessinons d’après votre photo, et vous validez l’aperçu avant l’impression.</li>
+</ul>
+<p class="guide-choix-btns"><a class="btn btn-p" href="/collections/marseille">Voir la collection Marseille</a><a class="btn btn-s" href="/sur-mesure">Créer mon carreau sur mesure</a></p>
+</aside>
 <h2>6. L’huile d’olive et la tapenade</h2>
 <p>Une bouteille d’huile d’olive d’un moulin provençal ou un pot de tapenade : un souvenir gourmand qui rappelle les apéritifs au soleil.</p>
 <h2>7. Un clin d’œil à l’OM</h2>
@@ -1251,14 +1266,14 @@ const GUIDES_TOUS = [
 <h2>9. Un souvenir des calanques</h2>
 <p>Après une randonnée à ${PL('marseille-calanque-sormiou','Sormiou')} ou ${PL('marseille-calanque-morgiou','Morgiou')}, rien de tel qu’un dessin de la calanque pour retrouver la lumière et le bleu de l’eau en rentrant chez soi.</p>
 <h2>10. Un coffret à composer</h2>
-<p>Impossible de choisir ? Composez un ${`<a class="lien" href="/coffrets">coffret de 3 carreaux</a>`} : le Vieux-Port, la Bonne Mère et une calanque, par exemple. Il est livré dans son coffret kraft, prêt à offrir, avec la livraison offerte.</p>
+<p>Impossible de choisir ? Composez un ${`<a class="lien" href="/coffrets">coffret de 3 carreaux</a>`} : le Vieux-Port, la Bonne Mère et une calanque, par exemple. Il est livré dans son coffret kraft, prêt à offrir : 54,90 € en 15 × 15 cm avec la livraison offerte, ou 42,90 € en 10 × 10 cm.</p>
 <h2>Où trouver ces souvenirs ?</h2>
-<p>Pour les produits du terroir, privilégiez les épiceries fines du centre-ville, le marché des Capucins près de Noailles ou les boutiques du <a class="lien" href="/guides/quartier-du-panier-marseille">quartier du Panier</a>, où l’on trouve savons, santons et créations d’artisans locaux. Évitez les échoppes qui vendent les mêmes objets que partout ailleurs : un vrai souvenir de Marseille se reconnaît à son lien avec la ville. Et pour les carreaux K-Reau, tout se commande en ligne, avec une livraison partout en France.</p>
+<p>Pour les produits du terroir, privilégiez les épiceries fines du centre-ville, le marché des Capucins près de Noailles ou les boutiques du <a class="lien" href="/guides/quartier-du-panier-marseille">quartier du Panier</a>, où l’on trouve savons, santons et créations d’artisans locaux. Évitez les échoppes qui vendent les mêmes objets que partout ailleurs : un vrai souvenir de Marseille se reconnaît à son lien avec la ville. Et pour les carreaux K-Reau, tout se commande en ligne, avec une livraison partout en France : 7,90 €, offerte dès 50 € d’achat.</p>
 <h2>Bien choisir son souvenir de Marseille</h2>
 <p>Le meilleur souvenir est celui qui rappelle un lieu précis : le quartier où l’on a vécu, le port où l’on a mangé, la calanque où l’on s’est baigné. C’est tout l’esprit de K-Reau : des <strong>carreaux d’ici</strong>, pour garder chez soi les lieux qu’on aime.</p>`,
   produits: ['marseille-vieux-port','marseille-notre-dame-de-la-garde','marseille-le-panier','marseille-calanque-sormiou','marseille-velodrome','marseille-panisse','marseille-mucem','marseille-vallon-des-auffes'],
   motCle: "que ramener de Marseille",
-  faq: [["Quel est le souvenir le plus typique de Marseille ?", "Le savon de Marseille, les navettes et les santons sont les souvenirs les plus emblématiques. Pour un objet de décoration durable, un carreau illustré d’un lieu précis, comme le Vieux-Port ou Notre-Dame de la Garde, garde le souvenir de la ville pendant des années."], ["Quel cadeau marseillais offrir à quelqu’un qui n’a jamais vu Marseille ?", "Choisissez un symbole facile à reconnaître : la Bonne Mère, le Vieux-Port ou les calanques. Un carreau en céramique dessiné au trait, accompagné de quelques navettes, fait découvrir la ville avec élégance."], ["Où acheter des souvenirs de Marseille authentiques ?", "Dans les boutiques d’artisans du Panier, les épiceries fines du centre-ville et les savonneries historiques. Les carreaux K-Reau se commandent en ligne sur k-reau.fr, avec une livraison partout en France."], ["Combien coûte un souvenir de Marseille original ?", "Comptez quelques euros pour des navettes ou un savon, et 19,90 € pour un carreau décoratif K-Reau en céramique de 15 × 15 cm, livré dans son coffret kraft."]]
+  faq: [["Quel est le souvenir le plus typique de Marseille ?", "Le savon de Marseille, les navettes et les santons sont les souvenirs les plus emblématiques. Pour un objet de décoration durable, un carreau illustré d’un lieu précis, comme le Vieux-Port ou Notre-Dame de la Garde, garde le souvenir de la ville pendant des années."], ["Quel cadeau marseillais offrir à quelqu’un qui n’a jamais vu Marseille ?", "Choisissez un symbole facile à reconnaître : la Bonne Mère, le Vieux-Port ou les calanques. Un carreau en céramique dessiné au trait, accompagné de quelques navettes, fait découvrir la ville avec élégance."], ["Où acheter des souvenirs de Marseille authentiques ?", "Dans les boutiques d’artisans du Panier, les épiceries fines du centre-ville et les savonneries historiques. Les carreaux K-Reau se commandent en ligne sur k-reau.fr, avec une livraison partout en France à 7,90 €, offerte dès 50 € d’achat."], ["Combien coûte un souvenir de Marseille original ?", "Comptez quelques euros pour des navettes ou un savon. Un carreau décoratif K-Reau en céramique coûte 15,90 € en 10 × 10 cm et 19,90 € en 15 × 15 cm, selon le modèle (21,90 € pour la Bonne Mère rehaussée d’or), livré dans son coffret kraft. Le coffret de 3 carreaux est à 54,90 € en 15 × 15 cm, livraison offerte."]]
 },
 {
   slug: 'idees-cadeaux-provence',
@@ -3357,7 +3372,7 @@ function vueGuide(slug){
   const g = GUIDES.find(x=>x.slug===slug); if(!g) return vue404();
   const url = 'https://k-reau.fr/guides/'+g.slug;
   setMeta(g.metaT, g.metaD, { image: g.image, ld: [
-    { '@context':'https://schema.org', '@type':'Article', headline:g.titre, description:g.metaD, keywords:g.motCle, image:'https://k-reau.fr'+g.image, datePublished:g.date, dateModified:g.date, inLanguage:'fr-FR',
+    { '@context':'https://schema.org', '@type':'Article', headline:g.titre, description:g.metaD, keywords:g.motCle, image:'https://k-reau.fr'+g.image, datePublished:g.date, dateModified:g.modif || g.date, inLanguage:'fr-FR',
       author:{ '@type':'Organization', name:'K-Reau', url:'https://k-reau.fr/' }, publisher:{ '@type':'Organization', name:'K-Reau', logo:{ '@type':'ImageObject', url:'https://k-reau.fr/img/01_Identite/logo-kreau.webp' } }, mainEntityOfPage:url },
     ...(g.faq ? [{ '@context':'https://schema.org', '@type':'FAQPage', mainEntity: g.faq.map(([q,r])=>({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:r } })) }] : []),
     { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[['Accueil','https://k-reau.fr/'],['Guides','https://k-reau.fr/guides'],[g.titre,url]].map(([n,u],i)=>({ '@type':'ListItem', position:i+1, name:n, item:u })) } ] });
