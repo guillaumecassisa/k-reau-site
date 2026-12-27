@@ -110,5 +110,45 @@
     "ville": "Provence",
     "type": "blog et média Provence",
     "modele": "luberon-gordes"
+  },
+  {
+    "date": "2026-12-27",
+    "compte": "terresdegap",
+    "nom": "Office de Tourisme Terres de Gap",
+    "ville": "Gap",
+    "type": "office de tourisme",
+    "modele": "alpes-ceuse"
+  },
+  {
+    "date": "2026-12-27",
+    "compte": "3136deco",
+    "nom": "31-36 Concept store déco",
+    "ville": "L'Isle-sur-la-Sorgue",
+    "type": "concept store déco",
+    "modele": "luberon-l-isle-sur-la-sorgue"
+  },
+  {
+    "date": "2026-12-27",
+    "compte": "blanckara.conceptstore",
+    "nom": "Blanc Kara",
+    "ville": "L'Isle-sur-la-Sorgue",
+    "type": "concept store déco",
+    "modele": "luberon-l-isle-sur-la-sorgue"
+  },
+  {
+    "date": "2026-12-27",
+    "compte": "maison.np",
+    "nom": "Maison NP",
+    "ville": "L'Isle-sur-la-Sorgue",
+    "type": "boutique-galerie déco",
+    "modele": "luberon-l-isle-sur-la-sorgue"
+  },
+  {
+    "date": "2026-12-27",
+    "compte": "islesurlasorguetourisme",
+    "nom": "Office de Tourisme de L'Isle-sur-la-Sorgue",
+    "ville": "L'Isle-sur-la-Sorgue",
+    "type": "office de tourisme",
+    "modele": "luberon-l-isle-sur-la-sorgue"
   }
 ]
