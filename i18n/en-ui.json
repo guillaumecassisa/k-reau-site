@@ -187,7 +187,6 @@
  "Votre coffret": "Your gift box",
  "Ajouter le coffret · 54,90 €": "Add the gift box · €54.90",
  "Carreau personnalisé sur mesure : votre lieu dessiné | K-Reau": "Custom personalised tile: your place, drawn | K-Reau",
- "Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique 15 × 15 cm, avec le nom de votre choix en calligraphie. 34,90 €.": "Your house, your village or your beach as a line drawing on a 15 × 15 cm ceramic tile, with the name of your choice in calligraphy. €34.90.",
  "Votre lieu, votre souvenir dessiné pour vous": "Your place, your memory, drawn for you",
  "La maison de famille, le village de vacances, la plage de votre enfance : nous dessinons le lieu de votre choix au trait et l’imprimons sur un carreau en céramique de 15 × 15 cm, avec le nom de votre choix en calligraphie.": "The family home, the holiday village, the beach of your childhood: we make a line drawing of the place you choose and print it on a 15 × 15 cm ceramic tile, with the name of your choice in calligraphy.",
  "Projet en quantité ? Demande spécifique": "Larger order? Bespoke request",
@@ -704,7 +703,6 @@
  "Ajoutez votre photo": "Add your photo",
  "pour la voir sur le carreau": "to see it on the tile",
  "Votre photo sur un carreau en céramique personnalisé | K-Reau": "Your photo on a personalised ceramic tile | K-Reau",
- "Votre photo imprimée sur un carreau en céramique 15 × 15 cm, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. 34,90 €.": "Your photo printed on a 15 × 15 cm ceramic tile, with a name or a date in calligraphy. A personalised photo gift with a live preview, design approved before printing. €34.90.",
  "Idées cadeaux": "Gift ideas",
  "Agences immobilières": "Estate agents",
  "Carte du lieu de rencontre": "Map of where you met",
@@ -871,5 +869,7 @@
  "Idées cadeaux mariage": "Wedding gift ideas",
  "Livraison offerte en France (format 15 × 15 cm)": "Free delivery in France (15 × 15 cm size)",
  "Livraison 7,90 € en France, offerte dès 50 € · votre lieu dessiné sur mesure · {0}": "Delivery €7.90 in France, free from €50 · your own place, drawn for you · {0}",
- "Partager": "Share"
+ "Partager": "Share",
+ "Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique, avec le nom de votre choix en calligraphie. Dès 30,90 € en 10 × 10 cm, 34,90 € en 15 × 15 cm.": "Your house, your village or your beach as a line drawing on a ceramic tile, with the name of your choice in calligraphy. From €30.90 in 10 × 10 cm, €34.90 in 15 × 15 cm.",
+ "Votre photo imprimée sur un carreau en céramique, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. Dès 30,90 € en 10 × 10 cm, 34,90 € en 15 × 15 cm.": "Your photo printed on a ceramic tile, with a name or a date in calligraphy. A personalised photo gift with a live preview, design approved before printing. From €30.90 in 10 × 10 cm, €34.90 in 15 × 15 cm."
 }

@@ -772,7 +772,8 @@ function vueProduit(slug){
   const cadeauDe = k==='chateaux' ? 'patrimoine' : (k==='les-embiez'?'Var':region.replace('la ',''));
   const titreLong = `Carreau ${p.nom} | Déco céramique, cadeau ${cadeauDe} – K-Reau`;
   setMeta(titreLong.length <= 65 ? titreLong : `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau`.length <= 65 ? `Carreau ${p.nom} | Cadeau ${cadeauDe} – K-Reau` : `Carreau ${p.nom} – K-Reau`,
-    `${p.nom} dessiné au trait sur carreau en céramique, en 15 × 15 ou 10 × 10 cm. Cadeau souvenir ${deLieu(region)} fait à Mallemort, ${prixEur(prixDe(p.slug))}.`,
+    LANG === 'en' ? `${p.nom} as a line drawing on a ceramic tile, made in Mallemort, Provence: from €${prixTaille(p.slug,'10').toFixed(2)} in 10 × 10 cm, €${prixTaille(p.slug,'15').toFixed(2)} in 15 × 15 cm.`
+      : `${p.nom} dessiné au trait sur carreau en céramique, fait à Mallemort. Cadeau souvenir ${deLieu(region)} : dès ${prixEur(prixTaille(p.slug,'10'))} en 10 × 10 cm, ${prixEur(prixTaille(p.slug,'15'))} en 15 × 15 cm.`,
     { image: p.image_principale, ld: { '@context':'https://schema.org', '@type':'Product', name:`Carreau décoratif ${p.nom}`, sku:p.slug, url:urlP,
       image:[p.image_principale,p.image_en_main,p.image_salon,p.image_etagere,p.image_detail,p.image_coffret,p.image_dimensions].filter(Boolean).map(u=>'https://k-reau.fr'+u), description:`${p.description} ${p.a_propos||''}`.trim(),
       brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',
@@ -1644,6 +1645,7 @@ const GUIDES_TOUS = [
 <p>Le carreau sur mesure convient à de nombreux moments : un anniversaire de mariage, la fête des grands-mères, Noël, un départ à la retraite, une crémaillère, ou la vente d’une maison de famille. C’est aussi un très beau cadeau de remerciement pour des hôtes qui vous ont accueilli tout un été.</p>
 <h2>Comment ça marche ?</h2>
 <p>Le principe est simple. Vous indiquez sur notre page ${`<a class="lien" href="/sur-mesure">carreau sur mesure</a>`} le nom à écrire en calligraphie, l’emplacement du lieu et ce que vous aimeriez voir sur le dessin : la façade, le grand pin, les volets bleus, la vue sur la mer. Après la commande, vous nous envoyez une ou plusieurs photos. Nous réalisons le dessin au trait et vous le soumettons par e-mail. Vous pouvez demander une retouche, puis nous l’imprimons sur céramique et l’expédions dans son coffret.</p>
+${blocLieuCommence('La maison de vos grands-parents, la bastide des vacances, le premier appartement : envoyez-nous une photo, nous dessinons le lieu au trait avec le nom de votre choix en calligraphie, sur un carreau en céramique.')}
 <h2>Bien choisir sa photo</h2>
 <p>Le dessin sera d’autant plus réussi que la photo est nette et bien cadrée. Privilégiez une prise de vue de face ou de trois quarts, en plein jour, sans contre-jour. Évitez les voitures garées devant la façade et les éléments qui masquent la maison. Si vous avez plusieurs photos, envoyez-les toutes : nous pouvons combiner les détails.</p>
 <h2>Bien choisir le nom</h2>
@@ -3238,7 +3240,8 @@ const GUIDES_TOUS = [
   intro: 'Chaque couple a ses lieux : celui de la rencontre, du premier rendez-vous, de la demande en mariage ou du premier appartement. Ce sont eux qui font les cadeaux les plus personnels. Voici nos idées de cadeau couple personnalisé, à offrir à son ou sa partenaire, ou à un couple d’amis.',
   corps: () => `
 <h2>Le lieu de votre rencontre</h2>
-<p>Une terrasse sur le port, une plage, une rue, la fac : le lieu où tout a commencé peut être dessiné au trait sur un carreau en céramique avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, à partir d’une simple photo. Ajoutez vos deux prénoms et la date en calligraphie sous le dessin. 34,90 €, avec un dessin que vous validez avant l’impression.</p>
+<p>Une terrasse sur le port, une plage, une rue, la fac : le lieu où tout a commencé peut être dessiné au trait sur un carreau en céramique avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, à partir d’une simple photo. Ajoutez vos deux prénoms et la date en calligraphie sous le dessin.</p>
+${blocLieuCommence('Envoyez-nous la photo du lieu de votre rencontre ou de votre premier rendez-vous : nous le dessinons au trait, avec vos prénoms et la date en calligraphie, sur un carreau en céramique.')}
 <h2>Votre histoire en trois lieux</h2>
 <p>La rencontre, la demande, la maison : le <a class="lien" href="/coffrets">coffret de 3 carreaux</a> permet de raconter votre histoire en trois étapes, pour 54,90 € au lieu de 59,70 €. Alignés au mur ou posés sur une étagère, les trois carreaux forment un petit carnet de route du couple.</p>
 <h2>Les lieux du Sud qui comptent pour vous</h2>
@@ -3252,7 +3255,7 @@ const GUIDES_TOUS = [
   produits: ['cote-d-azur-saint-tropez-port','marseille-cassis','porquerolles','luberon-gordes','marseille-vallon-des-auffes','cote-bleue-martigues','les-embiez','marseille-vieux-port'],
   motCle: 'cadeau couple personnalisé',
   faq: [
-   ['Quel cadeau personnalisé offrir à un couple ?', 'Le lieu de leur rencontre, de leur demande ou de leur maison, dessiné sur un carreau en céramique avec leurs prénoms et une date en calligraphie : 34,90 € en sur mesure.'],
+   ['Quel cadeau personnalisé offrir à un couple ?', 'Le lieu de leur rencontre, de leur demande ou de leur maison, dessiné sur un carreau en céramique avec leurs prénoms et une date en calligraphie : 30,90 € en 10 × 10 cm ou 34,90 € en 15 × 15 cm en sur mesure.'],
    ['Peut-on mettre deux prénoms et une date sur le carreau ?', 'Oui, le texte en calligraphie sous le dessin est libre : deux prénoms, une date ou une courte phrase.'],
    ['Comment raconter l’histoire d’un couple en un cadeau ?', 'Avec un coffret de 3 carreaux : le lieu de la rencontre, celui de la demande et la maison, pour 54,90 € au lieu de 59,70 €.'],
    ['Quel cadeau pour l’emménagement d’un couple ?', 'Leur nouvelle maison dessinée à partir d’une photo, avec leur nom, à poser dans l’entrée ou sur une étagère.']
@@ -3888,7 +3891,7 @@ const PERSO = {
   photo: {
     url:'/creations?ajout=image', D:'/img/photo-sur-carreau/photo-sur-carreau', style:'photo', sku:'photo-sur-carreau',
     titreMeta:'Votre photo sur un carreau en céramique personnalisé | K-Reau',
-    descMeta: p => `Votre photo imprimée sur un carreau en céramique 15 × 15 cm, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. ${p}.`,
+    descMeta: p => `Votre photo imprimée sur un carreau en céramique, avec un nom ou une date en calligraphie. Cadeau photo personnalisé, aperçu en direct, visuel validé avant impression. ${p}.`,
     nom:'Votre photo sur un carreau', carteTitre:'Votre photo sur un carreau', carteLien:'Ajouter ma photo',
     carteAlt:'Carreau en céramique avec une photo de famille à la plage imprimée et un texte en calligraphie',
     desc:'Une photo de famille, de vacances, de votre maison ou de votre animal, imprimée sur un carreau en céramique blanche, avec un nom, une date ou quelques mots en calligraphie. Un cadeau photo personnalisé qui se pose sur un meuble ou s’accroche au mur.',
@@ -3916,7 +3919,7 @@ const PERSO = {
   carte: {
     url:'/creations?ajout=carte', D:'/img/carte-rencontre/carte-rencontre', style:'carte', sku:'carte-lieu-de-rencontre',
     titreMeta:'Carte du lieu de rencontre personnalisée sur carreau | K-Reau',
-    descMeta: p => `Le lieu de votre rencontre sur une carte illustrée, avec une épingle cœur, vos prénoms et la date en calligraphie, sur un carreau en céramique 15 × 15 cm. Cadeau couple personnalisé, visuel validé avant impression. ${p}.`,
+    descMeta: p => `Le lieu de votre rencontre sur une carte illustrée, avec une épingle cœur, vos prénoms et la date en calligraphie, sur un carreau en céramique. Cadeau couple personnalisé, visuel validé avant impression. ${p}.`,
     nom:'La carte de votre rencontre', carteTitre:'La carte de votre rencontre', carteLien:'Créer ma carte',
     carteAlt:'Carreau en céramique avec la carte illustrée de la côte marseillaise, une épingle cœur, les prénoms « Léa & Hugo » et une date',
     desc:'Le lieu où tout a commencé, dessiné sous forme de carte illustrée : la côte, la ville ou le quartier, une épingle cœur à l’endroit exact, vos prénoms et la date en calligraphie. Un cadeau de couple personnalisé pour un anniversaire, la Saint-Valentin ou un mariage.',
@@ -3944,7 +3947,29 @@ function champTexteSM(label, ex, aide){
           <div class="sm-polices" role="radiogroup" aria-label="Écriture du texte">${Object.entries(POLICES_SM).map(([k, p], i) => `<label class="sm-police"><input type="radio" name="sm-police" value="${k}" ${i ? '' : 'checked'}><span class="sm-police-ex" style="${p.css}" translate="no">La Bastide</span><span class="sm-police-nom">${p.nom}</span></label>`).join('')}</div></div>`;
 }
 // carte « produit personnalisé » pour les grilles (pages par occasion)
+/* « Le lieu où tout a commencé » : carreau sur mesure d’après photo (carte sur /idees-cadeaux/couple, bloc dans les guides) */
+const prixLieuCommence = () => `${prixEur(CONFIG.prix.surMesure10)} en 10&nbsp;×&nbsp;10&nbsp;cm<br>${prixEur(CONFIG.prix.surMesure)} en 15&nbsp;×&nbsp;15&nbsp;cm`;
+function carteLieuCommence(){
+  return `<article class="carte carte-sm carte-lieu">
+    <a class="carte-img" href="/sur-mesure#form-sm" tabindex="-1" aria-hidden="true"><img src="/img/sur-mesure/photo-vers-carreau-mini.webp" width="600" height="600" alt="La photo d’un lieu, puis le même lieu dessiné au trait sur un carreau en céramique" loading="lazy" decoding="async"></a>
+    <span class="carte-coll">Personnalisé d’après votre photo</span>
+    <h3><a href="/sur-mesure#form-sm">Le lieu où tout a commencé</a></h3>
+    <span class="carte-prix">${prixLieuCommence()}</span>
+    <span class="small muted">Le dessin vous est soumis pour validation avant impression.</span>
+    <a class="btn btn-p" href="/sur-mesure#form-sm">Créer notre carreau</a>
+  </article>`;
+}
+function blocLieuCommence(texte){
+  return `<aside class="guide-choix guide-lieu" aria-labelledby="guide-lieu-titre">
+<img src="/img/sur-mesure/photo-vers-carreau-mini.webp" width="600" height="600" alt="La photo d’un lieu, puis le même lieu dessiné au trait sur un carreau en céramique" loading="lazy" decoding="async">
+<div><p class="guide-choix-titre" id="guide-lieu-titre">Le lieu où tout a commencé</p>
+<p>${texte}</p>
+<p class="guide-lieu-prix"><b>${prixLieuCommence()}</b><br><span class="small muted">Le dessin vous est soumis pour validation avant impression.</span></p>
+<p class="guide-choix-btns"><a class="btn btn-p" href="/sur-mesure#form-sm">Créer notre carreau</a></p></div>
+</aside>`;
+}
 function cartePerso(k){
+  if(k === 'lieu') return carteLieuCommence();
   if(k === 'sur-mesure') return carteSurMesure();
   if(k === 'libre') return `<article class="carte carte-sm">
     <a class="carte-img" href="/creations" tabindex="-1" aria-hidden="true"><img src="/img/creation-libre/creation-libre-mini.webp" width="600" height="600" alt="Carreau en céramique composé en création libre : prénoms, date et branches d’olivier" loading="lazy" decoding="async"></a>
@@ -3968,7 +3993,7 @@ function fichePerso(c){
   const D = c.D, url = 'https://k-reau.fr' + c.url;
   const vues = ['', '-salon', '-etagere', '-coffret', '-dimensions'].map((s, i) => ({ src: D + s + '.webp', alt: c.alts[i], label: LABELS_VUES[i], pos: POS_VUES[i] }));
   const prixSM = bfActif() ? prixBF(CONFIG.prix.surMesure) : CONFIG.prix.surMesure;
-  setMeta(c.titreMeta, c.descMeta(prixEur(prixSM)),
+  setMeta(c.titreMeta, c.descMeta(bfActif() ? prixEur(prixSM) : `Dès ${prixEur(CONFIG.prix.surMesure10)} en 10 × 10 cm, ${prixEur(CONFIG.prix.surMesure)} en 15 × 15 cm`),
     { image: D+'.webp', ld: { '@context':'https://schema.org', '@type':'Product', name:c.nom, sku:c.sku, url,
       image: vues.map(v => 'https://k-reau.fr'+v.src), description:c.ldDesc,
       brand:{ '@type':'Brand', name:'K-Reau' }, material:'Céramique', category:'Décoration > Carreaux décoratifs',
@@ -4052,7 +4077,7 @@ const OCCASIONS = [
     metaT:'Carreau couple personnalisé : votre lieu de rencontre | K-Reau',
     metaD:'La carte de votre lieu de rencontre ou votre maison, avec vos prénoms et une date : nos idées de cadeau couple personnalisé sur céramique.',
     intro:'Le lieu de votre rencontre, de votre demande ou de votre premier week-end en amoureux, avec vos prénoms et une date en calligraphie : un cadeau de couple qui raconte votre histoire.',
-    perso:['carte','libre','photo'], produits:['cote-d-azur-saint-tropez-port','marseille-cassis','porquerolles','luberon-gordes','marseille-vallon-des-auffes','cote-bleue-martigues','les-embiez','marseille-vieux-port'], guide:'cadeau-couple-personnalise' },
+    perso:['lieu','carte','libre','photo'], produits:['cote-d-azur-saint-tropez-port','marseille-cassis','porquerolles','luberon-gordes','marseille-vallon-des-auffes','cote-bleue-martigues','les-embiez','marseille-vieux-port'], guide:'cadeau-couple-personnalise' },
   { slug:'mariage', nom:'Mariage', h1:'Un cadeau de mariage personnalisé en céramique',
     metaT:'Cadeau de mariage personnalisé : carreau en céramique | K-Reau',
     metaD:'Offrez aux mariés un carreau personnalisé : lieu du mariage, carte de leur rencontre, prénoms et date. Découvrez nos créations et composez un cadeau unique.',
@@ -4218,7 +4243,7 @@ function vueAgences(){
   </div></section>`;
 }
 function vueSurMesure(){
-  setMeta(LANG === 'en' ? 'Carreau personnalisé sur mesure : votre lieu dessiné | K-Reau' : 'Carreau céramique personnalisé d’après photo de maison | K-Reau', `Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique 15 × 15 cm, avec le nom de votre choix en calligraphie. ${prixEur(CONFIG.prix.surMesure)}.`);
+  setMeta(LANG === 'en' ? 'Carreau personnalisé sur mesure : votre lieu dessiné | K-Reau' : 'Carreau céramique personnalisé d’après photo de maison | K-Reau', `Votre maison, votre village ou votre plage dessiné au trait sur un carreau en céramique, avec le nom de votre choix en calligraphie. Dès ${prixEur(CONFIG.prix.surMesure10)} en 10 × 10 cm, ${prixEur(CONFIG.prix.surMesure)} en 15 × 15 cm.`);
   app.innerHTML = `
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Sur mesure','']])}
     <div class="sm-tete">
