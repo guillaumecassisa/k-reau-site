@@ -150,5 +150,45 @@
     "ville": "L'Isle-sur-la-Sorgue",
     "type": "office de tourisme",
     "modele": "luberon-l-isle-sur-la-sorgue"
+  },
+  {
+    "date": "2026-12-28",
+    "compte": "confidencesprovence",
+    "nom": "Confidences Provence",
+    "ville": "L'Isle-sur-la-Sorgue",
+    "type": "concept store déco et cadeaux",
+    "modele": "luberon-l-isle-sur-la-sorgue"
+  },
+  {
+    "date": "2026-12-28",
+    "compte": "comme_ici",
+    "nom": "Comme Ici",
+    "ville": "L'Isle-sur-la-Sorgue",
+    "type": "boutique",
+    "modele": "luberon-fontaine-de-vaucluse"
+  },
+  {
+    "date": "2026-12-28",
+    "compte": "laboutiquedenatcassis",
+    "nom": "La Boutique de Nat",
+    "ville": "Cassis",
+    "type": "boutique déco et souvenirs",
+    "modele": "marseille-cassis"
+  },
+  {
+    "date": "2026-12-28",
+    "compte": "cabanecassis",
+    "nom": "La Cabane",
+    "ville": "Cassis",
+    "type": "boutique de décoration",
+    "modele": "marseille-cap-canaille"
+  },
+  {
+    "date": "2026-12-28",
+    "compte": "iddeco_marseille",
+    "nom": "I.D Deco",
+    "ville": "Marseille",
+    "type": "boutique de décoration",
+    "modele": "marseille-notre-dame-de-la-garde"
   }
 ]
