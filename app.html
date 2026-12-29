@@ -477,7 +477,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--mer);outline-off
 .barre-coffret .place img{width:100%;height:100%;object-fit:cover}
 .barre-coffret .btn{margin-left:auto;background:var(--sable);border-color:var(--sable);color:var(--encre)}
 .barre-coffret .btn[disabled]{opacity:.5}
-.sm-tete{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.sm-tete{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}.sm-formats{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px;padding:0}.sm-formats li{display:flex;align-items:baseline;gap:10px;border:1px solid var(--joint);border-radius:var(--r);padding:8px 14px;background:var(--blanc)}.sm-format{font-size:.95rem}.sm-formats .offre-prix{font-size:1.25rem}.sm-delai{margin:0 0 4px;color:var(--encre)}@media(max-width:560px){.sm-formats{gap:8px}.sm-formats li{flex:1 1 0;justify-content:center;gap:8px;padding:8px 8px}.sm-format{font-size:.85rem}.sm-formats .offre-prix{font-size:1.1rem}}
 @media(max-width:860px){.sm-tete{grid-template-columns:1fr}}
 .sm-exemple{margin:0;position:relative;display:grid;gap:10px}
 .sm-exemple img{display:block;width:100%;height:auto;object-fit:cover;border:1px solid var(--joint);box-shadow:0 24px 50px -30px rgba(34,33,30,.45)}
@@ -4130,8 +4130,8 @@ ${blocLieuCommence('La maison de vos grands-parents, la bastide des vacances, le
   intro: 'Chaque couple a ses lieux : celui de la rencontre, du premier rendez-vous, de la demande en mariage ou du premier appartement. Ce sont eux qui font les cadeaux les plus personnels. Voici nos idées de cadeau couple personnalisé, à offrir à son ou sa partenaire, ou à un couple d’amis.',
   corps: () => `
 <h2>Le lieu de votre rencontre</h2>
-<p>Une terrasse sur le port, une plage, une rue, la fac : le lieu où tout a commencé peut être dessiné au trait sur un carreau en céramique avec le <a class="lien" href="/sur-mesure">carreau sur mesure</a>, à partir d’une simple photo. Ajoutez vos deux prénoms et la date en calligraphie sous le dessin.</p>
-${blocLieuCommence('Envoyez-nous la photo du lieu de votre rencontre ou de votre premier rendez-vous : nous le dessinons au trait, avec vos prénoms et la date en calligraphie, sur un carreau en céramique.')}
+<p>Une terrasse sur le port, une plage, une rue, la fac : le lieu où tout a commencé peut être dessiné au trait sur un carreau en céramique avec le <a class="lien" href="/sur-mesure?occasion=couple#form-sm">carreau sur mesure</a>, à partir d’une simple photo. Ajoutez vos deux prénoms et la date en calligraphie sous le dessin.</p>
+${blocLieuCommence('Envoyez-nous la photo du lieu de votre rencontre ou de votre premier rendez-vous : nous le dessinons au trait, avec vos prénoms et la date en calligraphie, sur un carreau en céramique.', 'couple')}
 <h2>Votre histoire en trois lieux</h2>
 <p>La rencontre, la demande, la maison : le <a class="lien" href="/coffrets">coffret de 3 carreaux</a> permet de raconter votre histoire en trois étapes, pour 54,90 € au lieu de 59,70 €. Alignés au mur ou posés sur une étagère, les trois carreaux forment un petit carnet de route du couple.</p>
 <h2>Les lieux du Sud qui comptent pour vous</h2>
@@ -4841,21 +4841,22 @@ function champTexteSM(label, ex, aide){
 const prixLieuCommence = () => `${prixEur(CONFIG.prix.surMesure10)} en 10&nbsp;×&nbsp;10&nbsp;cm<br>${prixEur(CONFIG.prix.surMesure)} en 15&nbsp;×&nbsp;15&nbsp;cm`;
 function carteLieuCommence(){
   return `<article class="carte carte-sm carte-lieu">
-    <a class="carte-img" href="/sur-mesure#form-sm" tabindex="-1" aria-hidden="true"><img src="/img/sur-mesure/photo-vers-carreau-mini.webp" width="600" height="600" alt="La photo d’un lieu, puis le même lieu dessiné au trait sur un carreau en céramique" loading="lazy" decoding="async"></a>
+    <a class="carte-img" href="/sur-mesure?occasion=couple#form-sm" tabindex="-1" aria-hidden="true"><img src="/img/sur-mesure/photo-vers-carreau-mini.webp" width="600" height="600" alt="La photo d’un lieu, puis le même lieu dessiné au trait sur un carreau en céramique" loading="lazy" decoding="async"></a>
     <span class="carte-coll">Personnalisé d’après votre photo</span>
-    <h3><a href="/sur-mesure#form-sm">Le lieu où tout a commencé</a></h3>
+    <h3><a href="/sur-mesure?occasion=couple#form-sm">Le lieu où tout a commencé</a></h3>
     <span class="carte-prix">${prixLieuCommence()}</span>
     <span class="small muted">Le dessin vous est soumis pour validation avant impression.</span>
-    <a class="btn btn-p" href="/sur-mesure#form-sm">Créer notre carreau</a>
+    <a class="btn btn-p" href="/sur-mesure?occasion=couple#form-sm">Créer notre carreau</a>
   </article>`;
 }
-function blocLieuCommence(texte){
+function blocLieuCommence(texte, occasion){
+  const lien = '/sur-mesure' + (occasion ? '?occasion=' + occasion : '') + '#form-sm';
   return `<aside class="guide-choix guide-lieu" aria-labelledby="guide-lieu-titre">
 <img src="/img/sur-mesure/photo-vers-carreau-mini.webp" width="600" height="600" alt="La photo d’un lieu, puis le même lieu dessiné au trait sur un carreau en céramique" loading="lazy" decoding="async">
 <div><p class="guide-choix-titre" id="guide-lieu-titre">Le lieu où tout a commencé</p>
 <p>${texte}</p>
 <p class="guide-lieu-prix"><b>${prixLieuCommence()}</b><br><span class="small muted">Le dessin vous est soumis pour validation avant impression.</span></p>
-<p class="guide-choix-btns"><a class="btn btn-p" href="/sur-mesure#form-sm">Créer notre carreau</a></p></div>
+<p class="guide-choix-btns"><a class="btn btn-p" href="${lien}">Créer notre carreau</a></p></div>
 </aside>`;
 }
 function cartePerso(k){
@@ -5138,8 +5139,12 @@ function vueSurMesure(){
   <div class="page-tete"><div class="wrap">${ariane([['Accueil','/'],['Sur mesure','']])}
     <div class="sm-tete">
       <div class="bloc-titre" style="margin:0"><span class="eyebrow">Carreau sur mesure</span><h1>${LANG === 'en' ? 'Votre lieu, votre souvenir dessiné pour vous' : 'Votre maison ou lieu préféré sur un carreau personnalisé'}</h1>
-      <p class="lead">La maison de famille, le village de vacances, la plage de votre enfance : nous dessinons le lieu de votre choix au trait et l’imprimons sur un carreau en céramique de 15 × 15 cm, avec le nom de votre choix en calligraphie.</p>
-      <p class="offre-prix" style="font-size:1.5rem">${prixBarre(CONFIG.prix.surMesure)}</p>
+      <p class="lead">La maison de famille, le village de vacances, la plage de votre enfance : nous dessinons le lieu de votre choix au trait et l’imprimons sur un carreau en céramique, avec le nom de votre choix en calligraphie.</p>
+      <ul class="sm-formats" aria-label="Formats et prix">
+        <li><span class="sm-format">10 × 10 cm</span><span class="offre-prix">${prixBarre(CONFIG.prix.surMesure10)}</span></li>
+        <li><span class="sm-format">15 × 15 cm</span><span class="offre-prix">${prixBarre(CONFIG.prix.surMesure)}</span></li>
+      </ul>
+      <p class="sm-delai small">Dessin envoyé sous 5 jours ouvrés, puis expédition sous 5 à 7 jours après votre validation.</p>
       <div class="sm-boutons"><a class="btn btn-p" href="#form-sm">Créer mon carreau</a><a class="btn btn-s" href="/projet-specifique">Projet en quantité ? Demande spécifique</a></div>
       <p class="small muted" style="margin-top:14px">Vous voulez votre photo telle quelle ? <a class="lien" href="/creations?ajout=image">Votre photo sur un carreau</a> · Envie de tout composer vous-même ? <a class="lien" href="/creations">Nos créations</a></p></div>
       <figure class="sm-exemple" id="sm-galerie" tabindex="-1">
@@ -5196,6 +5201,11 @@ function vueSurMesure(){
     <div class="sm-projet"><div><h2>Plusieurs carreaux ou un projet particulier ?</h2><p>Entreprise, mariage, hôtel, boutique : pour une commande en quantité ou plusieurs dessins sur mesure, parlez-nous de votre projet.</p></div>
       <a class="btn btn-p" href="/projet-specifique">Demande de projet spécifique</a></div>
   </div></section>`;
+  // Parcours couple (/sur-mesure?occasion=couple) : seuls le libellé et l’exemple du nom changent ; même limite, même formulaire
+  if(LANG === 'fr' && new URLSearchParams(location.search).get('occasion') === 'couple'){
+    const lab = document.querySelector('label[for="sm-texte"]'); if(lab && lab.firstChild) lab.firstChild.nodeValue = 'Prénoms et date ';
+    $('#sm-texte').placeholder = 'Ex. : Camille & Jules · 14.02.2027';
+  }
   if(SM_EXEMPLES.length > 1){
     let n = 0; const img = $('#sm-img');
     const voir = i => { n = (i + SM_EXEMPLES.length) % SM_EXEMPLES.length; const e = SM_EXEMPLES[n];
