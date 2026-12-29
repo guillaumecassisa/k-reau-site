@@ -190,5 +190,45 @@
     "ville": "Marseille",
     "type": "boutique de décoration",
     "modele": "marseille-notre-dame-de-la-garde"
+  },
+  {
+    "date": "2026-12-29",
+    "compte": "sanarytourisme",
+    "nom": "Office de Tourisme de Sanary-sur-Mer",
+    "ville": "Sanary-sur-Mer",
+    "type": "office de tourisme",
+    "modele": "sanary"
+  },
+  {
+    "date": "2026-12-29",
+    "compte": "martiguestourisme",
+    "nom": "Office de Tourisme et des Loisirs de Martigues",
+    "ville": "Martigues",
+    "type": "office de tourisme",
+    "modele": "cote-bleue-martigues"
+  },
+  {
+    "date": "2026-12-29",
+    "compte": "carrylerouet_tourisme",
+    "nom": "Office de Tourisme de Carry-le-Rouet",
+    "ville": "Carry-le-Rouet",
+    "type": "office de tourisme",
+    "modele": "cote-bleue-carry-le-rouet"
+  },
+  {
+    "date": "2026-12-29",
+    "compte": "explorecassis",
+    "nom": "Office de Tourisme de Cassis",
+    "ville": "Cassis",
+    "type": "office de tourisme",
+    "modele": "marseille-cassis"
+  },
+  {
+    "date": "2026-12-29",
+    "compte": "moulinvallisclausa",
+    "nom": "Moulin à papier Vallis Clausa",
+    "ville": "Fontaine-de-Vaucluse",
+    "type": "moulin-musée et boutique",
+    "modele": "luberon-fontaine-de-vaucluse"
   }
 ]

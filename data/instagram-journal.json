@@ -333,5 +333,13 @@
     ],
     "theme": "story à publier à la main",
     "statut": "proposé"
+  },
+  {
+    "date": "2026-12-29T10:00",
+    "slugs": [
+      "marseille-mucem"
+    ],
+    "theme": "story à publier à la main",
+    "statut": "proposé"
   }
 ]
