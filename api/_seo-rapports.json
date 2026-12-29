@@ -667,5 +667,167 @@
         "detail": "plaque de rue personnalisée 590/mois (KD 15), cadeau crémaillère 3 600 (KD 20), souvenir marseille 320 : dans le plan de production."
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "resume": "254 mots-clés positionnés (129 au relevé du 22 décembre), 1 en top 3 et 5 en top 10 (3 la semaine dernière) : « deco provencale moderne » est 4e. Note de visibilité 60/100 pour la semaine du 21 décembre (+4). Cette semaine : nouveau guide Carry-le-Rouet (silo Côte Bleue), guides Saint-Valentin et famille retravaillés.",
+    "chiffres": {
+      "mots_cles": 254,
+      "top3": 1,
+      "top10": 5,
+      "trafic_estime": 9
+    },
+    "positions": [
+      {
+        "mot_cle": "cadeau provençal",
+        "position": 3,
+        "evolution": 0,
+        "url": "/guides/idee-cadeau-noel-original-provence"
+      },
+      {
+        "mot_cle": "deco provencale moderne",
+        "position": 4,
+        "evolution": null,
+        "url": "/guides/decoration-provencale-moderne"
+      },
+      {
+        "mot_cle": "que ramener de marseille",
+        "position": 10,
+        "evolution": 0,
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "mot_cle": "spécialité provençale à offrir",
+        "position": 10,
+        "evolution": 0,
+        "url": "/guides/idees-cadeaux-provence"
+      },
+      {
+        "mot_cle": "objet marseille",
+        "position": 10,
+        "evolution": null,
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "mot_cle": "chemin des carreaux",
+        "position": 13,
+        "evolution": 0,
+        "url": "/carte-des-lieux"
+      },
+      {
+        "mot_cle": "iles dans le var",
+        "position": 16,
+        "evolution": null,
+        "url": "/guides/iles-du-var-embiez-porquerolles"
+      },
+      {
+        "mot_cle": "pont du vallon des auffes",
+        "position": 18,
+        "evolution": null,
+        "url": "/guides/vallon-des-auffes-marseille"
+      },
+      {
+        "mot_cle": "souvenirs de marseille",
+        "position": 19,
+        "evolution": null,
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "mot_cle": "souvenir de vacances",
+        "position": 20,
+        "evolution": null,
+        "url": "/guides/garder-un-souvenir-de-vacances"
+      },
+      {
+        "mot_cle": "le cour mirabeau aix en provence",
+        "position": 22,
+        "evolution": 0,
+        "url": "/guides/que-voir-a-aix-en-provence"
+      },
+      {
+        "mot_cle": "cadeau pour une famille",
+        "position": 23,
+        "evolution": null,
+        "url": "/guides/cadeau-famille-personnalise"
+      },
+      {
+        "mot_cle": "les 10 plus beaux villages du luberon",
+        "position": 23,
+        "evolution": null,
+        "url": "/guides/plus-beaux-villages-du-luberon"
+      },
+      {
+        "mot_cle": "marseille souvenirs",
+        "position": 23,
+        "evolution": 0,
+        "url": "/guides/que-ramener-de-marseille"
+      },
+      {
+        "mot_cle": "cadeau personnalisé pour mamie",
+        "position": 24,
+        "evolution": 0,
+        "url": "/idees-cadeaux/grands-parents"
+      },
+      {
+        "mot_cle": "la cote bleue",
+        "position": 24,
+        "evolution": null,
+        "url": "/guides/cote-bleue-ports-et-calanques"
+      },
+      {
+        "mot_cle": "cadeau personnalisé famille",
+        "position": 25,
+        "evolution": null,
+        "url": "/guides/cadeau-famille-personnalise"
+      },
+      {
+        "mot_cle": "carte cadeau retraite",
+        "position": 29,
+        "evolution": 0,
+        "url": "/idees-cadeaux/retraite"
+      }
+    ],
+    "actions": [
+      {
+        "titre": "Nouveau guide « Que faire à Carry-le-Rouet »",
+        "detail": "Environ 1 000 mots : le port, les oursinades des trois premiers dimanches de février, les plages, le sentier des douaniers, Fernandel et Nina Simone. Vise « port de carry le rouet » (1 600 recherches/mois) et « oursinade carry le rouet » (880/mois), juste avant la saison. 8 liens produits, lien collection, coffrets, sur mesure, guide Côte Bleue. Faits vérifiés (offices de tourisme régional et de Marseille, Wikipédia).",
+        "url": "/guides/que-faire-a-carry-le-rouet"
+      },
+      {
+        "titre": "Saint-Valentin : guide rafraîchi 6 semaines avant",
+        "detail": "Carte « le lieu où tout a commencé », idées pour lui ou pour elle (Vélodrome, Sainte-Victoire, Port Grimaud, Embiez), prix en 10 × 10 et 15 × 15, dates limites de commande 2027 (sur mesure avant le 24 janvier), liens vers la page couple et le guide couple. Nouvelle description Google.",
+        "url": "/guides/cadeau-saint-valentin-original"
+      },
+      {
+        "titre": "Idée cadeau pour une famille : 7 idées",
+        "detail": "Le guide (23e à 27e sur 5 requêtes « famille », jusqu’à 720 recherches/mois) vise maintenant l’intention d’information « idée cadeau pour une famille », la page /idees-cadeaux/famille gardant l’intention d’achat. 2 idées ajoutées (plaque au nom de la famille, vacances de l’année), prix, nouveaux liens.",
+        "url": "/guides/cadeau-famille-personnalise"
+      },
+      {
+        "titre": "Maillage : 2 liens vers le nouveau guide",
+        "detail": "Depuis le guide des ports et calanques de la Côte Bleue et le guide cadeau de remerciement, en plus des fiches produits liées.",
+        "url": "/guides/cote-bleue-ports-et-calanques"
+      }
+    ],
+    "a_faire": [
+      {
+        "titre": "Search Console : demander l’indexation de 3 pages",
+        "detail": "Outil « Inspection de l’URL », coller chaque adresse puis « Demander l’indexation ».",
+        "texte": "https://k-reau.fr/guides/que-faire-a-carry-le-rouet\nhttps://k-reau.fr/guides/cadeau-saint-valentin-original\nhttps://k-reau.fr/guides/cadeau-famille-personnalise"
+      },
+      {
+        "titre": "Idée produit : Bonnieux et Roussillon",
+        "detail": "Villages du Luberon absents du catalogue : « bonnieux » 12 100 recherches/mois, « roussillon village » 2 400/mois."
+      },
+      {
+        "titre": "Oursinades : épingle Pinterest Carry-le-Rouet",
+        "detail": "Les oursinades ont lieu les trois premiers dimanches de février : une épingle ou une story du carreau Carry-le-Rouet fin janvier, avec le lien vers la fiche produit.",
+        "texte": "https://k-reau.fr/produits/cote-bleue-carry-le-rouet"
+      },
+      {
+        "titre": "Avis clients réels après Noël",
+        "detail": "Demander un avis aux clients livrés en décembre (fiche Google Business Profile si elle existe)."
+      }
+    ]
   }
 ]

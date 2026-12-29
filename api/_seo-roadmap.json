@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-22",
+ "maj": "2026-12-29",
  "methode": "score = volume mensuel × poids d’intention (transactionnel 1 ; commercial 0,8 ; informationnel 0,5) × (100 − difficulté) / 1000",
  "actions": [
   {
@@ -12,9 +12,9 @@
    "type": "refonte",
    "url": "/guides/cadeau-saint-valentin-original",
    "score": 28,
-   "statut": "à faire",
+   "statut": "fait",
    "qui": "agent",
-   "detail": "À faire avant le 20 janvier (les recherches montent en janvier) : rafraîchir le guide Saint-Valentin et la page couple, liens vers sur mesure et Créations (carte d’un lieu)."
+   "detail": "29/12 : guide rafraîchi (carte « le lieu où tout a commencé », idées pour lui ou pour elle, prix 10 × 10 et 15 × 15, dates de commande 2027, liens vers la page couple et le guide couple)."
   },
   {
    "horizon": 7,
@@ -26,23 +26,23 @@
    "type": "refonte",
    "url": "/guides/que-ramener-de-marseille",
    "score": 5,
-   "statut": "à faire",
+   "statut": "en cours",
    "qui": "agent",
-   "detail": "Le guide est entré 10e (22/12). Enrichir les 10 idées, FAQ, liens depuis le guide Déco Marseille ; il est aussi 23e sur « marseille souvenirs » (320/mois)."
+   "detail": "Enrichi le 28/12 (formats et prix réels, bloc « Quel souvenir de Marseille choisir ? »). 10e sur « que ramener de marseille » et « objet marseille », 19e sur « souvenirs de marseille » : mesurer l’effet avant de retoucher."
   },
   {
    "horizon": 7,
-   "titre": "Silo Côte Bleue : 2 guides (que faire, plages et calanques)",
-   "mot_cle": "calanque de la cote bleue",
-   "volume": 90,
-   "difficulte": 14,
+   "titre": "Silo Côte Bleue : guides par village (Carry-le-Rouet fait, Sausset-les-Pins ensuite)",
+   "mot_cle": "sausset les pins plage",
+   "volume": 720,
+   "difficulte": 24,
    "intention": "informationnel",
    "type": "création",
-   "url": "/collections/cote-bleue",
-   "score": 4,
-   "statut": "à faire",
+   "url": "/guides/que-faire-a-carry-le-rouet",
+   "score": 27,
+   "statut": "en cours",
    "qui": "agent",
-   "detail": "Silo faible (1 guide pour 13 produits) : mesurer les mots-clés dans Semrush avant d’écrire. Silo signalé « faible » par l’audit (1 seul guide) ; le guide actuel est 36e sur « calanque de la cote bleue » (90/mois, KD 14)."
+   "detail": "29/12 : guide « Que faire à Carry-le-Rouet » en ligne (port de carry le rouet 1 600/mois, oursinade carry le rouet 880/mois). Prochain : Sausset-les-Pins (plage 720/mois), faits à vérifier avant d’écrire."
   },
   {
    "horizon": 30,
@@ -73,21 +73,21 @@
    "detail": "À créer par Guillaume (modèle de plaque de rue bleue au nom de la rue ou de la famille), puis fiche produit et page dédiée."
   },
   {
-   "horizon": 60,
+   "horizon": 30,
    "titre": "Fête des grands-mères (début mars) : guide mamie et page grands-parents",
-   "mot_cle": "cadeau mamie personnalisé",
-   "volume": null,
-   "difficulte": null,
+   "mot_cle": "cadeau fête des grands mères",
+   "volume": 720,
+   "difficulte": 23,
    "intention": "commercial",
    "type": "refonte",
    "url": "/idees-cadeaux/grands-parents",
-   "score": null,
+   "score": 44,
    "statut": "à faire",
    "qui": "agent",
-   "detail": ""
+   "detail": "Fête des grands-mères le dimanche 7 mars 2027 : rafraîchir le guide mamie et la page grands-parents (24e sur « cadeau personnalisé pour mamie ») vers le 25 janvier. « cadeau mamie personnalisé » : 590/mois, difficulté 17."
   },
   {
-   "horizon": 60,
+   "horizon": 30,
    "titre": "Silo Montagnes : guides Sainte-Victoire et Ventoux",
    "mot_cle": "sainte victoire randonnée",
    "volume": null,
@@ -253,6 +253,62 @@
    "statut": "fait",
    "qui": "agent",
    "detail": "22/12 : 11 pages idées cadeaux et le guide plaque de maison différenciés, 0 cannibalisation restante à l’audit."
+  },
+  {
+   "horizon": 7,
+   "titre": "Cadeau pour une famille : guide réorienté « 7 idées »",
+   "mot_cle": "cadeau pour une famille",
+   "volume": 480,
+   "difficulte": 21,
+   "intention": "commercial",
+   "type": "refonte",
+   "url": "/guides/cadeau-famille-personnalise",
+   "score": 30,
+   "statut": "fait",
+   "qui": "agent",
+   "detail": "29/12 : titre « Idée cadeau pour une famille », 2 idées ajoutées, prix, liens vers la page famille, la plaque de maison et le guide crémaillère. Le guide était 23e à 27e sur 5 requêtes famille (jusqu’à 720/mois)."
+  },
+  {
+   "horizon": 7,
+   "titre": "Villages du Luberon : passer à « 10 plus beaux villages » (ajout de Roussillon, faits vérifiés)",
+   "mot_cle": "les 10 plus beaux villages du luberon",
+   "volume": 390,
+   "difficulte": 20,
+   "intention": "informationnel",
+   "type": "refonte",
+   "url": "/guides/plus-beaux-villages-du-luberon",
+   "score": 16,
+   "statut": "à faire",
+   "qui": "agent",
+   "detail": "23e sur cette requête et sur « les plus beaux villages du luberon » (260/mois) ; le guide présente 9 villages."
+  },
+  {
+   "horizon": 30,
+   "titre": "Vallon des Auffes : viser la requête principale",
+   "mot_cle": "vallon des auffes",
+   "volume": 12100,
+   "difficulte": 33,
+   "intention": "informationnel",
+   "type": "refonte",
+   "url": "/guides/vallon-des-auffes-marseille",
+   "score": 405,
+   "statut": "à faire",
+   "qui": "agent",
+   "detail": "18e sur « pont du vallon des auffes » (260/mois) ; la requête principale (12 100/mois) n’est pas encore dans le top 30. Renforcer FAQ, liens depuis les guides Marseille."
+  },
+  {
+   "horizon": 30,
+   "titre": "Nouveaux produits : Roussillon et Bonnieux (Luberon)",
+   "mot_cle": "bonnieux",
+   "volume": 12100,
+   "difficulte": 28,
+   "intention": "informationnel",
+   "type": "produit",
+   "url": "/collections/luberon",
+   "score": 436,
+   "statut": "à faire",
+   "qui": "Guillaume",
+   "detail": "Deux villages du Luberon absents du catalogue : « bonnieux » 12 100 recherches/mois, « roussillon village » 2 400/mois (difficulté 26). Ils compléteraient le guide des villages du Luberon et les coffrets."
   }
  ]
 }
