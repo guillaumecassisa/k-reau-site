@@ -4783,10 +4783,25 @@ function vueCreationLibre(){
   const sauve = store.get('kreau-creation', null), ajout = new URLSearchParams(location.search).get('ajout');
   if(sauve && Array.isArray(sauve.els)) CRE = { ...clNouveau(), ...sauve, sel:0 };
   else if(ajout === 'dessin' || ajout === 'carte') CRE = { ...clNouveau(), els:[{ type:'texte', txt: ajout === 'carte' ? 'Léa & Hugo' : 'Notre maison', police:'calligraphie', couleur:'#1A1A1A', x:.5, y:.86, s:.09, rot:0 }] };
+  else if(ajout === 'image') CRE = { ...clNouveau(), els:[{ type:'texte', txt:'Emma & Jules', police:'calligraphie', couleur:'#1A1A1A', x:.5, y:.88, s:.08, rot:0 }] };
   else CRE = clNouveau();
+  // Liens publics ?ajout=image / ?ajout=carte : on ouvre l’élément demandé s’il existe ; sinon, avec un brouillon, on propose de l’ajouter
+  // (rien n’est modifié sans clic : le brouillon n’est jamais écrasé ni complété à chaque rechargement)
+  let clPropose = '';
+  if(ajout === 'image' || ajout === 'carte'){
+    const i = ajout === 'image' ? CRE.els.findIndex(e => e.type === 'image') : CRE.els.findIndex(e => e.type === 'dessin' && e.mode === 'carte');
+    if(i >= 0) CRE.sel = i;
+    else if(ajout === 'image') clPropose = 'image';
+    else if(sauve) clPropose = CRE.els.some(e => e.type === 'dessin') ? 'carte-dessin' : 'carte';
+  }
+  const PROPOSE = {
+    image: [sauve ? 'Ajoutez votre photo : elle sera imprimée telle quelle sur le carreau. Votre création en cours est conservée.' : 'Ajoutez votre photo : elle sera imprimée telle quelle sur votre carreau.', 'Ajouter ma photo'],
+    carte: ['Ajoutez la carte de votre lieu de rencontre : nous la dessinons d’après l’adresse que vous indiquez. Votre création en cours est conservée.', 'Ajouter la carte'],
+    'carte-dessin': ['Votre création en cours contient déjà un lieu dessiné (un seul par carreau). Vous pouvez le transformer en carte du lieu de rencontre.', 'Le transformer en carte'] }[clPropose];
   clHist = []; clFutur = [];
   app.innerHTML = `
   <div class="wrap" style="padding-top:28px">${ariane([['Accueil','/'],['Créations','']])}</div>
+  ${PROPOSE ? `<div class="wrap"><div class="encart cl-propose" role="status"><p>${PROPOSE[0]}</p><p class="cl-propose-btns"><button type="button" class="btn btn-p" id="cl-propose-oui">${PROPOSE[1]}</button><button type="button" class="lien small" id="cl-propose-non">Plus tard</button></p></div></div>` : ''}
   <div class="wrap fiche cl">
     <div class="galerie">
       <div class="cl-plan">
@@ -4855,7 +4870,11 @@ function vueCreationLibre(){
   clMajPrix();
   // fond de l'aperçu en situation
   // élément demandé par le lien (?ajout=dessin, carte, qr…) : ajouté une seule fois
-  if(ajout === 'dessin' || ajout === 'carte'){ const d = CRE.els.findIndex(e => e.type === 'dessin'); if(d >= 0) CRE.sel = d; else setTimeout(() => clAjouter(ajout), 0); }
+  if(ajout === 'dessin'){ const d = CRE.els.findIndex(e => e.type === 'dessin'); if(d >= 0) CRE.sel = d; else setTimeout(() => clAjouter(ajout), 0); }
+  else if(ajout === 'carte' && !sauve && !CRE.els.some(e => e.type === 'dessin')) setTimeout(() => clAjouter('carte'), 0);   // nouvelle création : carte ajoutée une fois
+  if(PROPOSE){ const fermer = () => { const p = app.querySelector('.cl-propose'); if(p) p.closest('.wrap').remove(); };
+    $('#cl-propose-non').addEventListener('click', fermer);
+    $('#cl-propose-oui').addEventListener('click', () => { if(clPropose === 'image'){ clAjouter('image'); return; } clAjouter('carte'); fermer(); }); }
   else if(['qr','texte','motif','lieu'].includes(ajout) && !sessionStorage.getItem('kreau-ajout-' + ajout)){ try{ sessionStorage.setItem('kreau-ajout-' + ajout, '1'); }catch(e){} setTimeout(() => clAjouter(ajout), 0); }
   if(document.fonts && document.fonts.load) Promise.all(['80px "Great Vibes"', '500 80px "Cormorant Garamond"', '600 80px "Cormorant Garamond"', '500 80px Manrope'].map(f => document.fonts.load(f))).then(clDessiner).catch(() => {});
   if(CRE.els.some(e => e.type === 'qr')) clChargerQR().then(clDessiner);
@@ -4878,7 +4897,7 @@ function vueCreationLibre(){
     else if(s){ CRE.sel = +s.dataset.sel; clTout(); } });
   app.querySelectorAll('[data-ajout]').forEach(b => b.addEventListener('click', () => clAjouter(b.dataset.ajout)));
   $('#cl-fichier-nouveau').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; $('#cl-err').textContent = '';
-    try{ const src = await clLireImage(f); clMemoriser(); CRE.els.push({ type:'image', src, x:.5, y:.5, s:.5, rot:0, nb:false }); CRE.sel = CRE.els.length - 1; clTout(); }
+    try{ const src = await clLireImage(f); clMemoriser(); CRE.els.push({ type:'image', src, x:.5, y:.5, s:.5, rot:0, nb:false }); CRE.sel = CRE.els.length - 1; clTout(); const p = app.querySelector('.cl-propose'); if(p) p.closest('.wrap').remove(); }
     catch(err){ $('#cl-err').textContent = err.message; } });
   // propriétés de l'élément sélectionné
   const z = $('#cl-props'); let saisie = false;
