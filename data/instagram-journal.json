@@ -341,5 +341,13 @@
     ],
     "theme": "story à publier à la main",
     "statut": "proposé"
+  },
+  {
+    "date": "2026-12-30T10:00",
+    "slugs": [
+      "sanary"
+    ],
+    "theme": "story à publier à la main",
+    "statut": "proposé"
   }
 ]

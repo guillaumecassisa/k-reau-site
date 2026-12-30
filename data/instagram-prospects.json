@@ -230,5 +230,45 @@
     "ville": "Fontaine-de-Vaucluse",
     "type": "moulin-musée et boutique",
     "modele": "luberon-fontaine-de-vaucluse"
+  },
+  {
+    "date": "2026-12-30",
+    "compte": "castellas.immobilier",
+    "nom": "Castellas Immobilier",
+    "ville": "Cassis",
+    "type": "agence immobilière",
+    "modele": "marseille-cassis"
+  },
+  {
+    "date": "2026-12-30",
+    "compte": "vallisclausaimmobilier",
+    "nom": "Vallis Clausa Immobilier",
+    "ville": "L'Isle-sur-la-Sorgue",
+    "type": "agence immobilière",
+    "modele": "luberon-l-isle-sur-la-sorgue"
+  },
+  {
+    "date": "2026-12-30",
+    "compte": "myagencimmo",
+    "nom": "My Agenc'Immo",
+    "ville": "La Ciotat",
+    "type": "agence immobilière",
+    "modele": "marseille-la-ciotat"
+  },
+  {
+    "date": "2026-12-30",
+    "compte": "lestoilesdularge",
+    "nom": "Les Toiles du Large",
+    "ville": "La Ciotat",
+    "type": "atelier-boutique (sacs en voiles recyclées)",
+    "modele": "marseille-la-ciotat"
+  },
+  {
+    "date": "2026-12-30",
+    "compte": "destination_la_ciotat",
+    "nom": "Office de tourisme de La Ciotat",
+    "ville": "La Ciotat",
+    "type": "office de tourisme",
+    "modele": "marseille-la-ciotat"
   }
 ]
