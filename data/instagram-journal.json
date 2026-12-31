@@ -349,5 +349,13 @@
     ],
     "theme": "story à publier à la main",
     "statut": "proposé"
+  },
+  {
+    "date": "2026-12-31T10:00",
+    "slugs": [
+      "cote-bleue-sausset-les-pins"
+    ],
+    "theme": "story à publier à la main",
+    "statut": "proposé"
   }
 ]

@@ -270,5 +270,45 @@
     "ville": "La Ciotat",
     "type": "office de tourisme",
     "modele": "marseille-la-ciotat"
+  },
+  {
+    "date": "2026-12-31",
+    "compte": "le.porquerollais",
+    "nom": "Le Porquerollais",
+    "ville": "Porquerolles (Hyères)",
+    "type": "hôtel-restaurant",
+    "modele": "porquerolles"
+  },
+  {
+    "date": "2026-12-31",
+    "compte": "oustaou_porquerolles",
+    "nom": "L'Oustaou de Porquerolles",
+    "ville": "Porquerolles (Hyères)",
+    "type": "hôtel-restaurant",
+    "modele": "porquerolles"
+  },
+  {
+    "date": "2026-12-31",
+    "compte": "hotelbastidedelourmarin",
+    "nom": "Bastide de Lourmarin",
+    "ville": "Lourmarin",
+    "type": "hôtel",
+    "modele": "luberon-lourmarin"
+  },
+  {
+    "date": "2026-12-31",
+    "compte": "lesmillesroches",
+    "nom": "Les Mille.s Roches",
+    "ville": "Gordes",
+    "type": "chambres d'hôtes",
+    "modele": "luberon-gordes"
+  },
+  {
+    "date": "2026-12-31",
+    "compte": "laurentsophie_mas_valchenaie",
+    "nom": "Mas Val-Chênaie",
+    "ville": "Gordes",
+    "type": "chambres d'hôtes",
+    "modele": "luberon-gordes"
   }
 ]
