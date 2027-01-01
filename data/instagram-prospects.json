@@ -310,5 +310,45 @@
     "ville": "Gordes",
     "type": "chambres d'hôtes",
     "modele": "luberon-gordes"
+  },
+  {
+    "date": "2027-01-01",
+    "compte": "dentelleetpaillettes",
+    "nom": "Dentelle & Paillettes",
+    "ville": "Avignon",
+    "type": "wedding planner et décoratrice",
+    "modele": "luberon-avignon"
+  },
+  {
+    "date": "2027-01-01",
+    "compte": "lemasdelarose",
+    "nom": "Le Mas de la Rose",
+    "ville": "Orgon",
+    "type": "lieu de réception (mas, chambres, restaurant)",
+    "modele": "luberon-mallemort"
+  },
+  {
+    "date": "2027-01-01",
+    "compte": "domaine_des_maillettes",
+    "nom": "Domaine des Maillettes",
+    "ville": "Saint-Trinit",
+    "type": "domaine de réception et gîte",
+    "modele": "montagnes-mont-ventoux"
+  },
+  {
+    "date": "2027-01-01",
+    "compte": "domainedemeyrol",
+    "nom": "Domaine de Meyrol",
+    "ville": "Eyguières",
+    "type": "domaine de réception et gîtes",
+    "modele": "luberon-mallemort"
+  },
+  {
+    "date": "2027-01-01",
+    "compte": "sophie.daude.events",
+    "nom": "Sophie Daudé Events",
+    "ville": "Fontvieille",
+    "type": "wedding planner",
+    "modele": "luberon-lourmarin"
   }
 ]

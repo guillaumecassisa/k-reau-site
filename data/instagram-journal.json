@@ -357,5 +357,13 @@
     ],
     "theme": "story à publier à la main",
     "statut": "proposé"
+  },
+  {
+    "date": "2027-01-01T10:00",
+    "slugs": [
+      "luberon-ansouis"
+    ],
+    "theme": "story à publier à la main",
+    "statut": "proposé"
   }
 ]
