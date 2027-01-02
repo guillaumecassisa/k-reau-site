@@ -350,5 +350,29 @@
     "ville": "Fontvieille",
     "type": "wedding planner",
     "modele": "luberon-lourmarin"
+  },
+  {
+    "date": "2027-01-02",
+    "compte": "perfectlyprovence",
+    "nom": "Perfectly Provence",
+    "ville": "Provence et Côte d'Azur",
+    "type": "magazine en ligne art de vivre (anglophone)",
+    "modele": "luberon-gordes"
+  },
+  {
+    "date": "2027-01-02",
+    "compte": "lovespots_marseille",
+    "nom": "Love Spots Marseille",
+    "ville": "Marseille",
+    "type": "city guide et bons plans",
+    "modele": "marseille-notre-dame-de-la-garde"
+  },
+  {
+    "date": "2027-01-02",
+    "compte": "lyly_concept_",
+    "nom": "Lyly Concept",
+    "ville": "Marseille (Le Panier)",
+    "type": "concept store de créateurs marseillais",
+    "modele": "marseille-le-panier"
   }
 ]
